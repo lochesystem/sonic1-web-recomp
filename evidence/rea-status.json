@@ -1,0 +1,14 @@
+{
+  "package": "rea-agents",
+  "version": "7.0.0",
+  "mcp_doctor": {
+    "healthy": true,
+    "tools_expected": 274,
+    "tools_observed": 274,
+    "prompts_observed": 6,
+    "initialize": true,
+    "request_flow": true
+  },
+  "native_provider_configured": false,
+  "note": "MCP adapter only; no live agent registration or native ROM decompilation established."
+}

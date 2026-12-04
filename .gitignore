@@ -1,0 +1,12 @@
+node_modules/
+inputs/
+build/
+*.md.bin
+*.bin
+*.gen
+*.zip
+*.smd
+*.rom
+*.sav
+__pycache__/
+.env*

@@ -1,0 +1,9 @@
+{
+  "routine": "CalcSine",
+  "rom_sha256": "46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6",
+  "cases": 66560,
+  "mismatches": 0,
+  "reference": "Unicorn 2.1.4 M68000",
+  "candidate": "web/core.js JavaScript",
+  "scope": "D0/D1 only, excludes CCR, RTS and timing"
+}
