@@ -8,7 +8,7 @@ Laboratório: https://lochesystem.github.io/sonic1-web-recomp/
 | 0 — identidade/CalcSine | Concluído | ZIP/ROM aceito, seno/cosseno e bolinha | SHA-256 exato e 66.560 casos de D0/D1 sem divergência |
 | 1 — primeira imagem | Concluído | Logo SEGA original, estático, fundo branco, sem som | Saída completa de Nemesis/Enigma igual ao 68000; compositor independente confere pixels |
 | 2 — tela inicial | Parcial concluído (0.3) | Sonic aparece e anima, água muda de cor, Start reconhecido; cenário parado e sem som | 21 casos de codecs e 512 ticks do objeto Sonic iguais ao 68000; composição visual sem comparação independente de framebuffer |
-| 3 — movimento | Pendente | Sonic anda, acelera, freia, pula e rola em trecho simples | Replays com posição/velocidade/estado comparados no mesmo tick |
+| 3 — movimento | Estudo parcial 0.4 | Andar, frear e pular em piso artificial; toque e teclado | 9.219 saídas de inércia de chão iguais ao original. Pulo integrado, animação e piso ainda provisórios; sem rolamento no chão |
 | 4 — Green Hill Act 1 | Pendente | Câmera, rampas, loops, anéis, inimigos, dano e fim do ato | Completar a fase e comparar estados/eventos; não usar física aproximada |
 | 5 — jogo completo | Pendente | Outras fases, água, especiais, chefes, áudio e final | Cobertura registrada por ato e sistema; regressões automatizadas |
 

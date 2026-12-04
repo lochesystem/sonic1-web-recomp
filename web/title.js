@@ -57,7 +57,10 @@ export function createTitle(bytes){
       const px=24+tx*8+x,py=32+ty*8+y,p=pixel(word,x,y);if(p&&px<320&&py<224){foreground[py*320+px]=((word>>13)&3)*16+p;fgPriority[py*320+px]=word>>>15;}
     }
   }
-  return {render(tick=120){
+  return {background(tick=0){
+    const colors=palettes[Math.floor(tick/6)%4],out=new Uint8ClampedArray(320*224*4);
+    for(let y=0;y<224;y++)for(let x=0;x<320;x++){const color=bg[(y+12)*512+x]||32,i=(y*320+x)*4;out.set(colors[color],i);out[i+3]=255;}return out;
+  },render(tick=120){
     const state=titleState(tick),colors=palettes[state.water],indices=new Uint8Array(320*224),priorities=new Uint8Array(indices.length);
     indices.fill(32);
     const bgY=12;

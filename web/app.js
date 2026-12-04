@@ -2,6 +2,8 @@ import { identify, calcSine } from './core.js';
 import { segaFrame, nemesis, enigma } from './codecs.js';
 import { unpackRom } from './rom.js';
 import { createTitle, titleState } from './title.js';
+import { PlayLab } from './play.js';
+let playLab=null;
 const $ = id => document.getElementById(id);
 const canvas = $('view'), ctx = canvas.getContext('2d');
 let rom = null, running = false, last = 0, generation = 0;
@@ -18,7 +20,7 @@ function restartTitle(){
 }
 function startTitle(){
   if(!titleScene)return;titleRunning=false;$('pauseTitle').textContent='Continuar';
-  $('titleStatus').textContent='Start reconhecido. A fase jogável será o próximo marco; esta versão termina na tela inicial.';
+  $('titleStatus').textContent='Start reconhecido. Teste de movimento aberto abaixo.';if(playLab){playLab.start();$('play').scrollIntoView({behavior:'smooth',block:'center'});}
 }
 $('startTitle').addEventListener('click',startTitle);
 $('replayTitle').addEventListener('click',restartTitle);
@@ -39,7 +41,7 @@ function draw() {
   ctx.fillStyle='#ffd04f';ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();
 }
 $('rom').addEventListener('change', async event => {
-  const current=++generation;
+  const current=++generation;if(playLab){playLab.destroy();playLab=null;}$('playStatus').textContent='Carregue a ROM e pressione Start ou Iniciar teste.';
   titleScene=null;titleRunning=false;titleSignature='';
   for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=true;
   $('titleStatus').textContent='Selecione sua ROM para começar.';$('title').getContext('2d').clearRect(0,0,320,224);
@@ -57,7 +59,7 @@ $('rom').addEventListener('change', async event => {
     if(artHash!=='e996d8ee5dee5c9f6f32079050c067e2761b7d06fd77f2f2e6c2169eeffd1d80'||mapHash!=='66fe58bf7aada73b6fcd5e557f73f699e47e3f604e9bb2dd5b3f3ce6d770fb09')throw new Error('Saída diferente da referência 68000.');
     $('sega').getContext('2d').putImageData(new ImageData(scene.rgba,320,224),0,0);
     $('assetsStatus').textContent=scene.tiles+' tiles · '+scene.mapWords+' entradas de mapa · descompactação conferida com a referência 68000';
-    titleScene=createTitle(bytes);for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=false;restartTitle();
+    titleScene=createTitle(bytes);playLab=new PlayLab(bytes,titleScene);for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=false;restartTitle();
     rom=new DataView(buffer); $('status').textContent=info.title+' · ROM validada · SHA-256 '+info.sha;
     $('angle').disabled=$('animate').disabled=false; draw();
   } catch(error) { if(current===generation) $('status').textContent=error.message; }
@@ -65,6 +67,7 @@ $('rom').addEventListener('change', async event => {
 $('angle').addEventListener('input',draw);
 $('animate').addEventListener('click',()=>{running=!running;$('animate').textContent=running?'Pausar':'Animar rotina';});
 function frame(t){
+  if(playLab)playLab.update(t);
   if(titleRunning&&titleScene){if(titleClock)titleTicks+=Math.min(250,t-titleClock)*60/1000;titleClock=t;paintTitle();}
   if(running&&rom&&t-last>=1000/60){$('angle').value=(Number($('angle').value)+1)&255;draw();last=t;}requestAnimationFrame(frame);}
 draw();requestAnimationFrame(frame);

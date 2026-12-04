@@ -1,0 +1,6 @@
+{
+  "cases": 9219,
+  "mismatches": 0,
+  "reference": "REV00 Sonic_MoveLeft@0x1307e, Sonic_MoveRight@0x130ea, friction@0x12fc2 until 0x12fee, Unicorn M68000. QueueSound2 stubbed to RTS.",
+  "scope": "Inertia output only, every initial speed -1536..1536, angle zero, defaults accel12/decel128/max1536. Does not validate integrated jumping, air movement, sprite timing, platform collision or GHZ terrain."
+}

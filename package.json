@@ -1,11 +1,11 @@
 {
   "name": "sonic1-web-recomp",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory web",
-    "check": "node --check web/app.js && node --check web/core.js && node --check web/codecs.js && node --check web/rom.js && node --check web/title.js",
+    "check": "node --check web/app.js && node --check web/core.js && node --check web/codecs.js && node --check web/rom.js && node --check web/title.js && node --check web/play.js",
     "rea": "rea",
     "rea:doctor": "rea mcp doctor --json"
   },

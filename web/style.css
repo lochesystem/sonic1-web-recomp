@@ -3,3 +3,5 @@
 .logo-stage{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}.logo-stage canvas{image-rendering:pixelated;background:#fff;aspect-ratio:10/7}.caption{grid-column:1/-1;font-size:13px;margin:0}#assetsStatus{color:#ffd04f}@media(max-width:720px){.logo-stage{grid-template-columns:1fr}}
 
 .title-stage canvas{display:block;width:min(100%,800px);margin:20px auto;aspect-ratio:10/7;image-rendering:pixelated;border:2px solid #2e4568;background:#080f22;outline-offset:4px}.title-stage h2{margin-bottom:0}.title-heading p{margin-top:8px}.title-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.title-controls button:not(:first-child){background:#203658;color:#e7efff;border:1px solid #49678d}#titleStatus{text-align:center;color:#ffd04f}.title-stage .caption{text-align:center}
+
+.touch-controls button{touch-action:none;user-select:none;min-width:64px;min-height:48px}#playStatus{text-align:center;color:#ffd04f}.play-stage{scroll-margin-top:16px}#playSpeed{float:none}
