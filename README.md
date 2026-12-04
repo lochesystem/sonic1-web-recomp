@@ -2,9 +2,9 @@
 
 Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegador.
 
-## Estado real — marco 0.2
+## Estado real — marco 0.3
 
-Há uma página web que valida a ROM, reconstrói o quadro final do **logo SEGA** e executa uma tradução manual de **CalcSine** em JavaScript. Os descompactadores Nemesis e Enigma em JavaScript foram comparados com as rotinas 68000 originais em 14 casos (dados SEGA/título e bases de tiles alternativas). Ainda **não há jogo jogável**, CPU recompilada completa, renderização de fases ou áudio. O frontend não usa um emulador. Unicorn é usado apenas no teste de referência offline.
+Há uma página web que valida a ROM, reconstrói a **tela inicial animada** e o quadro final do **logo SEGA** e executa uma tradução manual de **CalcSine** em JavaScript. Os descompactadores Nemesis, Enigma e Kosinski em JavaScript foram comparados com as rotinas 68000 originais em 21 casos (dados SEGA/título/GHZ e bases de tiles alternativas). A animação do objeto Sonic foi comparada com a lógica original em 512 ticks, sem diferenças em visibilidade, posição vertical ou quadro. Ainda **não há fase jogável**, CPU recompilada completa, renderização da fase de gameplay ou áudio. O cenário da tela inicial permanece parado; Sonic e a paleta da água são animados. O botão Start apenas confirma a entrada e pausa a abertura neste marco. O frontend não usa um emulador. Unicorn é usado apenas no teste de referência offline.
 
 A ROM enviada corresponde à revisão USA/Europe de 512 KiB, SHA-256 `46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6`. Outras revisões são recusadas neste marco para não aplicar endereços errados.
 
@@ -28,6 +28,7 @@ Requer Python 3.10+, Node 22+ e as dependências de `tools/requirements.txt`.
 python3 -m pip install -r tools/requirements.txt
 python3 tools/verify.py /caminho/Sonic.md
 python3 tools/verify-assets.py /caminho/Sonic.md
+python3 tools/verify-title.py /caminho/Sonic.md
 # Também aceita o ZIP original.
 ```
 

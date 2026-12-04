@@ -17,7 +17,10 @@ cases=[{'name':'Sega logo patterns','kind':'nemesis','offset':0x1dc00},
  {'name':'Title foreground patterns','kind':'nemesis','offset':0x1e26e},
  {'name':'Title Sonic patterns','kind':'nemesis','offset':0x1f27a},
  {'name':'Title trademark patterns','kind':'nemesis','offset':0x20c48},
- {'name':'Title tilemap','kind':'enigma','offset':0x1e15a}]
+ {'name':'Title tilemap','kind':'enigma','offset':0x1e15a},
+ {'name':'GHZ primary patterns','kind':'nemesis','offset':0x3c692},
+ {'name':'GHZ blocks','kind':'enigma','offset':0x3bcf2},
+ {'name':'GHZ chunks','kind':'kosinski','offset':0x3f09a}]
 # Additional base tile inputs check Enigma's attribute/base arithmetic.
 cases += [dict(c,name=c['name']+f' base {base:#x}',base=base) for c in cases if c['kind']=='enigma' for base in (0x200,0x2000,0x4000,0x8000)]
 root=Path(__file__).resolve().parents[1]
@@ -33,7 +36,7 @@ for c,encoded in zip(cases,candidate['data'],strict=True):
  high=[0]
  def record(uc,access,address,size,value,unused):high[0]=max(high[0],address+size-0x100000)
  u.hook_add(UC_HOOK_MEM_WRITE,record,begin=0x100000,end=0x10ffff)
- u.emu_start(0x1452 if c['kind']=='nemesis' else 0x171e,0x7f000,count=10000000)
+ u.emu_start(0x1452 if c['kind']=='nemesis' else 0x189c if c['kind']=='kosinski' else 0x171e,0x7f000,count=10000000)
  if u.reg_read(UC_M68K_REG_PC)!=0x7f000:raise SystemExit('Instruction limit exceeded')
  reference=bytes(u.mem_read(0x100000,high[0]));actual=base64.b64decode(encoded)
  if actual!=reference:raise SystemExit(f"Output mismatch: {c['name']}")
@@ -60,4 +63,4 @@ for prio in (0,1):
       if index:
        dest=((t+row*8+y)*320+l+col*8+x)*4;pixels[dest:dest+4]=rgb(pal[((word>>13)&3)*16+index])
 if pixels!=base64.b64decode(candidate['frame']):raise SystemExit('Pixel compositor mismatch')
-print(json.dumps({'rom_sha256':EXPECTED,'reference':'Unicorn 2.1.4 M68000, original ROM procedures NemDecToRAM@0x1452 and EniDec@0x171e','cases':results,'mismatches':0,'sega_frame_rgba_sha256':hashlib.sha256(pixels).hexdigest(),'scope':'Complete decompressed outputs; independent static two-plane compositor. No original whole-frame emulator, palette timing, audio or gameplay validation.'},indent=2))
+print(json.dumps({'rom_sha256':EXPECTED,'reference':'Unicorn 2.1.4 M68000, original ROM procedures NemDecToRAM@0x1452 EniDec@0x171e and KosDec@0x189c','cases':results,'mismatches':0,'sega_frame_rgba_sha256':hashlib.sha256(pixels).hexdigest(),'scope':'Complete decompressed outputs; independent static two-plane compositor. No original whole-frame emulator, palette timing, audio or gameplay validation.'},indent=2))

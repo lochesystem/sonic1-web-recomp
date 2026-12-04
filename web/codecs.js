@@ -94,3 +94,20 @@ export function segaFrame(bytes) {
   for(let priority=0;priority<=1;priority++){plane(0,24,8,64,80,priority);plane(192,40,28,0,0,priority);}
   return {rgba:out,tiles:tiles.length/32,mapWords:map.length};
 }
+
+export function kosinski(bytes,offset,maxOutput=65536){
+  let p=offset,descriptor=0,left=0;const out=[];
+  const byte=()=>{if(p>=bytes.length)throw new Error('Kosinski truncado.');return bytes[p++];};
+  const load=()=>{descriptor=byte()|(byte()<<8);left=16;};load();
+  const bit=()=>{const b=descriptor&1;descriptor>>>=1;if(--left===0)load();return b;};
+  while(out.length<maxOutput){
+    if(bit()){out.push(byte());continue;}
+    let displacement,count;
+    if(!bit()){count=(bit()<<1|bit())+2;displacement=byte()-256;}
+    else {const low=byte(),high=byte();displacement=((high&0xf8)<<5|low)-8192;count=high&7;
+      if(count)count+=2;else {count=byte();if(count===0)return Uint8Array.from(out);if(count===1)continue;count++;}}
+    if(out.length+displacement<0||out.length+count>maxOutput)throw new Error('Referência Kosinski inválida.');
+    while(count--)out.push(out[out.length+displacement]);
+  }
+  throw new Error('Limite Kosinski excedido.');
+}

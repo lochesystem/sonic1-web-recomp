@@ -1,6 +1,6 @@
 {
   "rom_sha256": "46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6",
-  "reference": "Unicorn 2.1.4 M68000, original ROM procedures NemDecToRAM@0x1452 and EniDec@0x171e",
+  "reference": "Unicorn 2.1.4 M68000, original ROM procedures NemDecToRAM@0x1452 EniDec@0x171e and KosDec@0x189c",
   "cases": [
     {
       "name": "Sega logo patterns",
@@ -43,6 +43,27 @@
       "offset": 123226,
       "output_bytes": 1496,
       "sha256": "6f796f37052c1c1d9dfcb2523485d686e425c95eedca47bee000b9cc185243ef"
+    },
+    {
+      "name": "GHZ primary patterns",
+      "kind": "nemesis",
+      "offset": 247442,
+      "output_bytes": 14752,
+      "sha256": "7bdd84bc47b035f3f5218ff448dfe407e20375fed0fbfb24bf233315e49d2e36"
+    },
+    {
+      "name": "GHZ blocks",
+      "kind": "enigma",
+      "offset": 244978,
+      "output_bytes": 3512,
+      "sha256": "2898c48678fb1f7abaa4008d83748302f4d5ca22bc881ae1d55748ed63011675"
+    },
+    {
+      "name": "GHZ chunks",
+      "kind": "kosinski",
+      "offset": 258202,
+      "output_bytes": 41984,
+      "sha256": "3bd8570f3a6aedcb6d709abaf81834af445a1eb8f105d0380a92650c53368078"
     },
     {
       "name": "Sega logo tilemap base 0x200",
@@ -107,6 +128,38 @@
       "base": 32768,
       "output_bytes": 1496,
       "sha256": "da534696d5a2f80c670c25cbd822c516056ad9e1f04ecb46f7b168e78feee718"
+    },
+    {
+      "name": "GHZ blocks base 0x200",
+      "kind": "enigma",
+      "offset": 244978,
+      "base": 512,
+      "output_bytes": 3512,
+      "sha256": "d4fd4460e048a31f4a5504eca6e2618ce37811d543ecaf87698183b18b383540"
+    },
+    {
+      "name": "GHZ blocks base 0x2000",
+      "kind": "enigma",
+      "offset": 244978,
+      "base": 8192,
+      "output_bytes": 3512,
+      "sha256": "7d681fcd915eafee7d3896ec58691a860fa39cb4ee4454e6a385477947c42d4f"
+    },
+    {
+      "name": "GHZ blocks base 0x4000",
+      "kind": "enigma",
+      "offset": 244978,
+      "base": 16384,
+      "output_bytes": 3512,
+      "sha256": "ef19e436783f6f2fb9a35a1599813dcdd1227b6713c07e5767ff921ef5979e84"
+    },
+    {
+      "name": "GHZ blocks base 0x8000",
+      "kind": "enigma",
+      "offset": 244978,
+      "base": 32768,
+      "output_bytes": 3512,
+      "sha256": "1dee36a9aabd6b42a8e03fed9f19b8027e7f211fb32849aa65bbbdfbe174777a"
     }
   ],
   "mismatches": 0,

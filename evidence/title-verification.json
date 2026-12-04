@@ -1,0 +1,106 @@
+{
+  "rom_sha256": "46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6",
+  "reference": "Original TitleSonic@0xa61c and AnimateSprite in Unicorn/M68000. DisplaySprite@0xd604 stubbed to RTS, queue submission recorded.",
+  "ticks": 512,
+  "fields": [
+    "visible",
+    "y",
+    "frame"
+  ],
+  "mismatches": 0,
+  "checkpoints": [
+    {
+      "tick": 0,
+      "visible": false,
+      "y": 94,
+      "frame": 0
+    },
+    {
+      "tick": 29,
+      "visible": true,
+      "y": 94,
+      "frame": 0
+    },
+    {
+      "tick": 30,
+      "visible": true,
+      "y": 86,
+      "frame": 0
+    },
+    {
+      "tick": 38,
+      "visible": true,
+      "y": 22,
+      "frame": 0
+    },
+    {
+      "tick": 46,
+      "visible": true,
+      "y": 22,
+      "frame": 1
+    },
+    {
+      "tick": 86,
+      "visible": true,
+      "y": 22,
+      "frame": 6
+    },
+    {
+      "tick": 94,
+      "visible": true,
+      "y": 22,
+      "frame": 7
+    },
+    {
+      "tick": 102,
+      "visible": true,
+      "y": 22,
+      "frame": 6
+    },
+    {
+      "tick": 120,
+      "visible": true,
+      "y": 22,
+      "frame": 6
+    }
+  ],
+  "candidate_frame_hashes": [
+    {
+      "tick": 0,
+      "rgba_sha256": "994386c6c2cb6efcc320de6e977504bfdeb1c01eac003c51849a8daed2b34097"
+    },
+    {
+      "tick": 29,
+      "rgba_sha256": "47f457fb9a77658ec3f3e939aa61cb64515ac2bf3a5fedd91ed8be6990285e71"
+    },
+    {
+      "tick": 30,
+      "rgba_sha256": "5f34d1fff96ad683ebdfcfe8ba88f267ece5008e08ab04a90a67ed0586b1917d"
+    },
+    {
+      "tick": 38,
+      "rgba_sha256": "623c1189447bd31591bd66fc8d9c2d1fd98b3e601bfc00bfe9ca0e82ca4b9bdc"
+    },
+    {
+      "tick": 46,
+      "rgba_sha256": "c0b1d53b7399d7bf61ac0f8a4f7b1ca87d1638974f57c9cd03311f045093da02"
+    },
+    {
+      "tick": 86,
+      "rgba_sha256": "7ac9c46210147756e59b79d61b059d99f69ebb356349aafe1e0773ea83ea82c3"
+    },
+    {
+      "tick": 94,
+      "rgba_sha256": "ed41f118528ace5a11b593b0558aba08b644775cb5b34e3ac21be2dd94528014"
+    },
+    {
+      "tick": 102,
+      "rgba_sha256": "4402939580a96f249766bdb52670e1e9b819091a346538274b8eb7f19b9fa82e"
+    },
+    {
+      "tick": 120,
+      "rgba_sha256": "c442c2cf07e2c4ace776de4bee5c8930a442788b28a93f3917795fd20f2bb9b3"
+    }
+  ],
+  "scope": "Object timeline only. Frame hashes are candidate regression snapshots, not an independent emulator framebuffer comparison. Background scrolling, audio, full VDP and gameplay are outside this test."
+}

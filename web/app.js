@@ -1,9 +1,30 @@
 import { identify, calcSine } from './core.js';
 import { segaFrame, nemesis, enigma } from './codecs.js';
 import { unpackRom } from './rom.js';
+import { createTitle, titleState } from './title.js';
 const $ = id => document.getElementById(id);
 const canvas = $('view'), ctx = canvas.getContext('2d');
 let rom = null, running = false, last = 0, generation = 0;
+let titleScene=null,titleRunning=false,titleTicks=0,titleClock=0,titleSignature='';
+function paintTitle(){
+  if(!titleScene)return;
+  const state=titleState(titleTicks),signature=[state.visible,state.y,state.frame,state.water].join(':');
+  if(signature===titleSignature)return;titleSignature=signature;
+  $('title').getContext('2d').putImageData(new ImageData(titleScene.render(Math.floor(titleTicks)).rgba,320,224),0,0);
+}
+function restartTitle(){
+  if(!titleScene)return;titleTicks=0;titleClock=0;titleRunning=true;titleSignature='';
+  $('pauseTitle').textContent='Pausar';$('titleStatus').textContent='Abertura em execução · Sonic aparece após meio segundo.';paintTitle();
+}
+function startTitle(){
+  if(!titleScene)return;titleRunning=false;$('pauseTitle').textContent='Continuar';
+  $('titleStatus').textContent='Start reconhecido. A fase jogável será o próximo marco; esta versão termina na tela inicial.';
+}
+$('startTitle').addEventListener('click',startTitle);
+$('replayTitle').addEventListener('click',restartTitle);
+$('pauseTitle').addEventListener('click',()=>{if(!titleScene)return;titleRunning=!titleRunning;titleClock=0;$('pauseTitle').textContent=titleRunning?'Pausar':'Continuar';$('titleStatus').textContent=titleRunning?'Abertura em execução.':'Abertura pausada.';});
+$('title').addEventListener('keydown',event=>{if(event.code==='Enter'&&!event.repeat){event.preventDefault();startTitle();}});
+$('title').addEventListener('click',()=>{if(titleScene)$('title').focus();});
 function draw() {
   ctx.clearRect(0, 0, 600, 420);
   ctx.strokeStyle = '#223453'; ctx.lineWidth = 1;
@@ -18,7 +39,11 @@ function draw() {
   ctx.fillStyle='#ffd04f';ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();
 }
 $('rom').addEventListener('change', async event => {
-  const current=++generation; running=false; $('animate').textContent='Animar rotina'; rom=null;
+  const current=++generation;
+  titleScene=null;titleRunning=false;titleSignature='';
+  for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=true;
+  $('titleStatus').textContent='Selecione sua ROM para começar.';$('title').getContext('2d').clearRect(0,0,320,224);
+  running=false; $('animate').textContent='Animar rotina'; rom=null;
   $('angle').disabled=$('animate').disabled=true; $('assetsStatus').textContent='Aguardando ROM validada.'; $('sega').getContext('2d').clearRect(0,0,320,224); draw();
   const file=event.target.files[0]; if(!file)return;
   $('status').textContent='Validando tamanho e SHA-256…';
@@ -32,11 +57,14 @@ $('rom').addEventListener('change', async event => {
     if(artHash!=='e996d8ee5dee5c9f6f32079050c067e2761b7d06fd77f2f2e6c2169eeffd1d80'||mapHash!=='66fe58bf7aada73b6fcd5e557f73f699e47e3f604e9bb2dd5b3f3ce6d770fb09')throw new Error('Saída diferente da referência 68000.');
     $('sega').getContext('2d').putImageData(new ImageData(scene.rgba,320,224),0,0);
     $('assetsStatus').textContent=scene.tiles+' tiles · '+scene.mapWords+' entradas de mapa · descompactação conferida com a referência 68000';
+    titleScene=createTitle(bytes);for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=false;restartTitle();
     rom=new DataView(buffer); $('status').textContent=info.title+' · ROM validada · SHA-256 '+info.sha;
     $('angle').disabled=$('animate').disabled=false; draw();
   } catch(error) { if(current===generation) $('status').textContent=error.message; }
 });
 $('angle').addEventListener('input',draw);
 $('animate').addEventListener('click',()=>{running=!running;$('animate').textContent=running?'Pausar':'Animar rotina';});
-function frame(t){if(running&&rom&&t-last>=1000/60){$('angle').value=(Number($('angle').value)+1)&255;draw();last=t;}requestAnimationFrame(frame);}
+function frame(t){
+  if(titleRunning&&titleScene){if(titleClock)titleTicks+=Math.min(250,t-titleClock)*60/1000;titleClock=t;paintTitle();}
+  if(running&&rom&&t-last>=1000/60){$('angle').value=(Number($('angle').value)+1)&255;draw();last=t;}requestAnimationFrame(frame);}
 draw();requestAnimationFrame(frame);
