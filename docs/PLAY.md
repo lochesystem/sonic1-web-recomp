@@ -8,10 +8,10 @@ Carregue a ROM e use Start na tela inicial ou Iniciar/reiniciar teste. Setas mov
 
 Sprites são lidos dos mapas originais em 0x211E2, DPLC em 0x217FE e arte crua em 0x21AFE. A paleta Sonic vem de 0x2388. Os blocos/tabelas foram localizados por correspondência binária com s1disasm. Os dados não são distribuídos no código.
 
-## Limites explícitos
+## Terreno e limites — marco 0.5
 
-O piso é uma plataforma sintética desenhada no laboratório. Não há sensores de colisão originais, rampas, loops, câmera, anéis, inimigos ou áudio. O backdrop usa os dados já carregados da GHZ, mas isto não é o layout jogável da GHZ.
+O piso artificial foi substituído pelo layout original da GHZ. Veja TERRAIN.md para dados e sensores. A seção termina em X=1012 (limite do trecho de 1024 pixels); a câmera acompanha o jogador. Quedas fora do mapa reiniciam o trecho. Não há pontes, objetos, loops, anéis, inimigos nem áudio.
 
-O pulo usa constantes observadas (impulso 0x680, gravidade 0x38, corte ao soltar -0x400, aceleração aérea 0x18), com integração de estudo e colisão simplificada no piso. Não foi validado integralmente contra o original. Seleção/tempo de quadros da corrida e do salto são provisórios. Não chamar esse movimento completo de fiel ou 1:1.
+O pulo usa constantes observadas (impulso 0x680, gravidade 0x38, corte ao soltar -0x400, aceleração aérea 0x18), mas a integração completa não foi comparada ao motor original. Aterrissagem, câmera, escolha/tempo dos quadros e movimento em ângulos ainda são parciais. Os sensores isolados têm comparação independente; o movimento integrado tem testes de regressão do candidato. Não chamar esse movimento completo de fiel ou 1:1.
 
-Próximo passo: substituir a plataforma e a colisão por terreno/sensores originais e comparar replays de estado no mesmo tick.
+Próximo passo: comparar estados de movimento no mesmo tick com o original, corrigir aterrissagem/ângulos e depois implementar objetos de plataforma antes de ampliar o trecho.

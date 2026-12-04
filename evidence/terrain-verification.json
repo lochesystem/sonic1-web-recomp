@@ -1,0 +1,11 @@
+{
+  "nonempty_angle_queries": {
+    "floor": 3361,
+    "wall": 166
+  },
+  "rom_sha256": "46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6",
+  "cases": 26939,
+  "mismatches": 0,
+  "reference": "Unicorn M68000 executing original FindFloor@0x149ce and FindWall@0x14b0c, including their secondary scans and FindNearestTile. Foreground layout and chunks loaded into original RAM addresses.",
+  "scope": "Distance and angle outputs for sampled coordinates, normal and inverted scans. Excludes loop-behind object flag, full player integration, object platforms, full VDP and entire-level correctness."
+}

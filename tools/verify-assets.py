@@ -20,7 +20,8 @@ cases=[{'name':'Sega logo patterns','kind':'nemesis','offset':0x1dc00},
  {'name':'Title tilemap','kind':'enigma','offset':0x1e15a},
  {'name':'GHZ primary patterns','kind':'nemesis','offset':0x3c692},
  {'name':'GHZ blocks','kind':'enigma','offset':0x3bcf2},
- {'name':'GHZ chunks','kind':'kosinski','offset':0x3f09a}]
+ {'name':'GHZ chunks','kind':'kosinski','offset':0x3f09a},
+ {'name':'GHZ secondary patterns','kind':'nemesis','offset':0x3dcf2}]
 # Additional base tile inputs check Enigma's attribute/base arithmetic.
 cases += [dict(c,name=c['name']+f' base {base:#x}',base=base) for c in cases if c['kind']=='enigma' for base in (0x200,0x2000,0x4000,0x8000)]
 root=Path(__file__).resolve().parents[1]

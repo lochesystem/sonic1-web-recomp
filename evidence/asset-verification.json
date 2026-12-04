@@ -66,6 +66,13 @@
       "sha256": "3bd8570f3a6aedcb6d709abaf81834af445a1eb8f105d0380a92650c53368078"
     },
     {
+      "name": "GHZ secondary patterns",
+      "kind": "nemesis",
+      "offset": 253170,
+      "output_bytes": 11808,
+      "sha256": "4fab73008e9f868a067e77b2a914295e58c30a37cba3a3e61f1da957d794667d"
+    },
+    {
       "name": "Sega logo tilemap base 0x200",
       "kind": "enigma",
       "offset": 122978,

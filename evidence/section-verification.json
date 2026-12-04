@@ -1,0 +1,199 @@
+{
+  "sectionPixels": 1024,
+  "replayTicks": 600,
+  "walking": {
+    "trace": [
+      {
+        "tick": 0,
+        "x": 80,
+        "y": 944,
+        "angle": 252,
+        "grounded": true,
+        "cameraX": 0,
+        "cameraY": 848
+      },
+      {
+        "tick": 60,
+        "x": 121,
+        "y": 940,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 0,
+        "cameraY": 844
+      },
+      {
+        "tick": 120,
+        "x": 305,
+        "y": 945,
+        "angle": 4,
+        "grounded": true,
+        "cameraX": 145,
+        "cameraY": 849
+      },
+      {
+        "tick": 180,
+        "x": 639,
+        "y": 948,
+        "angle": 252,
+        "grounded": true,
+        "cameraX": 479,
+        "cameraY": 852
+      },
+      {
+        "tick": 240,
+        "x": 988,
+        "y": 879,
+        "angle": 252,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 783
+      },
+      {
+        "tick": 300,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 360,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 420,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 480,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 540,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      }
+    ],
+    "minimum": 876.62890625,
+    "endX": 1012
+  },
+  "jumping": {
+    "trace": [
+      {
+        "tick": 0,
+        "x": 80,
+        "y": 944,
+        "angle": 252,
+        "grounded": true,
+        "cameraX": 0,
+        "cameraY": 848
+      },
+      {
+        "tick": 60,
+        "x": 121,
+        "y": 940,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 0,
+        "cameraY": 844
+      },
+      {
+        "tick": 120,
+        "x": 306,
+        "y": 873,
+        "angle": 0,
+        "grounded": false,
+        "cameraX": 146,
+        "cameraY": 806
+      },
+      {
+        "tick": 180,
+        "x": 657,
+        "y": 947,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 497,
+        "cameraY": 851
+      },
+      {
+        "tick": 240,
+        "x": 1005,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 300,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 360,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 420,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 480,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      },
+      {
+        "tick": 540,
+        "x": 1012,
+        "y": 876,
+        "angle": 0,
+        "grounded": true,
+        "cameraX": 704,
+        "cameraY": 780
+      }
+    ],
+    "minimum": 846.09375,
+    "endX": 1012
+  },
+  "tapJumpMinY": 903.90625,
+  "heldJumpMinY": 849.15625,
+  "scope": "Candidate integration/regression checks over real terrain; not an independent full original-engine replay comparison."
+}
