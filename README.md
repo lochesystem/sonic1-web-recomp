@@ -2,11 +2,15 @@
 
 Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegador.
 
-## Estado real — marco 0.1
+## Estado real — marco 0.2
 
-Há uma página web que valida a ROM e executa uma tradução manual de **CalcSine** em JavaScript. Ainda **não há jogo jogável**, CPU recompilada completa, renderização de fases ou áudio. O frontend não usa um emulador. Unicorn é usado apenas no teste de referência offline.
+Há uma página web que valida a ROM, reconstrói o quadro final do **logo SEGA** e executa uma tradução manual de **CalcSine** em JavaScript. Os descompactadores Nemesis e Enigma em JavaScript foram comparados com as rotinas 68000 originais em 14 casos (dados SEGA/título e bases de tiles alternativas). Ainda **não há jogo jogável**, CPU recompilada completa, renderização de fases ou áudio. O frontend não usa um emulador. Unicorn é usado apenas no teste de referência offline.
 
 A ROM enviada corresponde à revisão USA/Europe de 512 KiB, SHA-256 `46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6`. Outras revisões são recusadas neste marco para não aplicar endereços errados.
+
+## Validar no navegador
+
+Abra https://lochesystem.github.io/sonic1-web-recomp/ e siga [os critérios de validação](docs/VALIDATION.md).
 
 ## Executar
 
@@ -14,7 +18,7 @@ A ROM enviada corresponde à revisão USA/Europe de 512 KiB, SHA-256 `46160baa06
 python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-Abra http://localhost:8080 e selecione a ROM **descompactada** (.md/.bin/.gen). O arquivo permanece no navegador; não há upload, CDN ou backend. O .zip é aceito apenas pelas ferramentas Python. A animação demonstra a rotina matemática; não é uma cena de gameplay.
+Abra http://localhost:8080 e selecione a ROM ou o **ZIP original** (.zip/.md/.bin/.gen). O arquivo permanece no navegador; não há upload, CDN ou backend. ZIP armazenado ou deflate é descompactado localmente com DecompressionStream; a ROM resultante passa pela mesma verificação SHA-256. O logo é um quadro estático reconstruído de 123 tiles e 1.312 entradas de mapa; não reproduz ainda a animação, timing ou som da abertura. A bolinha demonstra a rotina matemática; não é gameplay.
 
 ## Verificar contra o 68000 original
 
@@ -23,6 +27,7 @@ Requer Python 3.10+, Node 22+ e as dependências de `tools/requirements.txt`.
 ```sh
 python3 -m pip install -r tools/requirements.txt
 python3 tools/verify.py /caminho/Sonic.md
+python3 tools/verify-assets.py /caminho/Sonic.md
 # Também aceita o ZIP original.
 ```
 
@@ -36,13 +41,14 @@ npm run rea:doctor
 npm run rea -- providers
 ```
 
-O REA 7.0.0 foi instalado e seu transporte MCP foi testado neste ambiente. **Ghidra/Hopper/IDA/Kuna não estão instalados/configurados**, portanto a decompilação nativa pelo REA ainda não está disponível. CalcSine foi localizada por assinatura, inspecionada com Capstone e validada com Unicorn; não atribuímos essa tradução ao REA.
+O REA 7.0.0 foi instalado e seu transporte MCP foi testado neste ambiente. Ghidra 12.2 e JDK Temurin 25 foram instalados e o Ghidra conseguiu importar e analisar a ROM. **A integração REA → Ghidra não está operacional neste host:** a criação do socket Unix local da ponte falhou com `Operation not permitted`. Não alteramos a ponte ou as restrições do host. Como alternativa, `tools/ghidra/ExportSonic.java` permite inspecionar três entradas conhecidas via Ghidra headless diretamente; isso não é execução via REA. Consulte [a configuração](docs/GHIDRA.md).
 
+As traduções web foram escritas a partir das instruções/formato observados e validadas com Unicorn. Não foram geradas automaticamente pelo REA.
 Para registrar no seu agente, execute `npx rea-agents@7.0.0 setup` de um diretório confiável fora da pasta que será analisada. Reinicie o agente após configurar. Veja [o plano](docs/PLAN.md) e [a evidência da rotina](docs/CALCSINE.md).
 
 ## Publicação
 
-O workflow incluído publica somente `web/` no GitHub Pages, por execução manual. Primeiro selecione **GitHub Actions** em Settings → Pages. Nenhuma ROM ou asset extraído é incluído. Quem abrir o site deve selecionar sua própria ROM.
+O workflow incluído publica somente `web/` no GitHub Pages, automaticamente em mudanças web na main e por execução manual. O Pages deste repositório já está configurado. Nenhuma ROM ou asset extraído é incluído. Quem abrir o site deve selecionar sua própria ROM.
 
 ## Fontes e escopo
 

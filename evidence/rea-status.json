@@ -4,11 +4,20 @@
   "mcp_doctor": {
     "healthy": true,
     "tools_expected": 274,
-    "tools_observed": 274,
-    "prompts_observed": 6,
-    "initialize": true,
-    "request_flow": true
+    "tools_observed": 274
   },
-  "native_provider_configured": false,
-  "note": "MCP adapter only; no live agent registration or native ROM decompilation established."
+  "ghidra": {
+    "version": "12.2",
+    "jdk": "Temurin 25.0.5.1+2",
+    "installed": true,
+    "headless_import": true,
+    "direct_function_inspection": [
+      "CalcSine@0x29da",
+      "NemDecToRAM@0x1452",
+      "EniDec@0x171e"
+    ],
+    "rea_bridge_operational": false,
+    "reason": "Unix socket creation denied: java.net.SocketException: Operation not permitted"
+  },
+  "scope": "Direct Ghidra inspection is separate from the REA MCP bridge; no automatic whole-game recompilation."
 }

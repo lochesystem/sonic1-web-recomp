@@ -1,0 +1,115 @@
+{
+  "rom_sha256": "46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6",
+  "reference": "Unicorn 2.1.4 M68000, original ROM procedures NemDecToRAM@0x1452 and EniDec@0x171e",
+  "cases": [
+    {
+      "name": "Sega logo patterns",
+      "kind": "nemesis",
+      "offset": 121856,
+      "output_bytes": 3936,
+      "sha256": "e996d8ee5dee5c9f6f32079050c067e2761b7d06fd77f2f2e6c2169eeffd1d80"
+    },
+    {
+      "name": "Sega logo tilemap",
+      "kind": "enigma",
+      "offset": 122978,
+      "output_bytes": 2624,
+      "sha256": "66fe58bf7aada73b6fcd5e557f73f699e47e3f604e9bb2dd5b3f3ce6d770fb09"
+    },
+    {
+      "name": "Title foreground patterns",
+      "kind": "nemesis",
+      "offset": 123502,
+      "output_bytes": 8128,
+      "sha256": "748e36eee75fbf6758d2c1fa104af0ebff250190382b6aacf09d76d3b8bc0814"
+    },
+    {
+      "name": "Title Sonic patterns",
+      "kind": "nemesis",
+      "offset": 127610,
+      "output_bytes": 16800,
+      "sha256": "a0e695707e327a77a871fcf8a567afd51d0feedd0feee2b8b7215a4090dc7043"
+    },
+    {
+      "name": "Title trademark patterns",
+      "kind": "nemesis",
+      "offset": 134216,
+      "output_bytes": 64,
+      "sha256": "ff152f70a17110ee38bd1ee3320b450724c6de909dfbf9eb91356c82f2f06256"
+    },
+    {
+      "name": "Title tilemap",
+      "kind": "enigma",
+      "offset": 123226,
+      "output_bytes": 1496,
+      "sha256": "6f796f37052c1c1d9dfcb2523485d686e425c95eedca47bee000b9cc185243ef"
+    },
+    {
+      "name": "Sega logo tilemap base 0x200",
+      "kind": "enigma",
+      "offset": 122978,
+      "base": 512,
+      "output_bytes": 2624,
+      "sha256": "36830137a7bc5dc3b327fde2549a30ac50709db5c7e20bb676c1693e51e49439"
+    },
+    {
+      "name": "Sega logo tilemap base 0x2000",
+      "kind": "enigma",
+      "offset": 122978,
+      "base": 8192,
+      "output_bytes": 2624,
+      "sha256": "74b5627b6f8a16862ea7ef85601fb4f1b7b764e062d35144eb243f74f0a90268"
+    },
+    {
+      "name": "Sega logo tilemap base 0x4000",
+      "kind": "enigma",
+      "offset": 122978,
+      "base": 16384,
+      "output_bytes": 2624,
+      "sha256": "461b735c480d15dc73793d1d3a6cbbff2b611ad8e91db466c1eaa921e364a964"
+    },
+    {
+      "name": "Sega logo tilemap base 0x8000",
+      "kind": "enigma",
+      "offset": 122978,
+      "base": 32768,
+      "output_bytes": 2624,
+      "sha256": "2a369586c69e656f12aa643afb8a76326f62d36b9be0bbb8908355d907290c40"
+    },
+    {
+      "name": "Title tilemap base 0x200",
+      "kind": "enigma",
+      "offset": 123226,
+      "base": 512,
+      "output_bytes": 1496,
+      "sha256": "acba813fb5b113d8f3e4b7215018670d606ecb82e527afc81926e93577b4d225"
+    },
+    {
+      "name": "Title tilemap base 0x2000",
+      "kind": "enigma",
+      "offset": 123226,
+      "base": 8192,
+      "output_bytes": 1496,
+      "sha256": "50dea2d9e31eeaaead5587451b54a043994c8344ae2c02d12b6032219ab2c64c"
+    },
+    {
+      "name": "Title tilemap base 0x4000",
+      "kind": "enigma",
+      "offset": 123226,
+      "base": 16384,
+      "output_bytes": 1496,
+      "sha256": "d9c3011fdecf4d10f7e8716742d80eae2f57b591745ebe7986f2ef53362a6d9b"
+    },
+    {
+      "name": "Title tilemap base 0x8000",
+      "kind": "enigma",
+      "offset": 123226,
+      "base": 32768,
+      "output_bytes": 1496,
+      "sha256": "da534696d5a2f80c670c25cbd822c516056ad9e1f04ecb46f7b168e78feee718"
+    }
+  ],
+  "mismatches": 0,
+  "sega_frame_rgba_sha256": "c6235fa0aeb633f81b4ecd253dd7e67656826ff4ff05f3c939ad02bb6ae26e47",
+  "scope": "Complete decompressed outputs; independent static two-plane compositor. No original whole-frame emulator, palette timing, audio or gameplay validation."
+}

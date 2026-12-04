@@ -1,18 +1,27 @@
-# Plano do port
+# Plano verificável do port
 
-1. **Identidade e primeira rotina:** validar ROM, traduzir CalcSine e testar contra M68000. Implementado.
-2. **Análise com REA:** instalar um provedor compatível, importar como binário Motorola 68000 big-endian no endereço 0 e confirmar vetores/reset e funções. Documentar evidências e limitações. Pendente.
-3. **Escolher arquitetura:** avaliar compilação do código traduzido para WebAssembly via Emscripten, preservando RAM, larguras inteiras, registradores e acesso ao barramento. Avaliar segagenesisrecomp e s1-port, suas dependências/licenças e diferenças de revisão antes de adotar. Pendente.
-4. **Runtime mínimo web:** VDP, plano de fundo, sprites, controles, interrupções e agendamento. Primeiro marco visual: tela SEGA/título fiel. Pendente.
-5. **Green Hill Act 1:** física, colisões, objetos e câmera. Replays determinísticos comparados com execução original. Pendente.
-6. **Áudio e restante do jogo:** Z80/YM2612/PSG, fases, chefes, especiais e final. Pendente.
+Repositório: https://github.com/lochesystem/sonic1-web-recomp
+Laboratório: https://lochesystem.github.io/sonic1-web-recomp/
 
-O port do jogo inteiro é um projeto progressivo. Não chamar um emulador compilado para WASM de recompilação do jogo. Manter contadores explícitos de fallback caso a arquitetura escolhida use interpretação.
+| Marco | Estado | O que o usuário valida | Critério técnico |
+|---|---|---|---|
+| 0 — identidade/CalcSine | Concluído | ZIP/ROM aceito, seno/cosseno e bolinha | SHA-256 exato e 66.560 casos de D0/D1 sem divergência |
+| 1 — primeira imagem | Concluído | Logo SEGA original, estático, fundo branco, sem som | Saída completa de Nemesis/Enigma igual ao 68000; compositor independente confere pixels |
+| 2 — tela inicial | Pendente | Sonic, cenário, logotipo e resposta ao Start | Tiles/paletas, sprites, prioridade e animação comparados à referência; sem gameplay ainda |
+| 3 — movimento | Pendente | Sonic anda, acelera, freia, pula e rola em trecho simples | Replays com posição/velocidade/estado comparados no mesmo tick |
+| 4 — Green Hill Act 1 | Pendente | Câmera, rampas, loops, anéis, inimigos, dano e fim do ato | Completar a fase e comparar estados/eventos; não usar física aproximada |
+| 5 — jogo completo | Pendente | Outras fases, água, especiais, chefes, áudio e final | Cobertura registrada por ato e sistema; regressões automatizadas |
 
-## Repositório pretendido
+## Arquitetura
 
-Repositório: https://github.com/lochesystem/sonic1-web-recomp. Criado em 4 de dezembro de 2026. A base web, ferramentas e evidências ficam versionadas nele; a ROM é uma entrada local e não faz parte do repositório.
+Este marco usa JavaScript para descompactação e um compositor Canvas de dois planos. Isso permite validar dados e regras antes de decidir a base final do port. Ainda não existe tradução completa da CPU ou runtime completo do Mega Drive. A escolha entre continuar traduzindo lógica, adaptar um port existente ou integrar um recompilador C/WASM permanece pendente de avaliação técnica e de licenças. Não prometemos que os decodificadores implementados equivalem a um port completo.
 
-## Validação futura
+O disassembly s1disasm é uma referência de pesquisa. s1-port requer REV01 (nossa ROM é REV00). Avaliar diferenças antes de reutilizar código. segagenesisrecomp é outro candidato; documentar eventual fallback interpretado. Um emulador compilado para WASM não deve ser apresentado como recompilação do jogo.
 
-Capturar entradas, estado inicial, RNG, RAM relevante e hashes de quadros. Comparar o port e uma referência independente no mesmo tick; investigar a primeira divergência. Testes visuais isolados não estabelecem equivalência de física.
+## Análise
+
+Ghidra headless instalado/funcional. Ponte REA→Ghidra bloqueada pelo socket local neste ambiente. Três entradas conhecidas foram inspecionadas diretamente no Ghidra; isso não garante descoberta de todas as funções nem pseudocódigo correto. A validação de traduções continua baseada na execução original em Unicorn.
+
+## Próxima entrega
+
+Tela inicial estática composta dos dados reais, depois sprites/animação e Start. Os codecs já foram verificados com os dados comprimidos da tela inicial. Acrescentar controle explícito de modos de jogo e temporização antes de avançar para movimento.
