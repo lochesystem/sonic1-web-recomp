@@ -1,6 +1,6 @@
-# Validar o marco 0.5.0
+# Validar o marco 0.5.1
 
-1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.5.0**.
+1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.5.1**.
 2. Selecione o mesmo ZIP original ou a ROM .md/.bin/.gen. Ela permanece no navegador.
 3. Na tela inicial, Sonic deve aparecer após meio segundo, subir e mover o dedo. A água muda de cor; o cenário permanece parado.
 4. Teste **Pausar**, **Continuar** e **Reiniciar abertura**.
@@ -21,7 +21,7 @@ Hashes de quadros do título são snapshots de regressão do candidato, **não**
 - `verify-ground.py`: 9.219 saídas de inércia de chão iguais às rotinas originais; detalhes e limites em PLAY.md.
 
 
-## Carregamento automático (0.5.0)
+## Carregamento automático (0.5.1)
 
 - Na primeira visita, selecione o ZIP/ROM validado. Aguarde a mensagem de ROM guardada neste navegador.
 - Recarregue: a abertura deve aparecer automaticamente, com a mensagem de ROM carregada automaticamente, sem selecionar arquivo.
@@ -31,7 +31,7 @@ Hashes de quadros do título são snapshots de regressão do candidato, **não**
 
 O IndexedDB guarda somente a ROM qualificada, após validação de identidade e carregamento. O armazenamento é local ao aparelho/perfil/origem e pode ser limpo pelo usuário ou navegador. Não há envio da ROM para GitHub ou outro servidor. Não confundir este armazenamento de ROM com savegame: progresso do jogo não é persistido por esta mudança.
 
-## Terreno (0.5.0)
+## Terreno (0.5.1)
 
 - `python3 tools/verify-terrain.py CAMINHO_ROM`: 26.939 consultas de chão/parede normais e invertidas, comparando distância e ângulo com o 68000 original. Zero divergências; detalhes em TERRAIN.md.
 - `node tools/verify-section.mjs CAMINHO_ROM_BIN`: percurso de 600 ticks, aterrissagem, contato dos pés, limite do trecho, pulos de altura variável e repetibilidade. É regressão da integração candidata, não prova independente da física completa.

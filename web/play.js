@@ -8,7 +8,7 @@ export function groundSpeed(speed,direction){
 }
 export const SECTION_END=1024;
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
-export function newPlayer(){return {x:80*256,y:944*256,vx:0,vy:0,inertia:0,angle:0,grounded:true,facing:1,wasJump:false,ticks:0,cameraX:0,cameraY:848,reachedEnd:false};}
+export function newPlayer(){return {x:80*256,y:944*256,vx:0,vy:0,inertia:0,angle:0,grounded:true,facing:1,wasJump:false,ticks:0,cameraX:0,cameraY:808,reachedEnd:false};}
 export function stepTerrainPlayer(p,input,world,rom){
   if(p.grounded){
     const slope=calcSine(rom,p.angle).sine;
@@ -56,7 +56,7 @@ export function stepTerrainPlayer(p,input,world,rom){
   if(p.y>world.height*256){Object.assign(p,newPlayer());p.fell=true;}
   p.wasJump=input.jump;p.ticks++;
   const targetX=clamp(p.x/256-160,0,SECTION_END-320);p.cameraX+=clamp(targetX-p.cameraX,-16,16);
-  let targetY=p.cameraY;if(p.grounded)targetY=p.y/256-96;else if(p.y/256-p.cameraY<40)targetY=p.y/256-40;else if(p.y/256-p.cameraY>184)targetY=p.y/256-184;
+  let targetY=p.cameraY;if(p.grounded)targetY=p.y/256-136;else if(p.y/256-p.cameraY<80)targetY=p.y/256-80;else if(p.y/256-p.cameraY>184)targetY=p.y/256-184;
   p.cameraY=clamp(p.cameraY+clamp(targetY-p.cameraY,-16,16),0,world.height-224);
 }
 export class PlayLab {

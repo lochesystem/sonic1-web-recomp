@@ -10,7 +10,7 @@
         "angle": 252,
         "grounded": true,
         "cameraX": 0,
-        "cameraY": 848
+        "cameraY": 808
       },
       {
         "tick": 60,
@@ -19,7 +19,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 0,
-        "cameraY": 844
+        "cameraY": 804
       },
       {
         "tick": 120,
@@ -28,7 +28,7 @@
         "angle": 4,
         "grounded": true,
         "cameraX": 145,
-        "cameraY": 849
+        "cameraY": 809
       },
       {
         "tick": 180,
@@ -37,7 +37,7 @@
         "angle": 252,
         "grounded": true,
         "cameraX": 479,
-        "cameraY": 852
+        "cameraY": 812
       },
       {
         "tick": 240,
@@ -46,7 +46,7 @@
         "angle": 252,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 783
+        "cameraY": 743
       },
       {
         "tick": 300,
@@ -55,7 +55,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 360,
@@ -64,7 +64,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 420,
@@ -73,7 +73,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 480,
@@ -82,7 +82,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 540,
@@ -91,7 +91,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       }
     ],
     "minimum": 876.62890625,
@@ -106,7 +106,7 @@
         "angle": 252,
         "grounded": true,
         "cameraX": 0,
-        "cameraY": 848
+        "cameraY": 808
       },
       {
         "tick": 60,
@@ -115,7 +115,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 0,
-        "cameraY": 844
+        "cameraY": 804
       },
       {
         "tick": 120,
@@ -124,7 +124,7 @@
         "angle": 0,
         "grounded": false,
         "cameraX": 146,
-        "cameraY": 806
+        "cameraY": 766
       },
       {
         "tick": 180,
@@ -133,7 +133,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 497,
-        "cameraY": 851
+        "cameraY": 811
       },
       {
         "tick": 240,
@@ -142,7 +142,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 300,
@@ -151,7 +151,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 360,
@@ -160,7 +160,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 420,
@@ -169,7 +169,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 480,
@@ -178,7 +178,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       },
       {
         "tick": 540,
@@ -187,7 +187,7 @@
         "angle": 0,
         "grounded": true,
         "cameraX": 704,
-        "cameraY": 780
+        "cameraY": 740
       }
     ],
     "minimum": 846.09375,

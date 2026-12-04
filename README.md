@@ -2,7 +2,7 @@
 
 Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegador.
 
-## Estado real — marco 0.5.0
+## Estado real — marco 0.5.1
 
 O laboratório reconstrói a tela inicial animada, o logo SEGA e agora os **primeiros 1.024 pixels da Green Hill Act 1**, usando mapas, arte e colisões da ROM. Start abre esse trecho: setas movem, Espaço/Z pulam, com botões de toque disponíveis. A câmera acompanha o Sonic pelas pequenas inclinações. A ROM é guardada localmente após a primeira seleção válida.
 
