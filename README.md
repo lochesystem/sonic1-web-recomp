@@ -2,7 +2,7 @@
 
 Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegador.
 
-## Estado real — marco 0.4
+## Estado real — marco 0.4.1
 
 Há uma página web que valida a ROM, reconstrói a **tela inicial animada** e o quadro final do **logo SEGA** e executa uma tradução manual de **CalcSine** em JavaScript. Os descompactadores Nemesis, Enigma e Kosinski em JavaScript foram comparados com as rotinas 68000 originais em 21 casos (dados SEGA/título/GHZ e bases de tiles alternativas). A animação do objeto Sonic foi comparada com a lógica original em 512 ticks, sem diferenças em visibilidade, posição vertical ou quadro. Há um **teste controlável em piso artificial**, com sprite/DPLC originais, aceleração/frenagem de chão verificadas e um pulo de estudo. Ainda **não há a fase original jogável**, CPU recompilada completa, renderização da fase de gameplay ou áudio. O cenário da tela inicial permanece parado; Sonic e a paleta da água são animados. O botão Start abre o teste de movimento. Setas andam, Espaço/Z pulam; botões de toque também estão disponíveis. Pulo integrado, animação da corrida e colisão do piso ainda são provisórios; não foram validados integralmente contra o jogo. O frontend não usa um emulador. Unicorn é usado apenas no teste de referência offline.
 
@@ -11,6 +11,10 @@ A ROM enviada corresponde à revisão USA/Europe de 512 KiB, SHA-256 `46160baa06
 ## Validar no navegador
 
 Abra https://lochesystem.github.io/sonic1-web-recomp/ e siga [os critérios de validação](docs/VALIDATION.md).
+
+## Abrir sem selecionar o arquivo toda vez
+
+Após a primeira seleção válida, a ROM é guardada em IndexedDB neste navegador. Nas próximas visitas a abertura carrega automaticamente, com a identidade revalidada. O botão **Esquecer ROM salva** remove a cópia local. Não há envio da ROM ao servidor. Em outro aparelho/perfil ou após limpar os dados do site, selecione o arquivo novamente. Se o armazenamento estiver indisponível, a seleção manual ainda permite jogar naquela sessão.
 
 ## Executar
 

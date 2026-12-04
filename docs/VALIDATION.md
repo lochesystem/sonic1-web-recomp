@@ -1,6 +1,6 @@
-# Validar o marco 0.4
+# Validar o marco 0.4.1
 
-1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.4**.
+1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.4.1**.
 2. Selecione o mesmo ZIP original ou a ROM .md/.bin/.gen. Ela permanece no navegador.
 3. Na tela inicial, Sonic deve aparecer após meio segundo, subir e mover o dedo. A água muda de cor; o cenário permanece parado.
 4. Teste **Pausar**, **Continuar** e **Reiniciar abertura**.
@@ -19,3 +19,14 @@ Ainda não há música, fase original, transição original de Start para GHZ ou
 Hashes de quadros do título são snapshots de regressão do candidato, **não** uma comparação independente com framebuffer do Mega Drive. A composição teve inspeção visual; não afirmamos precisão integral do VDP, áudio ou temporização de toda a abertura. Cores usam escala digital linear de 3 bits por canal.
 
 - `verify-ground.py`: 9.219 saídas de inércia de chão iguais às rotinas originais; detalhes e limites em PLAY.md.
+
+
+## Carregamento automático (0.4.1)
+
+- Na primeira visita, selecione o ZIP/ROM validado. Aguarde a mensagem de ROM guardada neste navegador.
+- Recarregue: a abertura deve aparecer automaticamente, com a mensagem de ROM carregada automaticamente, sem selecionar arquivo.
+- Selecionar um arquivo inválido não deve substituir a cópia válida guardada. Ao recarregar, a cópia anterior continua funcionando.
+- Clique em Esquecer ROM salva: a cópia local é removida e os controles são desativados. Recarregar não deve restaurar o jogo até uma nova seleção válida.
+- Se o navegador não permitir guardar a ROM, o jogo ainda deve funcionar naquela sessão e informar que a seleção será necessária novamente.
+
+O IndexedDB guarda somente a ROM qualificada, após validação de identidade e carregamento. O armazenamento é local ao aparelho/perfil/origem e pode ser limpo pelo usuário ou navegador. Não há envio da ROM para GitHub ou outro servidor. Não confundir este armazenamento de ROM com savegame: progresso do jogo não é persistido por esta mudança.

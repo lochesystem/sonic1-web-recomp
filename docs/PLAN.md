@@ -24,4 +24,4 @@ Ghidra headless instalado/funcional. Ponte REA→Ghidra bloqueada pelo socket lo
 
 ## Próxima entrega
 
-Tela inicial composta e Sonic animado já implementados. Start confirma a entrada e informa o limite atual; não faz transição para gameplay. Próximo marco: movimento e colisão de Sonic em trecho simples de GHZ, com replay determinístico e comparação de posição/velocidade com a referência. Scrolling da tela inicial e áudio continuam pendentes.
+Tela inicial e estudo de movimento em piso artificial disponíveis. Start abre esse estudo. A versão 0.4.1 guarda a ROM localmente e restaura a abertura nas próximas visitas. Próximo marco: terreno e sensores de colisão originais em trecho de GHZ, com replays comparados à referência. Scrolling da tela inicial e áudio continuam pendentes.

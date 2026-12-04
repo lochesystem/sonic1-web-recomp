@@ -3,7 +3,8 @@ import { segaFrame, nemesis, enigma } from './codecs.js';
 import { unpackRom } from './rom.js';
 import { createTitle, titleState } from './title.js';
 import { PlayLab } from './play.js';
-let playLab=null;
+import { readSavedRom, saveRom, forgetRom } from './rom-cache.js';
+let playLab=null,hasSavedRom=false;
 const $ = id => document.getElementById(id);
 const canvas = $('view'), ctx = canvas.getContext('2d');
 let rom = null, running = false, last = 0, generation = 0;
@@ -40,16 +41,18 @@ function draw() {
   ctx.strokeStyle='#ffd04f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(300,210);ctx.lineTo(x,y);ctx.stroke();
   ctx.fillStyle='#ffd04f';ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();
 }
-$('rom').addEventListener('change', async event => {
-  const current=++generation;if(playLab){playLab.destroy();playLab=null;}$('playStatus').textContent='Carregue a ROM e pressione Start ou Iniciar teste.';
+function resetGame(){
+  if(playLab){playLab.destroy();playLab=null;}$('playStatus').textContent='Carregue a ROM e pressione Start ou Iniciar teste.';$('playSpeed').textContent='0.00 px/quadro';
   titleScene=null;titleRunning=false;titleSignature='';
   for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=true;
   $('titleStatus').textContent='Selecione sua ROM para começar.';$('title').getContext('2d').clearRect(0,0,320,224);
   running=false; $('animate').textContent='Animar rotina'; rom=null;
   $('angle').disabled=$('animate').disabled=true; $('assetsStatus').textContent='Aguardando ROM validada.'; $('sega').getContext('2d').clearRect(0,0,320,224); draw();
-  const file=event.target.files[0]; if(!file)return;
-  $('status').textContent='Validando tamanho e SHA-256…';
-  try { const buffer=await unpackRom(await file.arrayBuffer()), info=await identify(buffer); if(current!==generation)return;
+}
+async function loadRom(source,{saved=false}={}){
+  const current=++generation;resetGame();$('forgetRom').disabled=true;
+  $('status').textContent=saved?'Carregando a ROM guardada neste navegador…':'Validando tamanho e SHA-256…';
+  try { const buffer=await unpackRom(await source), info=await identify(buffer); if(current!==generation)return;
     const bytes=new Uint8Array(buffer), scene=segaFrame(bytes);
     const patterns=nemesis(bytes,0x1dc00), words=enigma(bytes,0x1e062), mapBytes=new Uint8Array(words.length*2), mapView=new DataView(mapBytes.buffer);
     words.forEach((word,i)=>mapView.setUint16(i*2,word,false));
@@ -60,14 +63,37 @@ $('rom').addEventListener('change', async event => {
     $('sega').getContext('2d').putImageData(new ImageData(scene.rgba,320,224),0,0);
     $('assetsStatus').textContent=scene.tiles+' tiles · '+scene.mapWords+' entradas de mapa · descompactação conferida com a referência 68000';
     titleScene=createTitle(bytes);playLab=new PlayLab(bytes,titleScene);for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=false;restartTitle();
-    rom=new DataView(buffer); $('status').textContent=info.title+' · ROM validada · SHA-256 '+info.sha;
-    $('angle').disabled=$('animate').disabled=false; draw();
-  } catch(error) { if(current===generation) $('status').textContent=error.message; }
+    rom=new DataView(buffer);$('status').textContent=info.title+' · ROM validada'+(saved?' · carregada automaticamente':'');
+    $('angle').disabled=$('animate').disabled=false;draw();
+    if(saved){hasSavedRom=true;$('cacheStatus').textContent='ROM carregada automaticamente deste navegador. Você já pode apertar Start.';}
+    else{
+      try{await saveRom(buffer);hasSavedRom=true;if(current===generation)$('cacheStatus').textContent='ROM guardada neste navegador. Nas próximas visitas, a abertura carregará automaticamente.';}
+      catch(error){if(current===generation)$('cacheStatus').textContent='Você pode jogar agora, mas não foi possível guardar a ROM neste navegador. Será necessário selecioná-la novamente na próxima visita.';}
+    }
+  }catch(error){
+    if(current===generation){resetGame();$('status').textContent=error.message;if(saved)$('cacheStatus').textContent='A cópia guardada não pôde ser carregada. Selecione o ZIP original novamente.';}
+  }finally{if(current===generation)$('forgetRom').disabled=!hasSavedRom;}
+}
+$('rom').addEventListener('change',event=>{
+  const file=event.target.files[0];if(file)loadRom(file.arrayBuffer());
 });
+$('forgetRom').addEventListener('click',async()=>{
+  const current=++generation;resetGame();$('rom').value='';$('rom').disabled=true;$('forgetRom').disabled=true;
+  try{await forgetRom();hasSavedRom=false;if(current===generation){$('status').textContent='Selecione a ROM ou o ZIP original para começar.';$('cacheStatus').textContent='Cópia guardada removida deste navegador. Seu arquivo original não foi alterado.';}}
+  catch(error){if(current===generation)$('cacheStatus').textContent='Não foi possível remover a cópia guardada. Tente novamente.';}
+  finally{if(current===generation){$('forgetRom').disabled=!hasSavedRom;$('rom').disabled=false;}}
+});
+async function restoreRom(){
+  const pending=generation;
+  try{const buffer=await readSavedRom();if(generation!==pending)return;
+    if(buffer){hasSavedRom=true;await loadRom(buffer,{saved:true});}
+    else $('cacheStatus').textContent='Selecione sua ROM uma vez. Ela ficará guardada somente neste navegador.';
+  }catch(error){if(generation===pending)$('cacheStatus').textContent='O armazenamento local não está disponível. Selecione a ROM para jogar nesta sessão.';}
+}
 $('angle').addEventListener('input',draw);
 $('animate').addEventListener('click',()=>{running=!running;$('animate').textContent=running?'Pausar':'Animar rotina';});
 function frame(t){
   if(playLab)playLab.update(t);
   if(titleRunning&&titleScene){if(titleClock)titleTicks+=Math.min(250,t-titleClock)*60/1000;titleClock=t;paintTitle();}
   if(running&&rom&&t-last>=1000/60){$('angle').value=(Number($('angle').value)+1)&255;draw();last=t;}requestAnimationFrame(frame);}
-draw();requestAnimationFrame(frame);
+draw();requestAnimationFrame(frame);restoreRom();
