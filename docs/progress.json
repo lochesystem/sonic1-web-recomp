@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-12-05",
   "baseline_version": "0.9.0",
-  "baseline_commit": "5ced2f2ab412f808d0d68ebe486dc7bde5355150",
+  "baseline_commit": "19f970c6392a4ada5475edd0d31fce22001031a0",
   "method": "100 weighted scope points; binary credit per explicitly scoped task, including completed prototypes. Planning estimate, not measured engineering hours or full-game fidelity.",
   "categories": [
     {

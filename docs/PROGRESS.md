@@ -1,6 +1,6 @@
 # Acompanhamento do port
 
-Base: **0.9.0**, atualizada em **2026-12-05**. Runtime de referência: [`5ced2f2`](https://github.com/lochesystem/sonic1-web-recomp/commit/5ced2f2ab412f808d0d68ebe486dc7bde5355150).
+Base: **0.9.0**, atualizada em **2026-12-05**. Runtime de referência: [`19f970c`](https://github.com/lochesystem/sonic1-web-recomp/commit/19f970c6392a4ada5475edd0d31fce22001031a0).
 
 **21% do escopo concluído · 79% restante · 16/53 pacotes concluídos.**
 
