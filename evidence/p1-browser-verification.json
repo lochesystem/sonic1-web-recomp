@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-05",
+  "version": "0.10.0",
+  "merge_commit": "7f21f8127e33321a7fa2d74bce4d0d5958ee36e8",
+  "url": "https://lochesystem.github.io/sonic1-web-recomp/",
+  "deploy_run": 47545837098,
+  "deploy_conclusion": "success",
+  "browser": "Chrome via cloud browser",
+  "observations": {
+    "versionMarker": "MARCO 0.10.0",
+    "romRestored": true,
+    "sceneSelector": true,
+    "loopRight": {
+      "ceilingAngle": 116,
+      "ceilingGrounded": true,
+      "behindPath": true,
+      "exitX": 5770,
+      "exitGrounded": true
+    },
+    "loopLeft": {
+      "endX": 5120,
+      "grounded": true
+    },
+    "loopRolling": {
+      "endX": 5876,
+      "grounded": true
+    },
+    "slow": {
+      "partialAscentX": 5561,
+      "partialAscentY": 618,
+      "returnFloorX": 5355,
+      "detachInstantCaptured": false
+    },
+    "audioStatus": "Som ativo · Green Hill",
+    "pointerDirections": true,
+    "sceneReset": true
+  },
+  "limits": [
+    "Spot-check of the published interface; not full visual equivalence.",
+    "Exact slow detach instant not captured; verified by independent automatic tests.",
+    "Wall/ceiling jump visuals, full loop occlusion, held posture camera visuals, audible sound quality, original route visual regression and real touch devices remain to check.",
+    "No performance claim for the remote browser."
+  ],
+  "packageClosure": "P1 tasks remain in_progress; 21/100 points unchanged."
+}

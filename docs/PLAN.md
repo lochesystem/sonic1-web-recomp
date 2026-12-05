@@ -7,11 +7,11 @@ Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a R
 - [Roteiro de validação no navegador](VALIDATION.md)
 - [Fonte de tarefas e estados](progress.json)
 
-## Implementação em revisão
+## Implementação publicada
 
-O candidato **0.10.0**, na branch `feat/p1-complete`, implementa os cinco itens da P1. Comparações independentes e regressões passaram; publicação e conferência da interface real ainda pendem de autorização para `main`. Veja [escopo, evidências e aceite pendente](P1.md). A versão pública de referência e a estimativa de escopo continuam as abaixo até o fechamento da entrega.
+O marco **0.10.0** foi publicado após o merge autorizado do [PR #2](https://github.com/lochesystem/sonic1-web-recomp/pull/2). Os cinco itens da P1 estão implementados, com comparações independentes, regressões e conferência pontual no navegador. Veja [escopo, evidências e aceite visual restante](P1.md). A P1 permanece em andamento, sem pontos antecipados; o próximo passo é concluir seu aceite conjunto antes da P2.
 
-## Ponto de partida
+## Ponto de partida da implementação (0.9.0)
 
 Base **0.9.0**: trecho de **2.112 pixels** da GHZ, ponte, Motobug, anéis/dano/morte/reinício, áudio, extração de sprites e primeira parede curva. Limite artificial em X=2100. P1 está **em andamento**: sensores de apoio nos quatro quadrantes, obstáculos no chão e queda por velocidade foram traduzidos; quatro replays da primeira curva foram comparados. Loops completos, rolamento, salto orientado/colisão aérea geral e animação/câmera completas ainda não estão encerrados. Veja [CURVES.md](CURVES.md). A ideia de motor para um jogo novo permanece isolada.
 

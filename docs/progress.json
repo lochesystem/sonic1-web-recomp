@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "updated": "2026-12-05",
-  "baseline_version": "0.9.0",
-  "baseline_commit": "19f970c6392a4ada5475edd0d31fce22001031a0",
+  "baseline_version": "0.10.0",
+  "baseline_commit": "7f21f8127e33321a7fa2d74bce4d0d5958ee36e8",
   "method": "100 weighted scope points; binary credit per explicitly scoped task, including completed prototypes. Planning estimate, not measured engineering hours or full-game fidelity.",
   "categories": [
     {
@@ -149,7 +149,8 @@
             "docs/P1.md",
             "evidence/p1-verification.json",
             "evidence/practice-verification.json",
-            "evidence/camera-verification.json"
+            "evidence/camera-verification.json",
+            "evidence/p1-browser-verification.json"
           ]
         }
       ]
@@ -214,7 +215,8 @@
             "evidence/curve-verification.json",
             "docs/P1.md",
             "evidence/p1-verification.json",
-            "evidence/practice-verification.json"
+            "evidence/practice-verification.json",
+            "evidence/p1-browser-verification.json"
           ]
         },
         {
@@ -229,7 +231,8 @@
           "evidence": [
             "docs/P1.md",
             "evidence/p1-verification.json",
-            "evidence/practice-verification.json"
+            "evidence/practice-verification.json",
+            "evidence/p1-browser-verification.json"
           ]
         },
         {
@@ -244,7 +247,8 @@
           "evidence": [
             "docs/P1.md",
             "evidence/p1-verification.json",
-            "evidence/practice-verification.json"
+            "evidence/practice-verification.json",
+            "evidence/p1-browser-verification.json"
           ]
         },
         {

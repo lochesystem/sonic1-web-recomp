@@ -5,14 +5,14 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 ## Acompanhamento
 
 <!-- PORT_PROGRESS_START -->
-**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.9.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
+**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.10.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
 
-## Candidato P1 em revisão — 0.10.0
+## Estado publicado — marco 0.10.0
 
-Loops nos dois sentidos, aderência por velocidade, rolamento/posturas, saltos orientados, animação e câmera estão implementados na branch `feat/p1-complete`. O seletor inclui quatro cenários de loop no terreno original, sem objetos, além do percurso inicial. **Publicação e conferência da interface real ainda pendentes; P1 permanece aberta.** [Escopo, controles e evidências](docs/P1.md). A referência pública de progresso continua no marco 0.9.0 abaixo.
+[PR #2 mesclado](https://github.com/lochesystem/sonic1-web-recomp/pull/2) e deploy concluído. Loops nos dois sentidos, aderência por velocidade, rolamento/posturas, saltos orientados, animação e câmera implementados. O seletor inclui quatro cenários de loop no terreno original, sem objetos, além do percurso inicial. O navegador confirmou as travessias nos dois sentidos e rolando, o seletor e a ativação de áudio. **P1 permanece aberta para completar o aceite visual/mobile**, com progresso conservado em 21% / 79%. [Escopo, controles e evidências](docs/P1.md).
 
-## Estado real — marco 0.9.0
+## Base do trecho inicial — marco 0.9.0 (histórico)
 
 O laboratório reconstrói a tela inicial animada, o logo SEGA e agora os **primeiros 2.112 pixels da Green Hill Act 1**, usando mapas, arte e colisões da ROM. Start abre esse trecho: setas movem, Espaço/Z pulam, com botões de toque disponíveis. A primeira parede curva já permite subir, sair em arco e aterrissar no patamar seguinte; o limite agora é X=2100. [Escopo e evidências da curva](docs/CURVES.md). A câmera acompanha o Sonic pelas inclinações. A ROM é guardada localmente após a primeira seleção válida. Há ponte flexível, Motobug, ataque em forma de bola no pulo, dano, anéis perdidos recuperáveis, morte e reinício completo. O HUD de estudo mostra anéis, tempo e inimigos derrotados. O visualizador permite inspecionar 88 quadros do Sonic e baixar PNGs, spritesheet, JSON ou tudo em ZIP, sem envio ao servidor.
 
