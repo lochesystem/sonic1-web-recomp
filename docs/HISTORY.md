@@ -1,0 +1,54 @@
+# Histórico — do zero ao marco 0.7.0
+
+Este é o histórico de entregas verificáveis do laboratório, não uma declaração de que o jogo foi automaticamente recompilado. O runtime atual traduz lógica manualmente para JavaScript e lê dados da ROM local. Datas abaixo são as registradas nos commits; correções posteriores continuam preservadas no Git.
+
+## Entregas
+
+| Marco | Entrega e evidência | Limite naquele momento | Commit |
+|---|---|---|---|
+| 0 — definição do estudo | Objetivo: Sonic 1 de Mega Drive no navegador; ROM REV00 qualificada, abordagem por rotinas e repositório. O commit inicial já contém o primeiro laboratório; “0” é uma etapa lógica de concepção, não uma release 0.0 publicada. | Sem promessa de recompilação automática ou jogo completo. | [8e23fad](https://github.com/lochesystem/sonic1-web-recomp/commit/8e23fad) |
+| 0.1 — primeira rotina | Identidade SHA-256, leitura local e CalcSine traduzida com tabela da ROM. 66.560 comparações de D0/D1. Configuração REA/MCP e pesquisa de ferramentas. | Visualização matemática; sem gameplay. | [d17b64b](https://github.com/lochesystem/sonic1-web-recomp/commit/d17b64b) |
+| Infraestrutura de publicação | GitHub Pages com build/deploy separados e artefatos por tentativa. | Publicação do laboratório; não uma feature do jogo. | [0b6cfb1](https://github.com/lochesystem/sonic1-web-recomp/commit/0b6cfb1) |
+| 0.2 — primeiro SEGA | Imagem SEGA reconstruída dos tiles/mapas comprimidos da ROM; Nemesis/Enigma comparados ao original e pixels conferidos por compositor independente. | Quadro estático, sem fade/timing/som completos. | [b3d7653](https://github.com/lochesystem/sonic1-web-recomp/commit/b3d7653) |
+| 0.3 — tela inicial | Sonic, emblema e cenário originais, água animada e Start; Kosinski incorporado. 512 ticks do objeto Sonic comparados ao original. | Fundo do título parado; sem áudio e sem gameplay da fase. | [d722df2](https://github.com/lochesystem/sonic1-web-recomp/commit/d722df2) |
+| 0.4 — movimento controlável | Sonic com mapas/DPLC/arte originais, teclado/toque, aceleração/frenagem/atrito e pulo de estudo. 9.219 saídas de inércia de chão comparadas. | Piso artificial; integração do pulo e animações parciais. | [05c5e60](https://github.com/lochesystem/sonic1-web-recomp/commit/05c5e60) |
+| 0.4.1 — ROM guardada | IndexedDB guarda a ROM validada e restaura nas visitas seguintes; opção de esquecer a cópia. | Local ao aparelho/perfil; não é savegame nem ROM embutida no site. | [188758d](https://github.com/lochesystem/sonic1-web-recomp/commit/188758d) |
+| 0.5 — terreno original | Primeiros 1.024 pixels de GHZ, mapas/arte/colisão da ROM, pequenas inclinações e câmera. 26.939 consultas de sensores comparadas. | Limite em X=1012, sem plataformas/objetos completos ou loops. | [59867e0](https://github.com/lochesystem/sonic1-web-recomp/commit/59867e0) |
+| 0.5.1 — enquadramento | Centro de Sonic no chão passa de 96 para 136 pixels do topo; chão 40 pixels mais abaixo, com ajuste do acompanhamento aéreo. | Câmera ainda parcial, sem equivalência integral com a original. | [bc21b0d](https://github.com/lochesystem/sonic1-web-recomp/commit/bc21b0d) |
+| 0.6 — física, anéis e sprites | Correções na ordem do salto, gravidade e aterrissagem; 17 replays/3.740 estados comparados. Anéis coletáveis, HUD de estudo e reinício. Visualizador/exportação dos 88 quadros em PNG, spritesheet, JSON e ZIP. | Cobertura de física restrita aos cenários testados; sem pontes/inimigos naquele marco. Prévias de sprites usam tempo fixo. | [46c223b](https://github.com/lochesystem/sonic1-web-recomp/commit/46c223b) |
+| Correção do cache de módulos | URLs de scripts/estilos versionadas para evitar página nova com JavaScript antigo. | Tratamento de atualização do navegador. | [bf827aa](https://github.com/lochesystem/sonic1-web-recomp/commit/bf827aa) |
+| 0.7 — ponte e Motobug | Trecho de 1.856 pixels; ponte flexível, Motobug, ataque no pulo, recuo/proteção, anéis perdidos recuperáveis, morte/reinício. 204 configurações/2.448 posições de ponte, 550 ticks do Motobug e quatro estados iniciais de dano/morte comparados. | Limite em X=1844 antes da parede curva. Integração de objetos/combate parcial; sem vidas, demais inimigos, loops ou áudio. | [bf441bb](https://github.com/lochesystem/sonic1-web-recomp/commit/bf441bb) |
+| Ajuste do HUD | Contador de Motobugs alinhado no HUD de estudo. | Não substitui o HUD original. | [7387a13](https://github.com/lochesystem/sonic1-web-recomp/commit/7387a13) |
+
+Os marcos 0.1–0.5.1 constam em commits de 2026-12-04; os marcos 0.6–0.7 e suas correções, em 2026-12-05.
+
+## Pesquisa REA/Ghidra
+
+Na pesquisa inicial foram instalados REA 7.0.0, Ghidra 12.2 e JDK 25. O transporte MCP genérico do REA passou no doctor. A ponte REA→Ghidra falhou na criação de socket Unix por restrição do host; **não se considera a conexão nativa concluída**. A análise de três entradas conhecidas foi feita diretamente no Ghidra headless. A correção do código traduzido foi verificada pela execução das rotinas originais em Unicorn, não por confiar no pseudocódigo. Instalações naquele host não garantem disponibilidade em um novo ambiente. Detalhes: [GHIDRA.md](GHIDRA.md), [rea-status.json](../evidence/rea-status.json).
+
+## Evidências atuais
+
+| Sistema | Verificação registrada | Onde conferir |
+|---|---|---|
+| CalcSine | 66.560 comparações de registradores | [calcsine-verification.json](../evidence/calcsine-verification.json) |
+| Codecs | 26 casos completos nos blocos cobertos | [asset-verification.json](../evidence/asset-verification.json) |
+| Título | 512 ticks do objeto Sonic | [title-verification.json](../evidence/title-verification.json) |
+| Inércia de chão | 9.219 saídas isoladas | [ground-verification.json](../evidence/ground-verification.json) |
+| Sensores | 26.939 consultas de distância/ângulo | [terrain-verification.json](../evidence/terrain-verification.json) |
+| Movimento integrado inicial | 17 replays, 3.740 estados de sete campos | [movement-verification.json](../evidence/movement-verification.json) |
+| Sprites Sonic | 88 quadros, dimensões/origens/pixels | [sprite-verification.json](../evidence/sprite-verification.json) |
+| Ponte/Motobug | 204 configurações de ponte e 550 ticks de inimigo | [object-verification.json](../evidence/object-verification.json) |
+| Dano/morte | Quatro estados iniciais de referência | [damage-verification.json](../evidence/damage-verification.json) |
+| Integração do jogo | Regressões candidatas de percurso, ponte, combate, recuperação e reinício | [game-verification.json](../evidence/game-verification.json) |
+
+Comparações de rotinas isoladas, regressões candidatas e inspeção visual são evidências diferentes. Nenhuma linha desta tabela, sozinha ou somada, demonstra equivalência do jogo completo, de todo o VDP ou do áudio. Os detalhes de exclusões estão nos JSONs e documentos de cada sistema.
+
+## Histórico da estimativa de escopo
+
+| Data | Base | Concluído / restante | Motivo |
+|---|---|---|---|
+| 2026-12-05 | 0.7.0 | 20 / 80 pontos (20% / 80%) | Primeira divisão editorial em 100 pontos, 52 pacotes e 12 áreas. 15 pacotes de base/protótipos concluídos. Não representa esforço medido ou prazo. |
+
+Não foram calculados percentuais retroativos para versões anteriores. Futuras mudanças de peso, escopo, aceite ou pontuação devem receber uma nova linha com justificativa; não sobrescrever esta base para aparentar evolução.
+
+Próximos trabalhos: [plano de entregas](PLAN.md). Estado atual e aceite por pacote: [PROGRESS.md](PROGRESS.md).

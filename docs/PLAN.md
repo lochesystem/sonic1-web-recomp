@@ -1,27 +1,56 @@
-# Plano verificável do port
+# Plano de entregas do Sonic 1 Web Recomp Lab
 
-Repositório: https://github.com/lochesystem/sonic1-web-recomp
-Laboratório: https://lochesystem.github.io/sonic1-web-recomp/
+Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a ROM local qualificada e comportamento comparado ao original. O runtime atual é uma tradução manual em JavaScript com composição Canvas, não um emulador completo nem uma recompilação automática de todo o jogo.
 
-| Marco | Estado | O que o usuário valida | Critério técnico |
-|---|---|---|---|
-| 0 — identidade/CalcSine | Concluído | ZIP/ROM aceito, seno/cosseno e bolinha | SHA-256 exato e 66.560 casos de D0/D1 sem divergência |
-| 1 — primeira imagem | Concluído | Logo SEGA original, estático, fundo branco, sem som | Saída completa de Nemesis/Enigma igual ao 68000; compositor independente confere pixels |
-| 2 — tela inicial | Parcial concluído (0.3) | Sonic aparece e anima, água muda de cor, Start reconhecido; cenário parado e sem som | 23 casos de codecs e 512 ticks do objeto Sonic iguais ao 68000; composição visual sem comparação independente de framebuffer |
-| 3 — movimento | Trecho validado 0.6 | Andar, frear e pular no começo da GHZ; toque e teclado | 9.219 saídas de inércia de chão iguais ao original. 3.740 estados de movimento iguais ao original em 17 replays; animação e cobertura geral ainda parciais; sem rolamento no chão |
-| 4 — Green Hill Act 1 | Trecho inicial 0.7 | Câmera, rampas, loops, anéis, inimigos, dano e fim do ato | Completar a fase e comparar estados/eventos; não usar física aproximada |
-| 5 — jogo completo | Pendente | Outras fases, água, especiais, chefes, áudio e final | Cobertura registrada por ato e sistema; regressões automatizadas |
+- [Progresso, pontos e critérios de cada pacote](PROGRESS.md)
+- [Histórico desde o início e evidências](HISTORY.md)
+- [Roteiro de validação no navegador](VALIDATION.md)
+- [Fonte de tarefas e estados](progress.json)
 
-## Arquitetura
+## Ponto de partida
 
-Este marco usa JavaScript para descompactação e um compositor Canvas de dois planos. Isso permite validar dados e regras antes de decidir a base final do port. Ainda não existe tradução completa da CPU ou runtime completo do Mega Drive. A escolha entre continuar traduzindo lógica, adaptar um port existente ou integrar um recompilador C/WASM permanece pendente de avaliação técnica e de licenças. Não prometemos que os decodificadores implementados equivalem a um port completo.
+Base **0.7.0**: trecho de **1.856 pixels** da GHZ, ponte, Motobug, anéis/dano/morte/reinício, HUD de estudo, leitura/cache local da ROM e extração dos 88 sprites. Limite artificial em X=1844. O próximo obstáculo é a parede curva: aderência por ângulo e loops ainda não estão implementados. Não há outros atos completos nem áudio.
 
-O disassembly s1disasm é uma referência de pesquisa. s1-port requer REV01 (nossa ROM é REV00). Avaliar diferenças antes de reutilizar código. segagenesisrecomp é outro candidato; documentar eventual fallback interpretado. Um emulador compilado para WASM não deve ser apresentado como recompilação do jogo.
+A estimativa inicial é **20% concluído / 80% restante**, segundo os 100 pontos definidos em progress.json. É escopo planejado, não horas ou data de término. Os números atualizados são gerados em PROGRESS.md e no README; ao alterar pesos, justifique no histórico. Um protótipo concluído não fecha a área inteira.
 
-## Análise
+## Entregas em ordem
 
-Ghidra headless instalado/funcional. Ponte REA→Ghidra bloqueada pelo socket local neste ambiente. Três entradas conhecidas foram inspecionadas diretamente no Ghidra; isso não garante descoberta de todas as funções nem pseudocódigo correto. A validação de traduções continua baseada na execução original em Unicorn.
+Os códigos P1–P6 identificam entregas futuras, não promessas de números de versão. As versões de runtime serão atribuídas quando cada entrega tiver seu escopo efetivamente validado.
 
-## Próxima entrega
+| Entrega | O que implementar | Pré-requisitos e pacotes | O que Adriano poderá validar | Critério para encerrar |
+|---|---|---|---|---|
+| P1 — curvas, loops e controle completo | Aderência nos quatro quadrantes, queda/escorregamento por velocidade, salto em qualquer orientação, rolamento/posturas, poses e câmera por ângulo | Partir de FIS-03; trabalhar FIS-04, FIS-05, FIS-06 e VIS-05. Melhorias de composição VIS-04 conforme os cenários | Subir uma curva, completar loop rápido, falhar devagar, voltar e pular de paredes/teto | Novos replays independentes nos quadrantes/transições; cenários rápido/devagar/ambos os sentidos; nenhuma ampliação além de obstáculo ainda não suportado |
+| P2 — Green Hill Act 1 completa | Expandir o mapa sem barreiras artificiais, objetos e inimigos do ato, monitores/molas/perigos, pontuação/vidas/checkpoint, placa/resultados | OBJ-03..05, COM-03..05 conforme o ato, SIS-01..04, GHZ-01; dependências detalhadas no rastreador | Jogar do início à placa, morrer/retomar, usar objetos e passar ao Act 2 | Partida normal completa e cenários de rotas/objetos críticos; bugs bloqueantes resolvidos; cobertura/limites registrados |
+| P3 — Green Hill inteira e experiência de áudio | Acts 2/3, chefe, cápsula, transições e áudio da zona/telas | GHZ-02..04, AUD-01..03 conforme cobertura; BASE-05 para decisão técnica de áudio | Completar os três atos, derrotar chefe, libertar animais e ouvir ações/música | Sequência completa da zona com vida/progressão preservadas; chefe, cápsula e áudio conferidos. Os pacotes globais só fecham com toda sua cobertura |
+| P4 — demais zonas | Marble, Spring Yard, Labyrinth, Star Light, Scrap Brain e Final Zone, incluindo todos os atos/mecanismos/chefes | ZON-01..06 e FIS-07; estender OBJ/COM/VIS/AUD onde necessário | Jogar cada zona e seguir até o chefe final | Cada zona fechada por ato e sistema, incluindo mortes/transições e particularidades. A ordem de implementação pode mudar; a partida deve manter a ordem original |
+| P5 — especiais, Esmeraldas e finais | Giant Rings, Special Stages, retorno à partida, Esmeraldas, finais e créditos | ESP-01..03, SIS-02, ZON-06 | Entrar nos especiais, obter Esmeraldas e conferir os finais | Caminhos com/sem Esmeraldas completos, sem perder o estado ao entrar/sair dos especiais |
+| P6 — compatibilidade e entrega completa | Gamepad/opções, toque refinado, desempenho, retomada de foco, regressão e partidas completas | WEB-02..03, QA-01..02 e pacotes restantes | Jogar em desktop/celular com controles consistentes, sem travamentos | Matriz de aparelhos/navegadores definida, partidas com/sem especiais/mortes/continue, limitações publicadas e nenhum bloqueio crítico conhecido |
 
-Trecho ampliado para 1856 pixels, com uma ponte flexível, o primeiro Motobug, ataque pelo pulo, dano, perda/recuperação de anéis e morte/reinício. Mantidos HUD de estudo, extração de sprites e enquadramento. As rotinas isoladas de deformação, movimento do inimigo e estados iniciais de dano têm comparações independentes (OBJECTS.md). A integração ainda é parcial. Próximo: ampliar a cobertura das interações e tratar a parede curva/loops antes de avançar o limite. Outros inimigos, monitores, checkpoints e áudio seguem pendentes.
+Áudio, ferramentas, opções e pesquisa podem avançar antes de sua entrega principal. Isso não elimina dependências de aceite nem autoriza marcar uma zona como completa com mecanismos ausentes. Uma feature de um ato pode ser liberada parcialmente e registrada como tal, mantendo aberto o pacote global.
+
+## Próximo incremento concreto: P1
+
+1. Traduzir o contato por quadrante e o estado de caminho diante/atrás do loop, aproveitando os sensores já comparados.
+2. Criar cenários de referência do original: entrada/saída de curva, parede esquerda/direita, teto, baixa/alta velocidade e perda de aderência.
+3. Implementar rolamento/posturas e salto/aterrissagem por orientação com seus estados/hitboxes.
+4. Ajustar seleção/temporização dos sprites e câmera nos mesmos cenários.
+5. Liberar o próximo trecho somente até onde terreno e objetos estiverem implementados, com instruções claras de teste.
+
+Ainda não há pacote marcado como `in_progress` por esta atualização documental. O próximo trabalho de implementação será registrado ao começar; documentar o plano não conta como concluir loops.
+
+## Regras de acompanhamento
+
+- Uma tarefa recebe pontos apenas ao cumprir o aceite explícito e ter evidência vinculada. Estados e pesos vivem em progress.json; não editar totais manualmente.
+- Abrir uma issue por incremento usando o modelo de etapa, com IDs, cenário verificável e dependências. Não é necessário abrir automaticamente 52 issues de uma vez.
+- Distinguir teste contra o 68000 original, teste de regressão do candidato e inspeção visual. Registrar stubs, campos cobertos e exclusões.
+- Uma entrega inclui código, instruções do que testar, evidências pertinentes, atualização do histórico e do progresso.
+- Rodar `npm run progress` e `npm run progress:check`; a CI verifica cálculos, dependências e documentos gerados. Não precisa de ROM para conferir a documentação.
+- Mudanças de escopo/peso exigem justificativa no histórico. Uma nova descoberta pode aumentar o restante; não esconder isso alterando o denominador sem registro.
+
+## Arquitetura e limites conhecidos
+
+A arquitetura atual permite verificar rotinas e dados separadamente, mas ainda exige decidir/documentar a base final do port e as condições de reutilização de componentes (BASE-05). s1disasm é referência de pesquisa; diferenças entre revisões precisam ser verificadas antes de qualquer adaptação. Integrar um emulador WASM não deve ser apresentado como recompilar o jogo.
+
+A ponte REA→Ghidra falhou por restrição de socket no host da pesquisa inicial. Isso bloqueia aquela rota de ferramenta, não toda a evolução do projeto: a análise direta e o oráculo em Unicorn foram usados. Consulte GHIDRA.md para os limites; instalação passada não implica instalação em todo ambiente futuro.
+
+O escopo atual usa a ROM REV00 qualificada. Suporte a outras revisões/plataformas não está incluído nos 100 pontos. ROM e assets extraídos não entram no repositório público; o site continua lendo a cópia local do usuário. O cache da ROM não persiste progresso de partida.

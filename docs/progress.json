@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-05",
+  "baseline_version": "0.7.0",
+  "baseline_commit": "7387a1337c77eaf712003c6092b6c63199655e54",
+  "method": "100 weighted scope points; binary credit per explicitly scoped task, including completed prototypes. Planning estimate, not measured engineering hours or full-game fidelity.",
+  "categories": [
+    {
+      "id": "BASE",
+      "title": "Fundação e análise",
+      "weight": 10,
+      "tasks": [
+        {
+          "id": "BASE-01",
+          "title": "Identidade e leitura local da ROM",
+          "weight": 2,
+          "status": "done",
+          "acceptance": "Aceitar a revisão qualificada e ZIP suportado; rejeitar identidade inválida sem enviar a ROM ao servidor.",
+          "depends_on": [],
+          "evidence": [
+            "web/core.js",
+            "web/rom.js"
+          ]
+        },
+        {
+          "id": "BASE-02",
+          "title": "Descompactadores de base",
+          "weight": 3,
+          "status": "done",
+          "acceptance": "Nemesis, Enigma e Kosinski disponíveis, com saídas completas comparadas ao 68000 nos blocos cobertos. Novos blocos exigem novas verificações.",
+          "depends_on": [
+            "BASE-01"
+          ],
+          "evidence": [
+            "evidence/asset-verification.json"
+          ]
+        },
+        {
+          "id": "BASE-03",
+          "title": "Oráculo de rotinas originais",
+          "weight": 2,
+          "status": "done",
+          "acceptance": "Executar testes independentes em Unicorn/M68000 e registrar campos, casos, exceções e limites de cada comparação.",
+          "depends_on": [
+            "BASE-01"
+          ],
+          "evidence": [
+            "tools/verify-movement.py",
+            "tools/verify-objects.py",
+            "evidence/movement-verification.json"
+          ]
+        },
+        {
+          "id": "BASE-04",
+          "title": "Separação do runtime e simulação",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Controles/composição separados da simulação sem DOM; jogo e testes usam a mesma integração candidata.",
+          "depends_on": [],
+          "evidence": [
+            "web/player.js",
+            "web/game.js",
+            "web/play.js"
+          ]
+        },
+        {
+          "id": "BASE-05",
+          "title": "Fechar arquitetura, reprodução e dependências",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Registrar decisão sobre tradução manual/port/recompilador, proveniência e condições de reutilização; reproduzir instalação/análise em ambiente limpo e documentar alternativa à ponte REA bloqueada.",
+          "depends_on": [
+            "BASE-03"
+          ],
+          "evidence": [
+            "docs/GHIDRA.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VIS",
+      "title": "Renderização, câmera e animação",
+      "weight": 10,
+      "tasks": [
+        {
+          "id": "VIS-01",
+          "title": "Primeiro quadro SEGA",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Reconstruir o quadro estático da ROM e conferir pixels com compositor independente; este ponto não inclui fade, timing ou áudio.",
+          "depends_on": [
+            "BASE-02"
+          ],
+          "evidence": [
+            "evidence/asset-verification.json"
+          ]
+        },
+        {
+          "id": "VIS-02",
+          "title": "Protótipo da tela inicial",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Sonic/emblema/cenário da ROM, animação do objeto Sonic e Start funcionando. Fundo parado permanece uma limitação explícita.",
+          "depends_on": [
+            "BASE-02"
+          ],
+          "evidence": [
+            "evidence/title-verification.json",
+            "docs/TITLE.md"
+          ]
+        },
+        {
+          "id": "VIS-03",
+          "title": "Terreno e extração dos sprites",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Desenhar o trecho GHZ e reconstruir/exportar os 88 quadros de Sonic com dimensões, origem e transparência conferidas.",
+          "depends_on": [
+            "BASE-02"
+          ],
+          "evidence": [
+            "evidence/sprite-verification.json",
+            "docs/SPRITES.md"
+          ]
+        },
+        {
+          "id": "VIS-04",
+          "title": "Composição e abertura completas",
+          "weight": 4,
+          "status": "pending",
+          "acceptance": "Cobrir prioridades/oclusão, máscaras de loops, flips/paletas, fades e transições, scrolling do título e arte animada; comparar cenas de referência, sem alegar VDP completo sem evidência.",
+          "depends_on": [
+            "VIS-03"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "VIS-05",
+          "title": "Câmera e animação de Sonic completas",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Traduzir seleção/tempo dos quadros e orientação em rampas/paredes/teto; câmera, parallax, limites regionais e olhar acima/abaixo conferidos em replays.",
+          "depends_on": [
+            "FIS-05",
+            "FIS-06"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "FIS",
+      "title": "Movimento e física",
+      "weight": 15,
+      "tasks": [
+        {
+          "id": "FIS-01",
+          "title": "Inércia de chão isolada",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Conferir aceleração, frenagem e atrito nos 9219 casos registrados; não contar como motor completo.",
+          "depends_on": [
+            "BASE-03"
+          ],
+          "evidence": [
+            "evidence/ground-verification.json"
+          ]
+        },
+        {
+          "id": "FIS-02",
+          "title": "Sensores isolados de terreno",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Conferir distância/ângulo de chão e parede em 26939 consultas normais e invertidas; limites de cobertura registrados.",
+          "depends_on": [
+            "BASE-03"
+          ],
+          "evidence": [
+            "evidence/terrain-verification.json"
+          ]
+        },
+        {
+          "id": "FIS-03",
+          "title": "Integração do trecho inicial",
+          "weight": 2,
+          "status": "done",
+          "acceptance": "17 replays, 3740 estados sem divergências nos sete campos de movimento, para caminhada/freada e pulos cobertos; sem equivalência geral implícita.",
+          "depends_on": [
+            "FIS-01",
+            "FIS-02"
+          ],
+          "evidence": [
+            "evidence/movement-verification.json"
+          ]
+        },
+        {
+          "id": "FIS-04",
+          "title": "Aderência a curvas e loops",
+          "weight": 4,
+          "status": "pending",
+          "acceptance": "Correr por chão, paredes e teto; transitar entre quadrantes, perder aderência/escorregar sem velocidade e tratar caminho diante/atrás dos loops. Validar rápido/devagar em ambos os sentidos.",
+          "depends_on": [
+            "FIS-03"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "FIS-05",
+          "title": "Rolamento e controles de postura",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Rolar no chão, reduzir/restaurar hitbox, abaixar, olhar para cima, empurrar e equilibrar nas bordas; validar entrada/saída e transições.",
+          "depends_on": [
+            "FIS-03"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "FIS-06",
+          "title": "Pulo e aterrissagem em todas as orientações",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Pular de rampas, paredes e teto; colisões aéreas por direção, quique e transferência de velocidade ao pousar conferidos em novas sequências.",
+          "depends_on": [
+            "FIS-04"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "FIS-07",
+          "title": "Ambientes e forças especiais",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Movimento submerso, saída da água, afogamento e alterações de velocidade/força por mecanismos da fase conferidos, incluindo estados limites.",
+          "depends_on": [
+            "FIS-06"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "OBJ",
+      "title": "Objetos e mecanismos",
+      "weight": 10,
+      "tasks": [
+        {
+          "id": "OBJ-01",
+          "title": "Protótipo de anéis coletáveis",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Posições da ROM, coleta única, brilho, contador e reinício do trecho funcionando; ainda sem motor completo de objetos.",
+          "depends_on": [
+            "VIS-03"
+          ],
+          "evidence": [
+            "evidence/ring-verification.json",
+            "docs/RINGS.md"
+          ]
+        },
+        {
+          "id": "OBJ-02",
+          "title": "Primeira ponte flexível",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Arte/mapas/tabelas da ROM, 204 configurações de deformação comparadas e regressões de travessia/parada/pulo/retorno. Integração explicitamente parcial.",
+          "depends_on": [
+            "FIS-03"
+          ],
+          "evidence": [
+            "evidence/object-verification.json",
+            "evidence/game-verification.json"
+          ]
+        },
+        {
+          "id": "OBJ-03",
+          "title": "Plataformas e mecanismos restantes",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Plataformas móveis, oscilantes, que desmoronam e mecanismos específicos de cada zona, com pouso, transporte e saída corretos.",
+          "depends_on": [
+            "OBJ-02",
+            "FIS-06"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "OBJ-04",
+          "title": "Monitores, molas, perigos e efeitos",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Monitores/power-ups, molas, espinhos e demais perigos com duração, velocidades, efeitos e colisões conferidos; inventariar os tipos encontrados por ato.",
+          "depends_on": [
+            "COM-04"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "OBJ-05",
+          "title": "Checkpoint e carregamento de objetos",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Ativação/desativação por câmera, persistência de objetos coletados/destruídos e gatilho de checkpoint corretos; não duplicar objetos ao voltar.",
+          "depends_on": [
+            "OBJ-01",
+            "OBJ-03"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "COM",
+      "title": "Inimigos e combate",
+      "weight": 10,
+      "tasks": [
+        {
+          "id": "COM-01",
+          "title": "Primeiro Motobug",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Arte, patrulha e ataque na bola; 550 ticks isolados do inimigo comparados e derrota exercitada na integração.",
+          "depends_on": [
+            "FIS-03"
+          ],
+          "evidence": [
+            "evidence/object-verification.json",
+            "evidence/game-verification.json"
+          ]
+        },
+        {
+          "id": "COM-02",
+          "title": "Protótipo de dano, anéis perdidos e morte",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Recuo/proteção, perda e recuperação de anéis, morte sem anéis e reinício; quatro estados iniciais comparados. Regressões subsequentes não são oráculo de combate inteiro.",
+          "depends_on": [
+            "COM-01",
+            "OBJ-01"
+          ],
+          "evidence": [
+            "evidence/damage-verification.json",
+            "evidence/game-verification.json"
+          ]
+        },
+        {
+          "id": "COM-03",
+          "title": "Outros inimigos e projéteis",
+          "weight": 4,
+          "status": "pending",
+          "acceptance": "Inventário por zona, movimentos, ataques, projéteis, animações e colisões dos demais tipos; validar encontros e retorno da câmera.",
+          "depends_on": [
+            "COM-01"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "COM-04",
+          "title": "Integração completa de combate",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Comparar hitboxes, ordem de objetos, rolamento/pulo, dano, proteções e toda a evolução dos anéis espalhados; cobrir contatos simultâneos e limites.",
+          "depends_on": [
+            "COM-02",
+            "FIS-05",
+            "FIS-06"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "COM-05",
+          "title": "Animais e recompensas",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Libertar animais, mostrar pontos, aplicar cadeia de recompensas e integrar às contagens; preservar comportamento por zona.",
+          "depends_on": [
+            "COM-04",
+            "SIS-01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "SIS",
+      "title": "Progressão e interface",
+      "weight": 8,
+      "tasks": [
+        {
+          "id": "SIS-01",
+          "title": "Vidas, pontuação e vidas extras",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Pontuação, bônus, vidas iniciais/ganhas/perdidas e regras de game over funcionam sem depender de reinício artificial do laboratório.",
+          "depends_on": [
+            "COM-02"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "SIS-02",
+          "title": "Tempo, bônus e resultados",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Tempo limite, fim do ato, contagem de bônus, congelamento/liberação de controles e transição preservam estado correto.",
+          "depends_on": [
+            "SIS-01"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "SIS-03",
+          "title": "HUD, pausa e apresentações originais",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "HUD original, apresentação de atos, pausa e telas de resultado substituem os componentes de estudo com dados e transições verificados.",
+          "depends_on": [
+            "SIS-01",
+            "VIS-04"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "SIS-04",
+          "title": "Retomada, checkpoint e continue",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Morrer retoma o checkpoint ou início conforme regra, mantendo/restaurando os estados corretos; game over e continue completos. ROM em cache não é savegame.",
+          "depends_on": [
+            "OBJ-05",
+            "SIS-01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "GHZ",
+      "title": "Green Hill completa",
+      "weight": 7,
+      "tasks": [
+        {
+          "id": "GHZ-01",
+          "title": "Act 1 do início ao fim",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Remover limites artificiais; completar rotas, inimigos e objetos necessários, chegar à placa e entrar no próximo ato em uma partida normal.",
+          "depends_on": [
+            "FIS-04",
+            "FIS-06",
+            "OBJ-03",
+            "OBJ-04",
+            "COM-03",
+            "COM-04",
+            "SIS-02"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "GHZ-02",
+          "title": "Act 2",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Completar o ato, suas rotas e eventos, incluindo passagem de estado ao Act 3 e regressão dos mecanismos usados.",
+          "depends_on": [
+            "GHZ-01"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "GHZ-03",
+          "title": "Act 3",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Completar o percurso do ato, limites de câmera e transição para arena, sem barreiras artificiais.",
+          "depends_on": [
+            "GHZ-02"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "GHZ-04",
+          "title": "Chefe, cápsula e saída da zona",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Arena, padrões do chefe, dano/derrota, cápsula, animais e passagem à próxima zona funcionam em sequência.",
+          "depends_on": [
+            "GHZ-03",
+            "COM-05",
+            "SIS-03"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ZON",
+      "title": "Demais zonas",
+      "weight": 15,
+      "tasks": [
+        {
+          "id": "ZON-01",
+          "title": "Marble Zone",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Todos os atos, lava, blocos/mecanismos, inimigos, chefe e saída completos com testes por sistema.",
+          "depends_on": [
+            "GHZ-04"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "ZON-02",
+          "title": "Spring Yard Zone",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Todos os atos, molas/bumpers/plataformas, inimigos e chefe completos, preservando progressão.",
+          "depends_on": [
+            "GHZ-04"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "ZON-03",
+          "title": "Labyrinth Zone",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Todos os atos, água, bolhas, afogamento, interruptores, perigos e perseguição final completos.",
+          "depends_on": [
+            "GHZ-04",
+            "FIS-07"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "ZON-04",
+          "title": "Star Light Zone",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Todos os atos, gangorras, ventiladores, plataformas, inimigos e chefe completos.",
+          "depends_on": [
+            "GHZ-04"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "ZON-05",
+          "title": "Scrap Brain Zone",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Todos os atos, esteiras/engrenagens/plataformas/perigos e transições específicas completos.",
+          "depends_on": [
+            "GHZ-04",
+            "FIS-07"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "ZON-06",
+          "title": "Final Zone",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Arena e chefe final completos, com derrota/morte, reinício e gatilho de final corretos.",
+          "depends_on": [
+            "ZON-05"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ESP",
+      "title": "Fases especiais e final",
+      "weight": 5,
+      "tasks": [
+        {
+          "id": "ESP-01",
+          "title": "Entrada por Giant Ring",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Elegibilidade, coleta/entrada e retorno ao fluxo principal preservam anéis, vidas e progressão conforme regras.",
+          "depends_on": [
+            "SIS-02"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "ESP-02",
+          "title": "Special Stages",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Geometria giratória, física, colisões, objetos e conclusão/saída das fases especiais completos.",
+          "depends_on": [
+            "ESP-01"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "ESP-03",
+          "title": "Esmeraldas, finais e créditos",
+          "weight": 2,
+          "status": "pending",
+          "acceptance": "Persistir Esmeraldas ao longo da partida, selecionar final correto e executar sequência final/créditos.",
+          "depends_on": [
+            "ESP-02",
+            "ZON-06"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "AUD",
+      "title": "Áudio",
+      "weight": 5,
+      "tasks": [
+        {
+          "id": "AUD-01",
+          "title": "Base de reprodução de áudio",
+          "weight": 3,
+          "status": "pending",
+          "acceptance": "Escolher/documentar implementação de som, reproduzir canais necessários e sincronização, incluindo ativação pelo gesto do usuário no navegador.",
+          "depends_on": [
+            "BASE-05"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "AUD-02",
+          "title": "Músicas e transições",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Músicas das telas, fases, chefes e especiais com troca/fade/interrupção corretos e comparação de referência.",
+          "depends_on": [
+            "AUD-01"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "AUD-03",
+          "title": "Efeitos sonoros e mistura",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Efeitos de ações/objetos, prioridade de efeitos, pausa e mistura com música conferidos; controle de volume disponível.",
+          "depends_on": [
+            "AUD-01",
+            "COM-04"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "WEB",
+      "title": "Experiência no navegador",
+      "weight": 3,
+      "tasks": [
+        {
+          "id": "WEB-01",
+          "title": "Laboratório acessível e deploy",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "GitHub Pages, teclado/toque, ROM local validada e restauração em IndexedDB; scripts por versão e exportação local funcionam.",
+          "depends_on": [
+            "BASE-01"
+          ],
+          "evidence": [
+            "web/rom-cache.js",
+            ".github/workflows/pages.yml",
+            "docs/VALIDATION.md"
+          ]
+        },
+        {
+          "id": "WEB-02",
+          "title": "Controle e opções",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Gamepad, remapeamento/controles de toque refinados, tela cheia, escala e opções relevantes testados em desktop e celular.",
+          "depends_on": [
+            "WEB-01"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "WEB-03",
+          "title": "Desempenho e compatibilidade",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Medir estabilidade de frames, memória e áudio em matriz definida de navegadores/aparelhos; tratar foco, suspensão e retomada sem entradas presas.",
+          "depends_on": [
+            "WEB-02",
+            "AUD-01"
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "QA",
+      "title": "Validação da versão completa",
+      "weight": 2,
+      "tasks": [
+        {
+          "id": "QA-01",
+          "title": "Regressão integrada e cobertura",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Matriz de rotinas, objetos, atos e cenários com evidências reproduzíveis; todos os sistemas do escopo com comparação/limites explícitos. Não contar número de testes como % de conclusão.",
+          "depends_on": [
+            "GHZ-04",
+            "ZON-01",
+            "ZON-02",
+            "ZON-03",
+            "ZON-04",
+            "ZON-05",
+            "ZON-06",
+            "ESP-03",
+            "AUD-03"
+          ],
+          "evidence": []
+        },
+        {
+          "id": "QA-02",
+          "title": "Partida completa e entrega",
+          "weight": 1,
+          "status": "pending",
+          "acceptance": "Partidas completas com/sem especiais e com mortes/continues, sem bloqueios; bugs críticos resolvidos, uso/limitações documentados e versão de entrega revisada.",
+          "depends_on": [
+            "QA-01",
+            "WEB-03",
+            "SIS-04"
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}
