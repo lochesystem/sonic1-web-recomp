@@ -70,3 +70,7 @@ Evidências novas: `object-verification.json`, `damage-verification.json` e `gam
 6. Confira que o visualizador de sprites, ponte, combate e limite atual continuam disponíveis.
 
 O áudio executa apenas o subsistema original de som em WASM. Comparação de registradores/RAM não prova PCM idêntico ao console. Detalhes, reprodução e fontes em AUDIO.md e tools/audio/THIRD_PARTY.md.
+
+## P2 — Act 1 inteiro (0.11.0)
+
+O cenário padrão agora é **Green Hill Act 1 — partida completa**. Siga [controles, roteiro de aceite, evidências e limites](P2.md): percorra até a placa, use objetos, confira os dois checkpoints e o consumo de vidas, pause/retome, veja os resultados e a apresentação do Act 2. Os cenários de estudo anteriores permanecem no seletor. As quatro partidas automáticas em Node não substituem o aceite no navegador/celular.

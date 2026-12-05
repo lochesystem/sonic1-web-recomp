@@ -1,5 +1,5 @@
-import{calcSine}from'./core.js?v=0.10.0';
-import{stepAnimation}from'./animation.js?v=0.10.0';
+import{calcSine}from'./core.js?v=0.11.0';
+import{stepAnimation}from'./animation.js?v=0.11.0';
 // REV00 movement: positions/velocities use 8.8, terrain angles use 0..255.
 export function groundSpeed(speed,direction){
   if(direction<0)return speed>0?(speed-128<0?-128:speed-128):Math.max(-1536,speed-12);
@@ -209,7 +209,7 @@ export function stepTerrainPlayer(p,input,terrain,rom){
   const end=p.sectionEnd??SECTION_END;
   if(p.x>(end-12)*256){p.x=(end-12)*256;p.vx=0;p.inertia=0;p.reachedEnd=true;}
   if(p.x<(p.sectionStart??20)*256){p.x=(p.sectionStart??20)*256;p.vx=0;p.inertia=0;}
-  if(p.y>terrain.height*256){Object.assign(p,newPlayer());p.fell=true;}
+  if(p.y>terrain.height*256){if(!p.fullAct)Object.assign(p,newPlayer());p.fell=true;}
   stepAnimation(p,rom);updateLoopPath(p,terrain);p.wasJump=!!input.jump;p.ticks++;updateCamera(p,terrain);
 }
 export function updateCamera(p,world){

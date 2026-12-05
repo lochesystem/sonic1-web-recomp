@@ -1,0 +1,9 @@
+{
+  "chopperTicks": 1200,
+  "buzzFlightTicks": 1200,
+  "oscillatorTicks": 1200,
+  "timeBonusCases": 2400,
+  "mismatches": 0,
+  "reference": "REV00 Chopper@0xab20, BuzzBomber@0x97de, OscillateNumDo@0x416e in Unicorn/M68000 and time bonus ROM table@0xecf0.",
+  "scope": "Chopper position/vertical velocity; Buzz position/speed/wait/direction without nearby-player firing; platform frequency-8 global oscillator; full time range bonus lookup. Excludes integrated collision, other enemies, platform transport, projectiles, graphics and whole-game equivalence."
+}

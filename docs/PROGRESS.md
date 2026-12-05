@@ -1,6 +1,6 @@
 # Acompanhamento do port
 
-Base: **0.9.0**, atualizada em **2026-12-05**. Runtime de referência: [`19f970c`](https://github.com/lochesystem/sonic1-web-recomp/commit/19f970c6392a4ada5475edd0d31fce22001031a0).
+Base: **0.10.0**, atualizada em **2026-12-05**. Runtime de referência: [`7f21f81`](https://github.com/lochesystem/sonic1-web-recomp/commit/7f21f8127e33321a7fa2d74bce4d0d5958ee36e8).
 
 **21% do escopo concluído · 79% restante · 16/53 pacotes concluídos.**
 
@@ -122,15 +122,18 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
   - **Aceite:** Arte/mapas/tabelas da ROM, 204 configurações de deformação comparadas e regressões de travessia/parada/pulo/retorno. Integração explicitamente parcial.
   - **Depende de:** FIS-03.
   - **Evidência/contexto:** [evidence/object-verification.json](../evidence/object-verification.json), [evidence/game-verification.json](../evidence/game-verification.json).
-- [ ] **OBJ-03 — Plataformas e mecanismos restantes** (3 pontos; Pendente).
+- [ ] **OBJ-03 — Plataformas e mecanismos restantes** (3 pontos; Em andamento).
   - **Aceite:** Plataformas móveis, oscilantes, que desmoronam e mecanismos específicos de cada zona, com pouso, transporte e saída corretos.
   - **Depende de:** OBJ-02, FIS-06.
-- [ ] **OBJ-04 — Monitores, molas, perigos e efeitos** (3 pontos; Pendente).
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
+- [ ] **OBJ-04 — Monitores, molas, perigos e efeitos** (3 pontos; Em andamento).
   - **Aceite:** Monitores/power-ups, molas, espinhos e demais perigos com duração, velocidades, efeitos e colisões conferidos; inventariar os tipos encontrados por ato.
   - **Depende de:** COM-04.
-- [ ] **OBJ-05 — Checkpoint e carregamento de objetos** (2 pontos; Pendente).
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
+- [ ] **OBJ-05 — Checkpoint e carregamento de objetos** (2 pontos; Em andamento).
   - **Aceite:** Ativação/desativação por câmera, persistência de objetos coletados/destruídos e gatilho de checkpoint corretos; não duplicar objetos ao voltar.
   - **Depende de:** OBJ-01, OBJ-03.
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
 
 ### COM — Inimigos e combate
 
@@ -142,36 +145,43 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
   - **Aceite:** Recuo/proteção, perda e recuperação de anéis, morte sem anéis e reinício; quatro estados iniciais comparados. Regressões subsequentes não são oráculo de combate inteiro.
   - **Depende de:** COM-01, OBJ-01.
   - **Evidência/contexto:** [evidence/damage-verification.json](../evidence/damage-verification.json), [evidence/game-verification.json](../evidence/game-verification.json).
-- [ ] **COM-03 — Outros inimigos e projéteis** (4 pontos; Pendente).
+- [ ] **COM-03 — Outros inimigos e projéteis** (4 pontos; Em andamento).
   - **Aceite:** Inventário por zona, movimentos, ataques, projéteis, animações e colisões dos demais tipos; validar encontros e retorno da câmera.
   - **Depende de:** COM-01.
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
 - [ ] **COM-04 — Integração completa de combate** (2 pontos; Pendente).
   - **Aceite:** Comparar hitboxes, ordem de objetos, rolamento/pulo, dano, proteções e toda a evolução dos anéis espalhados; cobrir contatos simultâneos e limites.
   - **Depende de:** COM-02, FIS-05, FIS-06.
-- [ ] **COM-05 — Animais e recompensas** (2 pontos; Pendente).
+- [ ] **COM-05 — Animais e recompensas** (2 pontos; Em andamento).
   - **Aceite:** Libertar animais, mostrar pontos, aplicar cadeia de recompensas e integrar às contagens; preservar comportamento por zona.
   - **Depende de:** COM-04, SIS-01.
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
 
 ### SIS — Progressão e interface
 
-- [ ] **SIS-01 — Vidas, pontuação e vidas extras** (2 pontos; Pendente).
+- [ ] **SIS-01 — Vidas, pontuação e vidas extras** (2 pontos; Em andamento).
   - **Aceite:** Pontuação, bônus, vidas iniciais/ganhas/perdidas e regras de game over funcionam sem depender de reinício artificial do laboratório.
   - **Depende de:** COM-02.
-- [ ] **SIS-02 — Tempo, bônus e resultados** (2 pontos; Pendente).
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
+- [ ] **SIS-02 — Tempo, bônus e resultados** (2 pontos; Em andamento).
   - **Aceite:** Tempo limite, fim do ato, contagem de bônus, congelamento/liberação de controles e transição preservam estado correto.
   - **Depende de:** SIS-01.
-- [ ] **SIS-03 — HUD, pausa e apresentações originais** (2 pontos; Pendente).
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
+- [ ] **SIS-03 — HUD, pausa e apresentações originais** (2 pontos; Em andamento).
   - **Aceite:** HUD original, apresentação de atos, pausa e telas de resultado substituem os componentes de estudo com dados e transições verificados.
   - **Depende de:** SIS-01, VIS-04.
-- [ ] **SIS-04 — Retomada, checkpoint e continue** (2 pontos; Pendente).
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
+- [ ] **SIS-04 — Retomada, checkpoint e continue** (2 pontos; Em andamento).
   - **Aceite:** Morrer retoma o checkpoint ou início conforme regra, mantendo/restaurando os estados corretos; game over e continue completos. ROM em cache não é savegame.
   - **Depende de:** OBJ-05, SIS-01.
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
 
 ### GHZ — Green Hill completa
 
-- [ ] **GHZ-01 — Act 1 do início ao fim** (3 pontos; Pendente).
+- [ ] **GHZ-01 — Act 1 do início ao fim** (3 pontos; Em andamento).
   - **Aceite:** Remover limites artificiais; completar rotas, inimigos e objetos necessários, chegar à placa e entrar no próximo ato em uma partida normal.
   - **Depende de:** FIS-04, FIS-06, OBJ-03, OBJ-04, COM-03, COM-04, SIS-02.
+  - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
 - [ ] **GHZ-02 — Act 2** (1 pontos; Pendente).
   - **Aceite:** Completar o ato, suas rotas e eventos, incluindo passagem de estado ao Act 3 e regressão dos mecanismos usados.
   - **Depende de:** GHZ-01.
