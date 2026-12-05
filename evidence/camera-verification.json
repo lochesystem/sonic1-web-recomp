@@ -1,0 +1,9 @@
+{
+  "cameraCases": 2400,
+  "parallaxViews": 65,
+  "parallaxLines": 14560,
+  "mismatches": 0,
+  "rom_sha256": "46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6",
+  "reference": "REV00 MoveScreenHoriz@0x65b2, ScrollVertical@0x6616, Deform_GHZ@0x62ec in Unicorn.",
+  "scope": "GHZ 320x224 camera within 12288x1280 bounds, ball height, air dead zone, low/high ground speed, look shift and limits. Original camera Y translated by +40 to preserve the requested 136px laboratory framing. Parallax compares all 224 BG offsets; not VDP/pixel equivalence or other zones."
+}

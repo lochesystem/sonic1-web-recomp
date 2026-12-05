@@ -1,4 +1,6 @@
-# Primeira curva — marco 0.9.0 (P1 parcial)
+# Primeira curva — marco 0.9.0 (histórico)
+
+Para a implementação dos cinco sistemas no candidato 0.10.0, veja [P1.md](P1.md). As limitações abaixo descrevem o marco 0.9.0.
 
 O trecho jogável passa de 1.856 para 2.112 pixels, com limite em X=2100. Depois da ponte, Sonic pode subir a primeira parede curva, sair em arco e aterrissar no patamar seguinte. Esse trecho é uma rampa de lançamento; não demonstra um loop completo.
 

@@ -1,3 +1,3 @@
-export const SOUND=Object.freeze({title:0x8a,greenHill:0x81,jump:0xa0,ring:0xb5,death:0xa3,ringLoss:0xc6,enemy:0xc1,stop:0xe4});
+export const SOUND=Object.freeze({title:0x8a,greenHill:0x81,jump:0xa0,roll:0xbe,ring:0xb5,death:0xa3,ringLoss:0xc6,enemy:0xc1,stop:0xe4});
 export function decodeCore(text){return Uint8Array.from(atob(text.replace(/\s/g,'')),c=>c.charCodeAt(0));}
 export function instantiateCore(module,rom,z80,rate){const wasi={args_get:()=>0,args_sizes_get:()=>0,fd_write:()=>8,fd_close:()=>8,fd_seek:()=>8,proc_exit:code=>{throw new Error('Audio WASI exit '+code);}};const e=new WebAssembly.Instance(module,{wasi_snapshot_preview1:wasi}).exports;const memory=new Uint8Array(e.memory.buffer);if(rom.byteLength!==0x80000||z80.byteLength>8192)throw new Error('Dados de áudio incompatíveis.');memory.set(new Uint8Array(rom),e.audio_rom());memory.set(new Uint8Array(z80),e.audio_zram());e.audio_init(rate);return e;}

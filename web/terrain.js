@@ -1,7 +1,14 @@
-import {nemesis,enigma,kosinski} from './codecs.js?v=0.9.0';
+import {nemesis,enigma,kosinski} from './codecs.js?v=0.10.0';
 export const GHZ=Object.freeze({layout:0x68c7e,background:0x68f62,blocks:0x3bcf2,chunks:0x3f09a,art1:0x3c692,art2:0x3dcf2,palette:0x23a8,sonicPalette:0x2388,cycle:0x1b86,collision:0x64a00,angles:0x62900,heights:0x62a00,widths:0x63a00});
 const mod=(v,n)=>((v%n)+n)%n;
 const signed8=n=>(n<<24)>>24;
+export function ghzScroll(cameraX,cameraY,row){
+  const sourceY=row+38-((cameraY&2047)>>5);
+  const hills=cameraX>>1;
+  const waterStep=Math.trunc((cameraX-512-hills)*256/104)*256;
+  const scroll=sourceY<112?Math.floor(cameraX*3/8):sourceY<152?hills:hills+Math.floor(waterStep*(sourceY-152)/65536);
+  return {sourceY,scroll};
+}
 export function createTerrain(bytes){
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),blocks=enigma(bytes,GHZ.blocks),chunks=kosinski(bytes,GHZ.chunks),cv=new DataView(chunks.buffer);
   const vram=new Uint8Array(65536);vram.set(nemesis(bytes,GHZ.art1));vram.set(nemesis(bytes,GHZ.art2),0x1cd*32);
@@ -13,16 +20,17 @@ export function createTerrain(bytes){
     const col=Math.floor((x&0x7fff)/256),row=Math.floor((y&0x7ff)/256);if(col>=w||row>=h)return 0;
     return bytes[at+2+row*w+col];
   }
-  function blockAt(x,y){
-    const chunk=chunkAt(x,y);if(!chunk)return 0;
+  function blockAt(x,y,behind=false){
+    let chunk=chunkAt(x,y);if(!chunk)return 0;
+    if((chunk&128)&&behind){chunk=(chunk&127)+1;if(chunk===0x29)chunk=0x51;}
     const at=(((chunk&127)-1)&127)*512+((y&255)>>4)*32+((x&255)>>4)*2;
     return at+2<=chunks.length?cv.getUint16(at,false):0;
   }
   // Translation of FindFloor/FindFloor2 and FindWall/FindWall2, angle output included.
-  function probe(x,y,{axis='floor',step=16,solidBit=axis==='floor'?13:14,eor=0,angle=3}={}){
+  function probe(x,y,{axis='floor',step=16,solidBit=axis==='floor'?13:14,eor=0,angle=3,behind=false}={}){
     x&=65535;y&=65535;let resultAngle=angle;
     function scan(px,py,secondary){
-      const word=blockAt(px,py),block=word&2047,local=(axis==='floor'?py:px)&15;
+      const word=blockAt(px,py,behind),block=word&2047,local=(axis==='floor'?py:px)&15;
       const blank=()=>secondary?15-local:scan((px+(axis==='wall'?step:0))&65535,(py+(axis==='floor'?step:0))&65535,true)+16;
       if(!block||!(word&(1<<solidBit)))return blank();
       const id=bytes[GHZ.collision+block];if(!id)return blank();
@@ -59,8 +67,7 @@ export function createTerrain(bytes){
     cameraX=Math.floor(cameraX);cameraY=Math.floor(cameraY);
     const colors=palettes[Math.floor(tick/6)%4],rgba=new Uint8ClampedArray(320*224*4),front=new Uint8ClampedArray(rgba.length),bgY=38-((cameraY&2047)>>5);
     for(let y=0;y<224;y++){
-      const sourceY=y+bgY;let scroll;
-      if(sourceY<112)scroll=Math.floor(cameraX*3/8);else if(sourceY<152)scroll=Math.floor(cameraX/2);else scroll=Math.floor(cameraX/2+(cameraX/2-512)*(sourceY-152)/104);
+      const {sourceY,scroll}=ghzScroll(cameraX,cameraY,y);
       for(let x=0;x<320;x++){
         const bg=sample(x+scroll,sourceY,true),fg=sample(x+cameraX,y+cameraY,false),at=(y*320+x)*4;
         const chosen=fg&&(!(bg&64)||(fg&64))?fg:bg;

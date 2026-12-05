@@ -1,0 +1,55 @@
+{
+  "scenes": {
+    "loop-right": {
+      "quadrants": [
+        0,
+        64,
+        128,
+        192
+      ],
+      "air": false,
+      "endX": 5876
+    },
+    "loop-left": {
+      "quadrants": [
+        0,
+        64,
+        128,
+        192
+      ],
+      "air": false,
+      "endX": 5120
+    },
+    "loop-slow": {
+      "quadrants": [
+        0,
+        192
+      ],
+      "air": true,
+      "endX": 5357
+    },
+    "loop-roll": {
+      "quadrants": [
+        0,
+        64,
+        128,
+        192
+      ],
+      "air": false,
+      "endX": 5876
+    }
+  },
+  "rollingBridge": true,
+  "rollingAttackNoAirBounce": true,
+  "controller": {
+    "keyboard": true,
+    "pointerRoll": true,
+    "pointerRelease": true,
+    "blurClears": true,
+    "sceneChange": true,
+    "cleanup": true,
+    "renderHasPixels": true,
+    "rollSoundEvent": true
+  },
+  "scope": "Candidate game/controller integration using a minimal DOM/canvas adapter. No real browser execution, visual inspection, responsive layout, AudioWorklet or mobile-device validation."
+}

@@ -1,51 +1,42 @@
-import { createTerrain } from './terrain.js?v=0.9.0';
-import {createSonicSprites} from './sprites.js?v=0.9.0';
-import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.9.0';
-export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.9.0';
-import{createObjectSprites}from'./objects.js?v=0.9.0';
-import{newGame,stepGame}from'./game.js?v=0.9.0';
+import { createTerrain } from './terrain.js?v=0.10.0';
+import {createSonicSprites} from './sprites.js?v=0.10.0';
+import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.10.0';
+export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.10.0';
+import{createObjectSprites}from'./objects.js?v=0.10.0';
+import{newGame,stepGame}from'./game.js?v=0.10.0';
 export class PlayLab {
   constructor(bytes,title,audio=null){
     this.audio=audio;
     this.bytes=bytes;this.title=title;this.terrain=createTerrain(bytes);this.view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
-    this.canvas=document.getElementById('play');this.ctx=this.canvas.getContext('2d');this.input={left:false,right:false,jump:false};this.active=false;this.last=0;this.accumulator=0;
+    this.canvas=document.getElementById('play');this.ctx=this.canvas.getContext('2d');this.input={left:false,right:false,up:false,down:false,jump:false};this.active=false;this.last=0;this.accumulator=0;
     this.sonicSprites=createSonicSprites(bytes);this.ringSprites=createRingSprites(bytes);this.objectSprites=createObjectSprites(bytes);this.reset();this.removers=[];
     const on=(el,event,fn,options)=>{el.addEventListener(event,fn,options);this.removers.push(()=>el.removeEventListener(event,fn,options));};
     on(document.getElementById('resetPlay'),'click',()=>this.start());
-    for(const [id,key]of [['playLeft','left'],['playRight','right'],['playJump','jump']]){
+    on(document.getElementById('playScene'),'change',()=>this.start());
+    for(const [id,key]of [['playLeft','left'],['playRight','right'],['playUp','up'],['playDown','down'],['playJump','jump']]){
       const el=document.getElementById(id);on(el,'pointerdown',e=>{e.preventDefault();if(!this.active)this.start();this.input[key]=true;el.setPointerCapture(e.pointerId);});
       for(const event of ['pointerup','pointercancel','lostpointercapture'])on(el,event,()=>{this.input[key]=false;});
     }
-    const keys={ArrowLeft:'left',ArrowRight:'right',Space:'jump',KeyZ:'jump'};
+    const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Space:'jump',KeyZ:'jump'};
     on(window,'keydown',e=>{if(!this.active||!keys[e.code]||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;e.preventDefault();this.input[keys[e.code]]=true;});
     on(window,'keyup',e=>{if(keys[e.code])this.input[keys[e.code]]=false;});
     on(window,'blur',()=>this.clear());on(document,'visibilitychange',()=>{this.clear();this.last=0;});
-    for(const id of ['resetPlay','playLeft','playRight','playJump'])document.getElementById(id).disabled=false;
+    for(const id of ['resetPlay','playLeft','playRight','playUp','playDown','playScene','playJump'])document.getElementById(id).disabled=false;
     this.draw();
   }
-  reset(){this.game=newGame(this.bytes,this.terrain);Object.assign(this,this.game);this.clear();this.last=0;this.accumulator=0;}
+  reset(){this.game=newGame(this.bytes,this.terrain,document.getElementById('playScene').value);Object.assign(this,this.game);this.clear();this.last=0;this.accumulator=0;}
   clear(){for(const key of Object.keys(this.input))this.input[key]=false;}
   start(){this.reset();this.audio?.setScene('game',{activate:true,restart:true});this.active=true;document.getElementById('playStatus').textContent='Green Hill: trecho inicial · ← → para andar · Espaço/Z para pular.';this.canvas.focus();this.draw();}
-  destroy(){this.active=false;for(const remove of this.removers)remove();this.clear();this.ctx.clearRect(0,0,320,224);for(const id of ['resetPlay','playLeft','playRight','playJump'])document.getElementById(id).disabled=true;}
-  tick(){const old=this.game,p=old.player,previous={grounded:p.grounded,dead:p.dead,hurt:p.hurt,count:old.session.count,kills:old.objects.kills};this.game=stepGame(this.game,this.input,this.terrain,this.bytes,this.view);Object.assign(this,this.game);const next=this.player;
-    if(this.game!==old)this.audio?.setScene('game',{restart:true});else{if(!previous.dead&&next.dead)this.audio?.effect('death');else if(!previous.hurt&&next.hurt)this.audio?.effect('damage');if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(this.session.count>previous.count)this.audio?.effect('ring');if(this.objects.kills>previous.kills)this.audio?.effect('enemy');}
+  destroy(){this.active=false;for(const remove of this.removers)remove();this.clear();this.ctx.clearRect(0,0,320,224);for(const id of ['resetPlay','playLeft','playRight','playUp','playDown','playScene','playJump'])document.getElementById(id).disabled=true;}
+  tick(){const old=this.game,p=old.player,previous={grounded:p.grounded,dead:p.dead,hurt:p.hurt,rolling:p.rolling,count:old.session.count,kills:old.objects.kills};this.game=stepGame(this.game,this.input,this.terrain,this.bytes,this.view);Object.assign(this,this.game);const next=this.player;
+    if(this.game!==old)this.audio?.setScene('game',{restart:true});else{if(!previous.dead&&next.dead)this.audio?.effect('death');else if(!previous.hurt&&next.hurt)this.audio?.effect('damage');if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded)this.audio?.effect('roll');if(this.session.count>previous.count)this.audio?.effect('ring');if(this.objects.kills>previous.kills)this.audio?.effect('enemy');}
   }
   update(time){if(!this.active)return;if(this.last)this.accumulator+=Math.min(100,time-this.last);this.last=time;let changed=false;while(this.accumulator>=1000/60){this.tick();this.accumulator-=1000/60;changed=true;}if(changed)this.draw();}
   draw(){
     const p=this.player,ctx=this.ctx;
     const terrainFrame=this.terrain.render(p.cameraX,p.cameraY,p.ticks);
     ctx.putImageData(new ImageData(terrainFrame.rgba,320,224),0,0);
-    const speed=Math.abs(p.inertia);let frame=1,flip=p.facing<0,flipY=false;
-    if(p.dead)frame=77;else if(p.hurt)frame=85;else if(!p.grounded&&p.jumping)frame=46+Math.floor(p.ticks/4)%5;
-    else if((this.input.left&&p.inertia>0x400)||(this.input.right&&p.inertia< -0x400))frame=55+Math.floor(p.ticks/4)%2;
-    else if(speed>0)frame=(speed>=0x600?30:6)+Math.floor(p.ticks/Math.max(2,8-(speed>>8)))%(speed>=0x600?4:6);
-    if(!p.dead&&!p.hurt&&(!p.jumping||p.grounded)&&speed>0&&frame!==55&&frame!==56){
-      // Original angle-to-frame families/flips; animation cadence remains approximate.
-      const poseAngle=((p.facing<0?p.angle:(~p.angle&255))+16)&255;
-      flipY=poseAngle>=128;flip=flip!==flipY;
-      const family=(poseAngle>>4)&6;
-      frame+=family*(speed>=0x600?2:3);
-    }
+    const {frame=1,flip=p.facing<0,flipY=false}=p.animation??{};
     const image=ctx.getImageData(0,0,320,224);
     const cx=Math.floor(p.x/256)-Math.floor(p.cameraX),cy=Math.floor(p.y/256)-Math.floor(p.cameraY);
     for(const r of this.session.rings){if(r.collected&&!r.spark)continue;const ringFrame=r.collected?4+Math.min(3,Math.floor((24-r.spark)/6)):Math.floor(p.ticks/8)%4;blitSprite(image.data,this.ringSprites[ringFrame],r.x-Math.floor(p.cameraX),r.y-Math.floor(p.cameraY));}
@@ -57,9 +48,10 @@ export class PlayLab {
     for(const e of this.objects.effects)blitSprite(image.data,this.objectSprites.explosion[Math.min(4,Math.floor((24-e.life)/5))],Math.floor(e.x-p.cameraX),Math.floor(e.y-p.cameraY));
     if(!p.invulnerable||p.dead||Math.floor(p.ticks/4)%2===0)blitSprite(image.data,this.sonicSprites(frame),cx,cy,flip,flipY);
     for(let i=0;i<terrainFrame.front.length;i+=4)if(terrainFrame.front[i+3])image.data.set(terrainFrame.front.subarray(i,i+4),i);
-    ctx.putImageData(image,0,0);ctx.fillStyle='rgba(8,15,34,.8)';ctx.fillRect(5,5,118,29);ctx.font='bold 10px monospace';ctx.fillStyle='#ffd04f';ctx.fillText('ANÉIS '+String(this.session.count).padStart(2,'0'),10,17);ctx.fillStyle='#fff';ctx.fillText('TEMPO '+formatTime(this.session.ticks),10,29);document.getElementById('playRings').textContent=this.session.count;document.getElementById('playTime').textContent=formatTime(this.session.ticks);document.getElementById('playSpeed').textContent=(p.vx/256).toFixed(2)+' px/quadro';document.getElementById('playPosition').textContent='X '+Math.floor(p.x/256)+' · Y '+Math.floor(p.y/256)+' · ângulo '+p.angle+' · '+(p.grounded?'apoiado':'no ar');
+    ctx.putImageData(image,0,0);ctx.fillStyle='rgba(8,15,34,.8)';ctx.fillRect(5,5,118,29);ctx.font='bold 10px monospace';ctx.fillStyle='#ffd04f';ctx.fillText('ANÉIS '+String(this.session.count).padStart(2,'0'),10,17);ctx.fillStyle='#fff';ctx.fillText('TEMPO '+formatTime(this.session.ticks),10,29);document.getElementById('playRings').textContent=this.session.count;document.getElementById('playTime').textContent=formatTime(this.session.ticks);document.getElementById('playSpeed').textContent=(p.vx/256).toFixed(2)+' px/quadro';document.getElementById('playPosition').textContent='X '+Math.floor(p.x/256)+' · Y '+Math.floor(p.y/256)+' · ângulo '+p.angle+' · '+(p.grounded?'apoiado':'no ar')+(p.rolling?' · bola':'')+(p.behind?' · atrás do loop':'');
     document.getElementById('playKills').textContent=this.objects.kills;
     if(this.objects.eventTicks>0)document.getElementById('playStatus').textContent=this.objects.event;
+    else if(this.game.scene!=='opening')document.getElementById('playStatus').textContent='Loop original · ← → para controlar · ↓ sem direção para rolar · Pule na parede/teto · Cenário de física sem objetos.';
     else if(p.reachedEnd)document.getElementById('playStatus').textContent='Fim do trecho ampliado! Primeira curva atravessada. Reinicie para testar outra velocidade.';
     else document.getElementById('playStatus').textContent='Green Hill · Pule em forma de bola para atacar · Ande sobre a ponte.';
   }
