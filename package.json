@@ -1,15 +1,16 @@
 {
   "name": "sonic1-web-recomp",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8080 --bind 127.0.0.1 --directory web",
-    "check": "node --check web/player.js && node --check web/objects.js && node --check web/game.js && node --check web/sprites.js && node --check web/sprite-viewer.js && node --check web/rings.js && node --check web/app.js && node --check web/core.js && node --check web/codecs.js && node --check web/rom.js && node --check web/title.js && node --check web/terrain.js && node --check web/play.js && node --check web/rom-cache.js",
+    "check": "node --check web/audio.js && node --check web/audio/core-loader.js && node --check web/audio/worklet.js && node --check web/player.js && node --check web/objects.js && node --check web/game.js && node --check web/sprites.js && node --check web/sprite-viewer.js && node --check web/rings.js && node --check web/app.js && node --check web/core.js && node --check web/codecs.js && node --check web/rom.js && node --check web/title.js && node --check web/terrain.js && node --check web/play.js && node --check web/rom-cache.js",
     "rea": "rea",
     "rea:doctor": "rea mcp doctor --json",
     "progress": "python3 tools/update-progress.py",
-    "progress:check": "python3 tools/update-progress.py --check"
+    "progress:check": "python3 tools/update-progress.py --check",
+    "audio:build": "python3 tools/audio/build.py"
   },
   "devDependencies": {
     "rea-agents": "7.0.0"

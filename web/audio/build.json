@@ -1,0 +1,7 @@
+{
+  "format": "wasm32-wasi, audio-only, no ROM/assets embedded",
+  "bytes": 412785,
+  "sha256": "a9eaee47377df59d3b3bdd1a0fef6f2f297168740260e79a032cb040e9854c3f",
+  "compiler": "ziglang 0.17.1",
+  "sources": "tools/audio/audio_core.c + accompanied vendor source; see THIRD_PARTY.md"
+}

@@ -1,6 +1,6 @@
 # Plano de entregas do Sonic 1 Web Recomp Lab
 
-Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a ROM local qualificada e comportamento comparado ao original. O runtime atual é uma tradução manual em JavaScript com composição Canvas, não um emulador completo nem uma recompilação automática de todo o jogo.
+Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a ROM local qualificada e comportamento comparado ao original. O gameplay atual é uma tradução manual em JavaScript com composição Canvas. O áudio, desde 0.8.0, executa apenas o subsistema de som original em WASM. Não é um emulador completo nem uma recompilação automática de todo o jogo.
 
 - [Progresso, pontos e critérios de cada pacote](PROGRESS.md)
 - [Histórico desde o início e evidências](HISTORY.md)
@@ -9,9 +9,9 @@ Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a R
 
 ## Ponto de partida
 
-Base **0.7.0**: trecho de **1.856 pixels** da GHZ, ponte, Motobug, anéis/dano/morte/reinício, HUD de estudo, leitura/cache local da ROM e extração dos 88 sprites. Limite artificial em X=1844. O próximo obstáculo é a parede curva: aderência por ângulo e loops ainda não estão implementados. Não há outros atos completos nem áudio.
+Base **0.8.0**: trecho de **1.856 pixels** da GHZ, ponte, Motobug, anéis/dano/morte/reinício, HUD de estudo, leitura/cache local da ROM e extração dos 88 sprites. Limite artificial em X=1844. O próximo obstáculo é a parede curva: aderência por ângulo e loops ainda não estão implementados. Há música do título/GHZ e efeitos das ações atuais, executando o subsistema original de som em WASM. Não há outros atos completos; áudio do restante do jogo e fidelidade integral ainda estão pendentes. A ideia de motor para um jogo novo permanece isolada, fora desta entrega.
 
-A estimativa inicial é **20% concluído / 80% restante**, segundo os 100 pontos definidos em progress.json. É escopo planejado, não horas ou data de término. Os números atualizados são gerados em PROGRESS.md e no README; ao alterar pesos, justifique no histórico. Um protótipo concluído não fecha a área inteira.
+A base inicial de 0.7.0 foi **20% concluído / 80% restante**; após dividir o pacote de áudio, o protótipo 0.8.0 acrescenta 1 ponto: **21% / 79%**, segundo os 100 pontos definidos em progress.json. É escopo planejado, não horas ou data de término. Os números atualizados são gerados em PROGRESS.md e no README; ao alterar pesos, justifique no histórico. Um protótipo concluído não fecha a área inteira.
 
 ## Entregas em ordem
 
@@ -27,6 +27,10 @@ Os códigos P1–P6 identificam entregas futuras, não promessas de números de 
 | P6 — compatibilidade e entrega completa | Gamepad/opções, toque refinado, desempenho, retomada de foco, regressão e partidas completas | WEB-02..03, QA-01..02 e pacotes restantes | Jogar em desktop/celular com controles consistentes, sem travamentos | Matriz de aparelhos/navegadores definida, partidas com/sem especiais/mortes/continue, limitações publicadas e nenhum bloqueio crítico conhecido |
 
 Áudio, ferramentas, opções e pesquisa podem avançar antes de sua entrega principal. Isso não elimina dependências de aceite nem autoriza marcar uma zona como completa com mecanismos ausentes. Uma feature de um ato pode ser liberada parcialmente e registrada como tal, mantendo aberto o pacote global.
+
+## Prioridade incorporada: áudio do laboratório
+
+Por pedido do usuário, a integração original de som do laboratório foi antecipada antes de P1, sem iniciar o motor para jogo próprio. AUD-00 cobre o protótipo título/GHZ/efeitos; AUD-01 continua aberto para a base completa, AUD-02/03 para toda a cobertura. O ponto foi separado do peso anterior de AUD-01, sem alterar o total de 100. Veja AUDIO.md e o histórico.
 
 ## Próximo incremento concreto: P1
 

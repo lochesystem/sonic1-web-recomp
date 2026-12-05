@@ -1,11 +1,12 @@
-import { createTerrain } from './terrain.js?v=0.7.0';
-import {createSonicSprites} from './sprites.js?v=0.7.0';
-import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.7.0';
-export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.7.0';
-import{createObjectSprites}from'./objects.js?v=0.7.0';
-import{newGame,stepGame}from'./game.js?v=0.7.0';
+import { createTerrain } from './terrain.js?v=0.8.0';
+import {createSonicSprites} from './sprites.js?v=0.8.0';
+import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.8.0';
+export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.8.0';
+import{createObjectSprites}from'./objects.js?v=0.8.0';
+import{newGame,stepGame}from'./game.js?v=0.8.0';
 export class PlayLab {
-  constructor(bytes,title){
+  constructor(bytes,title,audio=null){
+    this.audio=audio;
     this.bytes=bytes;this.title=title;this.terrain=createTerrain(bytes);this.view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
     this.canvas=document.getElementById('play');this.ctx=this.canvas.getContext('2d');this.input={left:false,right:false,jump:false};this.active=false;this.last=0;this.accumulator=0;
     this.sonicSprites=createSonicSprites(bytes);this.ringSprites=createRingSprites(bytes);this.objectSprites=createObjectSprites(bytes);this.reset();this.removers=[];
@@ -24,9 +25,11 @@ export class PlayLab {
   }
   reset(){this.game=newGame(this.bytes,this.terrain);Object.assign(this,this.game);this.clear();this.last=0;this.accumulator=0;}
   clear(){for(const key of Object.keys(this.input))this.input[key]=false;}
-  start(){this.reset();this.active=true;document.getElementById('playStatus').textContent='Green Hill: trecho inicial · ← → para andar · Espaço/Z para pular.';this.canvas.focus();this.draw();}
+  start(){this.reset();this.audio?.setScene('game',{activate:true,restart:true});this.active=true;document.getElementById('playStatus').textContent='Green Hill: trecho inicial · ← → para andar · Espaço/Z para pular.';this.canvas.focus();this.draw();}
   destroy(){this.active=false;for(const remove of this.removers)remove();this.clear();this.ctx.clearRect(0,0,320,224);for(const id of ['resetPlay','playLeft','playRight','playJump'])document.getElementById(id).disabled=true;}
-  tick(){this.game=stepGame(this.game,this.input,this.terrain,this.bytes,this.view);Object.assign(this,this.game);}
+  tick(){const old=this.game,p=old.player,previous={grounded:p.grounded,dead:p.dead,hurt:p.hurt,count:old.session.count,kills:old.objects.kills};this.game=stepGame(this.game,this.input,this.terrain,this.bytes,this.view);Object.assign(this,this.game);const next=this.player;
+    if(this.game!==old)this.audio?.setScene('game',{restart:true});else{if(!previous.dead&&next.dead)this.audio?.effect('death');else if(!previous.hurt&&next.hurt)this.audio?.effect('damage');if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(this.session.count>previous.count)this.audio?.effect('ring');if(this.objects.kills>previous.kills)this.audio?.effect('enemy');}
+  }
   update(time){if(!this.active)return;if(this.last)this.accumulator+=Math.min(100,time-this.last);this.last=time;let changed=false;while(this.accumulator>=1000/60){this.tick();this.accumulator-=1000/60;changed=true;}if(changed)this.draw();}
   draw(){
     const p=this.player,ctx=this.ctx;

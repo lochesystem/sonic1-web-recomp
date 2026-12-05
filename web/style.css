@@ -11,3 +11,5 @@
 .sprite-stage canvas{display:block;width:256px;max-width:100%;margin:20px auto;image-rendering:pixelated;border:1px solid #49678d;background-color:#172139;background-image:conic-gradient(#25314c 25%,transparent 0 50%,#25314c 0 75%,transparent 0);background-size:24px 24px}.sprite-stage select{padding:10px;margin:10px 16px 20px;background:#203658;color:#fff;border:1px solid #49678d;border-radius:8px}.sprite-stage label{color:#aebed8}.sprite-stage .title-controls{justify-content:flex-start}#playTime,#playRings{float:none}#spriteInfo,#spriteExportStatus{color:#ffd04f}
 
 #playKills{float:none}
+
+.audio-controls label{display:inline-block;margin:14px 18px 0 0}.audio-controls label[for=audioVolume]{display:block;margin-top:20px}.audio-controls .title-controls{justify-content:flex-start}#audioStatus{color:#ffd04f}

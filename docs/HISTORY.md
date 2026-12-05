@@ -1,6 +1,6 @@
 # Histórico — do zero ao marco 0.7.0
 
-Este é o histórico de entregas verificáveis do laboratório, não uma declaração de que o jogo foi automaticamente recompilado. O runtime atual traduz lógica manualmente para JavaScript e lê dados da ROM local. Datas abaixo são as registradas nos commits; correções posteriores continuam preservadas no Git.
+Este é o histórico de entregas verificáveis do laboratório, não uma declaração de que o jogo foi automaticamente recompilado. O gameplay atual traduz lógica manualmente para JavaScript e lê dados da ROM local. O áudio de 0.8.0 executa separadamente o subsistema de som original em WASM. Datas abaixo são as registradas nos commits; correções posteriores continuam preservadas no Git.
 
 ## Entregas
 
@@ -19,6 +19,8 @@ Este é o histórico de entregas verificáveis do laboratório, não uma declara
 | Correção do cache de módulos | URLs de scripts/estilos versionadas para evitar página nova com JavaScript antigo. | Tratamento de atualização do navegador. | [bf827aa](https://github.com/lochesystem/sonic1-web-recomp/commit/bf827aa) |
 | 0.7 — ponte e Motobug | Trecho de 1.856 pixels; ponte flexível, Motobug, ataque no pulo, recuo/proteção, anéis perdidos recuperáveis, morte/reinício. 204 configurações/2.448 posições de ponte, 550 ticks do Motobug e quatro estados iniciais de dano/morte comparados. | Limite em X=1844 antes da parede curva. Integração de objetos/combate parcial; sem vidas, demais inimigos, loops ou áudio. | [bf441bb](https://github.com/lochesystem/sonic1-web-recomp/commit/bf441bb) |
 | Ajuste do HUD | Contador de Motobugs alinhado no HUD de estudo. | Não substitui o HUD original. | [7387a13](https://github.com/lochesystem/sonic1-web-recomp/commit/7387a13) |
+
+A entrega 0.8.0 acrescenta música do título/GHZ e efeitos de pulo, anéis, explosão, dano/perda e morte. Usa os drivers de som originais em emulação restrita de áudio, com volume/silêncio/opções e fontes completas de reconstrução. Gameplay continua JavaScript. Evidência e limites do PCM: [AUDIO.md](AUDIO.md), [audio-verification.json](../evidence/audio-verification.json). Áudio de futuras zonas e validação final não estão concluídos.
 
 Os marcos 0.1–0.5.1 constam em commits de 2026-12-04; os marcos 0.6–0.7 e suas correções, em 2026-12-05.
 
@@ -48,6 +50,8 @@ Comparações de rotinas isoladas, regressões candidatas e inspeção visual s�
 | Data | Base | Concluído / restante | Motivo |
 |---|---|---|---|
 | 2026-12-05 | 0.7.0 | 20 / 80 pontos (20% / 80%) | Primeira divisão editorial em 100 pontos, 52 pacotes e 12 áreas. 15 pacotes de base/protótipos concluídos. Não representa esforço medido ou prazo. |
+
+| 2026-12-05 | 0.8.0 | 21 / 79 pontos (21% / 79%) | Áudio original do laboratório antecipado por pedido do usuário. AUD-01 (3 pontos) dividido em AUD-00, protótipo concluído (1), e AUD-01 restante (2); total continua 100. Agora 53 pacotes, 16 concluídos. Motor para jogo novo permanece isolado. |
 
 Não foram calculados percentuais retroativos para versões anteriores. Futuras mudanças de peso, escopo, aceite ou pontuação devem receber uma nova linha com justificativa; não sobrescrever esta base para aparentar evolução.
 

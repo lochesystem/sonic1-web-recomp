@@ -1,6 +1,6 @@
-# Validar o marco 0.7.0
+# Validar o marco 0.8.0
 
-1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.7.0**.
+1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.8.0**.
 2. Selecione o mesmo ZIP original ou a ROM .md/.bin/.gen. Ela permanece no navegador.
 3. Na tela inicial, Sonic deve aparecer após meio segundo, subir e mover o dedo. A água muda de cor; o cenário permanece parado.
 4. Teste **Pausar**, **Continuar** e **Reiniciar abertura**.
@@ -8,7 +8,7 @@
 6. O logo SEGA do marco anterior e a CalcSine continuam abaixo. Em ângulo 0: seno 0/cosseno 256; em 64: seno 256/cosseno 0.
 7. Selecione um arquivo inválido: os dois quadros devem ser limpos e os controles desativados.
 
-O teste agora usa o terreno original da GHZ, limitado aos primeiros 1856 pixels. Ande até o fim: a câmera deve acompanhar e o Sonic deve subir as pequenas inclinações. Confira X=1844 e a mensagem de fim do trecho; reinicie e teste pulos curtos e longos. Ainda não há música, loops, os demais inimigos/objetos, transição original de Start para GHZ ou scrolling do título. O texto gráfico PRESS START está ausente como na revisão original 00, sem aplicar o bugfix da comunidade.
+O teste agora usa o terreno original da GHZ, limitado aos primeiros 1856 pixels. Ande até o fim: a câmera deve acompanhar e o Sonic deve subir as pequenas inclinações. Confira X=1844 e a mensagem de fim do trecho; reinicie e teste pulos curtos e longos. Música do título/GHZ e efeitos atuais estão disponíveis desde 0.8.0. Ainda faltam loops, os demais inimigos/objetos, transição original de Start para GHZ ou scrolling do título. O texto gráfico PRESS START está ausente como na revisão original 00, sem aplicar o bugfix da comunidade.
 
 ## Evidências
 
@@ -57,3 +57,14 @@ As prévias usam tempo fixo, o HUD é de estudo e não há áudio de coleta. Dow
 6. As prévias/exportações dos 88 sprites devem continuar disponíveis. O enquadramento permanece mais baixo e a ROM guardada deve carregar automaticamente.
 
 Evidências novas: `object-verification.json`, `damage-verification.json` e `game-verification.json`. Comparações de rotinas isoladas não equivalem a uma comparação completa do motor de objetos/combate. Sem áudio, sistema de vidas, pontuação ou animais libertados.
+
+## Áudio original (0.8.0)
+
+1. Com a ROM carregada, clique em Ativar som: a trilha do título deve tocar. Sem esse gesto o navegador pode manter silêncio.
+2. Aperte Start: a música deve trocar para GHZ. Teste pulo, coleta, explosão do Motobug, dano/perda de anéis e morte. Reiniciar o trecho deve recomeçar a trilha.
+3. Ajuste volume, Silenciar/Ouvir e as opções Música/Efeitos. Desligar música deve permitir novos efeitos; desligar efeitos não deve parar a música. Um efeito já iniciado pode terminar.
+4. Reinicie a abertura e pause/continue: o som dessa cena deve acompanhar. Troque de aba e volte: não deve continuar tocando em segundo plano; se a retomada for bloqueada, use Ativar som.
+5. Esquecer a ROM ou selecionar arquivo inválido deve encerrar o áudio e desabilitar seus controles. Uma nova ROM válida deve habilitar nova ativação sem duplicar fontes.
+6. Confira que o visualizador de sprites, ponte, combate e limite atual continuam disponíveis.
+
+O áudio executa apenas o subsistema original de som em WASM. Comparação de registradores/RAM não prova PCM idêntico ao console. Detalhes, reprodução e fontes em AUDIO.md e tools/audio/THIRD_PARTY.md.

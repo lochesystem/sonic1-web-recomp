@@ -1,4 +1,4 @@
-import{calcSine}from'./core.js?v=0.7.0';
+import{calcSine}from'./core.js?v=0.8.0';
 // Initial GHZ section. Full loop adhesion and object platforms are not implemented.
 export function groundSpeed(speed,direction){
   if(direction<0)return speed>0?(speed-128<0?-128:speed-128):Math.max(-1536,speed-12);

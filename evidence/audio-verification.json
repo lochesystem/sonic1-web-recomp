@@ -1,0 +1,36 @@
+{
+  "rom_sha256": "46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6",
+  "cases": [
+    {
+      "name": "ghz-long-playback",
+      "frames": 3600,
+      "register_writes": 20757,
+      "trace_sha256": "7f90c7c2687479d3346e782a3598b25c0a1c1392f9ddc42397a67eb7698dc179",
+      "dac_samples": 506588
+    },
+    {
+      "name": "title",
+      "frames": 180,
+      "register_writes": 724,
+      "trace_sha256": "34d3639aa2bccdc372170c1c54780a8cf744f56a0a41fa6863bb15e890c195de",
+      "dac_samples": 33456
+    },
+    {
+      "name": "ghz-and-actions",
+      "frames": 420,
+      "register_writes": 4265,
+      "trace_sha256": "ccd8c5caa1acefa10a8ba18f4fd87b5ed7f5a3d5c3780a74bd1d70e85f75e0ba",
+      "dac_samples": 62926
+    }
+  ],
+  "mismatches": 0,
+  "reference": "Original SMPS UpdateMusic@0x71b4c on Unicorn M68000 versus audio-only WASM Musashi, ordered YM2612/PSG/DAC-command writes and all 4096 bytes of sound-driver RAM every frame; no original driver instructions patched.",
+  "render_checks": {
+    "peak": 0.37169498205184937,
+    "rms": 0.05132954362256513,
+    "samples": 6174000,
+    "finite": true,
+    "clipping": false
+  },
+  "scope": "Title and GHZ with representative current gameplay SFX. Z80/DAC and FM/PSG rendering run in the candidate; this test does not independently compare the final PCM, analog console sound, all songs/SFX, cycle-exact bus contention or audio/video timing."
+}

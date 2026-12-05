@@ -616,13 +616,30 @@
       "weight": 5,
       "tasks": [
         {
+          "id": "AUD-00",
+          "title": "Áudio original no laboratório",
+          "weight": 1,
+          "status": "done",
+          "acceptance": "Título/GHZ e efeitos das ações atuais reproduzidos localmente da ROM em módulo de áudio separado; controles/ativação e fonte de reconstrução disponíveis; driver comparado com CPU independente e limites do PCM explícitos.",
+          "depends_on": [
+            "BASE-01",
+            "BASE-03"
+          ],
+          "evidence": [
+            "docs/AUDIO.md",
+            "evidence/audio-verification.json",
+            "tools/audio/THIRD_PARTY.md"
+          ]
+        },
+        {
           "id": "AUD-01",
           "title": "Base de reprodução de áudio",
-          "weight": 3,
+          "weight": 2,
           "status": "pending",
-          "acceptance": "Escolher/documentar implementação de som, reproduzir canais necessários e sincronização, incluindo ativação pelo gesto do usuário no navegador.",
+          "acceptance": "Completar e validar a base original de áudio para o jogo inteiro, ampliar comparação do PCM/PSG e da temporização/pausa/transições, registrar decisões e limitações; o protótipo do laboratório não fecha este pacote.",
           "depends_on": [
-            "BASE-05"
+            "BASE-05",
+            "AUD-00"
           ],
           "evidence": []
         },

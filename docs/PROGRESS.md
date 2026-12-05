@@ -2,7 +2,7 @@
 
 Base: **0.7.0**, atualizada em **2026-12-05**. Runtime de referência: [`7387a13`](https://github.com/lochesystem/sonic1-web-recomp/commit/7387a1337c77eaf712003c6092b6c63199655e54).
 
-**20% do escopo concluído · 80% restante · 15/52 pacotes concluídos.**
+**21% do escopo concluído · 79% restante · 16/53 pacotes concluídos.**
 
 ## Como interpretar o percentual
 
@@ -27,11 +27,11 @@ A base de 20% em 0.7.0 foi estabelecida após a implementação: **não existem 
 | Green Hill completa | 7 | 0 | 0.0% | Pendente |
 | Demais zonas | 15 | 0 | 0.0% | Pendente |
 | Fases especiais e final | 5 | 0 | 0.0% | Pendente |
-| Áudio | 5 | 0 | 0.0% | Pendente |
+| Áudio | 5 | 1 | 20.0% | Parcial |
 | Experiência no navegador | 3 | 1 | 33.3% | Parcial |
 | Validação da versão completa | 2 | 0 | 0.0% | Pendente |
 
-**Cálculo:** 8 + 3 + 4 + 2 + 2 + 0 + 0 + 0 + 0 + 0 + 1 + 0 = **20/100 pontos**. Restante: **80/100**.
+**Cálculo:** 8 + 3 + 4 + 2 + 2 + 0 + 0 + 0 + 0 + 1 + 1 + 0 = **21/100 pontos**. Restante: **79/100**.
 
 ## Pacotes, dependências e aceite
 
@@ -213,9 +213,13 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
 
 ### AUD — Áudio
 
-- [ ] **AUD-01 — Base de reprodução de áudio** (3 pontos; Pendente).
-  - **Aceite:** Escolher/documentar implementação de som, reproduzir canais necessários e sincronização, incluindo ativação pelo gesto do usuário no navegador.
-  - **Depende de:** BASE-05.
+- [x] **AUD-00 — Áudio original no laboratório** (1 pontos; Concluído).
+  - **Aceite:** Título/GHZ e efeitos das ações atuais reproduzidos localmente da ROM em módulo de áudio separado; controles/ativação e fonte de reconstrução disponíveis; driver comparado com CPU independente e limites do PCM explícitos.
+  - **Depende de:** BASE-01, BASE-03.
+  - **Evidência/contexto:** [docs/AUDIO.md](../docs/AUDIO.md), [evidence/audio-verification.json](../evidence/audio-verification.json), [tools/audio/THIRD_PARTY.md](../tools/audio/THIRD_PARTY.md).
+- [ ] **AUD-01 — Base de reprodução de áudio** (2 pontos; Pendente).
+  - **Aceite:** Completar e validar a base original de áudio para o jogo inteiro, ampliar comparação do PCM/PSG e da temporização/pausa/transições, registrar decisões e limitações; o protótipo do laboratório não fecha este pacote.
+  - **Depende de:** BASE-05, AUD-00.
 - [ ] **AUD-02 — Músicas e transições** (1 pontos; Pendente).
   - **Aceite:** Músicas das telas, fases, chefes e especiais com troca/fade/interrupção corretos e comparação de referência.
   - **Depende de:** AUD-01.
