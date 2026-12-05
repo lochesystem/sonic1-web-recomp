@@ -1,3 +1,5 @@
+> Candidato P1 0.10.0: veja [P1.md](P1.md) para os quatro cenários de loop, os novos controles e o aceite ainda pendente na interface publicada. Os critérios abaixo preservam a referência 0.9.0.
+
 # Validar o marco 0.9.0
 
 1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.9.0**.

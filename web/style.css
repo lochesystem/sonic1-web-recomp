@@ -13,3 +13,5 @@
 #playKills{float:none}
 
 .audio-controls label{display:inline-block;margin:14px 18px 0 0}.audio-controls label[for=audioVolume]{display:block;margin-top:20px}.audio-controls .title-controls{justify-content:flex-start}#audioStatus{color:#ffd04f}
+
+.play-stage select{display:inline-block;max-width:100%;padding:12px;margin:12px;background:#203658;color:#fff;border:1px solid #49678d;border-radius:8px}.play-stage label{color:#aebed8}.touch-controls{gap:8px}

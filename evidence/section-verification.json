@@ -73,7 +73,7 @@
         "angle": 240,
         "grounded": false,
         "cameraX": 1776,
-        "cameraY": 739
+        "cameraY": 715
       },
       {
         "tick": 480,
@@ -124,7 +124,7 @@
         "angle": 0,
         "grounded": false,
         "cameraX": 143,
-        "cameraY": 766
+        "cameraY": 737
       },
       {
         "tick": 180,
@@ -169,7 +169,7 @@
         "angle": 244,
         "grounded": false,
         "cameraX": 1782,
-        "cameraY": 739
+        "cameraY": 715
       },
       {
         "tick": 480,

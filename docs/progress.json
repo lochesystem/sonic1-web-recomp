@@ -139,13 +139,18 @@
           "id": "VIS-05",
           "title": "Câmera e animação de Sonic completas",
           "weight": 3,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Traduzir seleção/tempo dos quadros e orientação em rampas/paredes/teto; câmera, parallax, limites regionais e olhar acima/abaixo conferidos em replays.",
           "depends_on": [
             "FIS-05",
             "FIS-06"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P1.md",
+            "evidence/p1-verification.json",
+            "evidence/practice-verification.json",
+            "evidence/camera-verification.json"
+          ]
         }
       ]
     },
@@ -206,30 +211,41 @@
           "evidence": [
             "docs/CURVES.md",
             "evidence/surface-verification.json",
-            "evidence/curve-verification.json"
+            "evidence/curve-verification.json",
+            "docs/P1.md",
+            "evidence/p1-verification.json",
+            "evidence/practice-verification.json"
           ]
         },
         {
           "id": "FIS-05",
           "title": "Rolamento e controles de postura",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Rolar no chão, reduzir/restaurar hitbox, abaixar, olhar para cima, empurrar e equilibrar nas bordas; validar entrada/saída e transições.",
           "depends_on": [
             "FIS-03"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P1.md",
+            "evidence/p1-verification.json",
+            "evidence/practice-verification.json"
+          ]
         },
         {
           "id": "FIS-06",
           "title": "Pulo e aterrissagem em todas as orientações",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Pular de rampas, paredes e teto; colisões aéreas por direção, quique e transferência de velocidade ao pousar conferidos em novas sequências.",
           "depends_on": [
             "FIS-04"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P1.md",
+            "evidence/p1-verification.json",
+            "evidence/practice-verification.json"
+          ]
         },
         {
           "id": "FIS-07",

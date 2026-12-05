@@ -26,6 +26,12 @@ A entrega [**0.9.0**](https://github.com/lochesystem/sonic1-web-recomp/commit/19
 
 Os marcos 0.1–0.5.1 constam em commits de 2026-12-04; os marcos 0.6–0.7 e suas correções, em 2026-12-05.
 
+## Candidato P1 — 0.10.0 em revisão (2026-12-05)
+
+Implementados os cinco itens da P1 na branch `feat/p1-complete`: caminhos de loop, física/rolamento/posturas, espaço/impulso orientado e colisão aérea geral, scripts de animação da ROM, câmera e parallax GHZ. O loop original pode ser testado por cenários isolados; o percurso inicial com objetos conserva seu limite. São 1.636 cenários/15.106 estados de movimento/animação e 2.400 casos de câmera/14.560 linhas de parallax comparados sem divergências, mais regressões de jogo/controlador.
+
+A revisão automática recusou publicação direta em `main`; a implementação é proposta por PR e não foi publicada. Inspeção real de navegador/toque/áudio e aceite conjunto ainda pendentes. FIS-04, FIS-05, FIS-06 e VIS-05 ficam em andamento. Sem alteração de pesos/pontos: **21% / 79%**. [Detalhes e reprodução](P1.md).
+
 ## Pesquisa REA/Ghidra
 
 Na pesquisa inicial foram instalados REA 7.0.0, Ghidra 12.2 e JDK 25. O transporte MCP genérico do REA passou no doctor. A ponte REA→Ghidra falhou na criação de socket Unix por restrição do host; **não se considera a conexão nativa concluída**. A análise de três entradas conhecidas foi feita diretamente no Ghidra headless. A correção do código traduzido foi verificada pela execução das rotinas originais em Unicorn, não por confiar no pseudocódigo. Instalações naquele host não garantem disponibilidade em um novo ambiente. Detalhes: [GHIDRA.md](GHIDRA.md), [rea-status.json](../evidence/rea-status.json).
