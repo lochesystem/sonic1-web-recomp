@@ -1,6 +1,6 @@
 # Acompanhamento do port
 
-Base: **0.9.0**, atualizada em **2026-12-05**. Runtime de referência: [`19f970c`](https://github.com/lochesystem/sonic1-web-recomp/commit/19f970c6392a4ada5475edd0d31fce22001031a0).
+Base: **0.10.0**, atualizada em **2026-12-05**. Runtime de referência: [`7f21f81`](https://github.com/lochesystem/sonic1-web-recomp/commit/7f21f8127e33321a7fa2d74bce4d0d5958ee36e8).
 
 **21% do escopo concluído · 79% restante · 16/53 pacotes concluídos.**
 
@@ -80,7 +80,7 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
 - [ ] **VIS-05 — Câmera e animação de Sonic completas** (3 pontos; Em andamento).
   - **Aceite:** Traduzir seleção/tempo dos quadros e orientação em rampas/paredes/teto; câmera, parallax, limites regionais e olhar acima/abaixo conferidos em replays.
   - **Depende de:** FIS-05, FIS-06.
-  - **Evidência/contexto:** [docs/P1.md](../docs/P1.md), [evidence/p1-verification.json](../evidence/p1-verification.json), [evidence/practice-verification.json](../evidence/practice-verification.json), [evidence/camera-verification.json](../evidence/camera-verification.json).
+  - **Evidência/contexto:** [docs/P1.md](../docs/P1.md), [evidence/p1-verification.json](../evidence/p1-verification.json), [evidence/practice-verification.json](../evidence/practice-verification.json), [evidence/camera-verification.json](../evidence/camera-verification.json), [evidence/p1-browser-verification.json](../evidence/p1-browser-verification.json).
 
 ### FIS — Movimento e física
 
@@ -99,15 +99,15 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
 - [ ] **FIS-04 — Aderência a curvas e loops** (4 pontos; Em andamento).
   - **Aceite:** Correr por chão, paredes e teto; transitar entre quadrantes, perder aderência/escorregar sem velocidade e tratar caminho diante/atrás dos loops. Validar rápido/devagar em ambos os sentidos.
   - **Depende de:** FIS-03.
-  - **Evidência/contexto:** [docs/CURVES.md](../docs/CURVES.md), [evidence/surface-verification.json](../evidence/surface-verification.json), [evidence/curve-verification.json](../evidence/curve-verification.json), [docs/P1.md](../docs/P1.md), [evidence/p1-verification.json](../evidence/p1-verification.json), [evidence/practice-verification.json](../evidence/practice-verification.json).
+  - **Evidência/contexto:** [docs/CURVES.md](../docs/CURVES.md), [evidence/surface-verification.json](../evidence/surface-verification.json), [evidence/curve-verification.json](../evidence/curve-verification.json), [docs/P1.md](../docs/P1.md), [evidence/p1-verification.json](../evidence/p1-verification.json), [evidence/practice-verification.json](../evidence/practice-verification.json), [evidence/p1-browser-verification.json](../evidence/p1-browser-verification.json).
 - [ ] **FIS-05 — Rolamento e controles de postura** (2 pontos; Em andamento).
   - **Aceite:** Rolar no chão, reduzir/restaurar hitbox, abaixar, olhar para cima, empurrar e equilibrar nas bordas; validar entrada/saída e transições.
   - **Depende de:** FIS-03.
-  - **Evidência/contexto:** [docs/P1.md](../docs/P1.md), [evidence/p1-verification.json](../evidence/p1-verification.json), [evidence/practice-verification.json](../evidence/practice-verification.json).
+  - **Evidência/contexto:** [docs/P1.md](../docs/P1.md), [evidence/p1-verification.json](../evidence/p1-verification.json), [evidence/practice-verification.json](../evidence/practice-verification.json), [evidence/p1-browser-verification.json](../evidence/p1-browser-verification.json).
 - [ ] **FIS-06 — Pulo e aterrissagem em todas as orientações** (2 pontos; Em andamento).
   - **Aceite:** Pular de rampas, paredes e teto; colisões aéreas por direção, quique e transferência de velocidade ao pousar conferidos em novas sequências.
   - **Depende de:** FIS-04.
-  - **Evidência/contexto:** [docs/P1.md](../docs/P1.md), [evidence/p1-verification.json](../evidence/p1-verification.json), [evidence/practice-verification.json](../evidence/practice-verification.json).
+  - **Evidência/contexto:** [docs/P1.md](../docs/P1.md), [evidence/p1-verification.json](../evidence/p1-verification.json), [evidence/practice-verification.json](../evidence/practice-verification.json), [evidence/p1-browser-verification.json](../evidence/p1-browser-verification.json).
 - [ ] **FIS-07 — Ambientes e forças especiais** (3 pontos; Pendente).
   - **Aceite:** Movimento submerso, saída da água, afogamento e alterações de velocidade/força por mecanismos da fase conferidos, incluindo estados limites.
   - **Depende de:** FIS-06.

@@ -1,4 +1,4 @@
-# Histórico — do zero ao marco 0.9.0
+# Histórico — do zero ao marco 0.10.0
 
 Este é o histórico de entregas verificáveis do laboratório, não uma declaração de que o jogo foi automaticamente recompilado. O gameplay atual traduz lógica manualmente para JavaScript e lê dados da ROM local. O áudio de 0.8.0 executa separadamente o subsistema de som original em WASM. Datas abaixo são as registradas nos commits; correções posteriores continuam preservadas no Git.
 
@@ -26,11 +26,11 @@ A entrega [**0.9.0**](https://github.com/lochesystem/sonic1-web-recomp/commit/19
 
 Os marcos 0.1–0.5.1 constam em commits de 2026-12-04; os marcos 0.6–0.7 e suas correções, em 2026-12-05.
 
-## Candidato P1 — 0.10.0 em revisão (2026-12-05)
+## P1 — 0.10.0 publicado (2026-12-05)
 
 Implementados os cinco itens da P1 na branch `feat/p1-complete`: caminhos de loop, física/rolamento/posturas, espaço/impulso orientado e colisão aérea geral, scripts de animação da ROM, câmera e parallax GHZ. O loop original pode ser testado por cenários isolados; o percurso inicial com objetos conserva seu limite. São 1.636 cenários/15.106 estados de movimento/animação e 2.400 casos de câmera/14.560 linhas de parallax comparados sem divergências, mais regressões de jogo/controlador.
 
-A revisão automática recusou publicação direta em `main`; a implementação é proposta por PR e não foi publicada. Inspeção real de navegador/toque/áudio e aceite conjunto ainda pendentes. FIS-04, FIS-05, FIS-06 e VIS-05 ficam em andamento. Sem alteração de pesos/pontos: **21% / 79%**. [Detalhes e reprodução](P1.md).
+A revisão automática inicialmente recusou publicação direta em `main`. Adriano autorizou explicitamente o merge/publicação; o [PR #2](https://github.com/lochesystem/sonic1-web-recomp/pull/2) foi mesclado em `7f21f81`, com deploy concluído. O navegador confirmou o marco, travessias nos dois sentidos e rolando, seletor e ativação de áudio. A cobertura visual/mobile completa e o aceite conjunto ainda estão pendentes. FIS-04, FIS-05, FIS-06 e VIS-05 ficam em andamento. Sem alteração de pesos/pontos: **21% / 79%**. [Detalhes e reprodução](P1.md).
 
 ## Pesquisa REA/Ghidra
 
