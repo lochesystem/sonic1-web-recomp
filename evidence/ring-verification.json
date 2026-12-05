@@ -1,0 +1,10 @@
+{
+  "ringsInSection": 9,
+  "reachableOpeningRings": {
+    "count": 3,
+    "jumpAt": 85
+  },
+  "collectionOnce": true,
+  "reset": true,
+  "scope": "ROM layout coordinates and candidate collection/replay regression, not original whole object engine equivalence"
+}

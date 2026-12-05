@@ -66,6 +66,13 @@
       "sha256": "3bd8570f3a6aedcb6d709abaf81834af445a1eb8f105d0380a92650c53368078"
     },
     {
+      "name": "Ring patterns",
+      "kind": "nemesis",
+      "offset": 234852,
+      "output_bytes": 448,
+      "sha256": "c1f35c87c98d27990926ad515264ab1e8a5c9385b087931d79ff24709afd6abb"
+    },
+    {
       "name": "GHZ secondary patterns",
       "kind": "nemesis",
       "offset": 253170,

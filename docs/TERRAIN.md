@@ -26,8 +26,12 @@ Solidez superior (bit 13) e lateral/inferior (bit 14) são distintas. O primeiro
 
 `play.js` integra dois sensores nos pés, sensores laterais e superiores, projeção de velocidade por ângulo e colisão horizontal em subpassos. O início é X=80,Y=944. Há limite artificial em X=1012 para encerrar os primeiros 1024 pixels, antes dos obstáculos que dependem de objetos ainda ausentes. A câmera acompanha e uma queda fora do mapa reinicia o trecho.
 
-`verify-section.mjs` verifica caminhada e pulos em 600 ticks, contato dos pés, estados finitos, limite, altura variável e repetibilidade. Não executa o motor original: esses testes são regressões da integração. Aterrissagem, velocidades por ângulo, pulo, câmera e animação ainda precisam de comparação por tick. Não há adesão a loops, plataformas/objetos, anéis, inimigos ou áudio. O marco não constitui um port completo nem uma recompilação automática do jogo.
+`verify-section.mjs` verifica caminhada e pulos em 600 ticks, contato dos pés, estados finitos, limite, altura variável e repetibilidade. Não executa o motor original: esses testes são regressões da integração. O marco 0.6 acrescenta a comparação de movimento por tick descrita abaixo; câmera e animação ainda não têm essa validação. Não há adesão a loops, plataformas/objetos, inimigos ou áudio. Anéis e HUD de estudo estão disponíveis (RINGS.md). O marco não constitui um port completo nem uma recompilação automática do jogo.
 
 ## Enquadramento (0.5.1)
 
 A câmera posiciona o centro do Sonic no chão a 136 pixels do topo, 40 pixels abaixo do marco anterior (cerca de 18% da altura). A câmera inicial passa a Y=808. O limite superior de acompanhamento aéreo passa de 40 para 80 pixels, preservando a folga inicial no pulo. Isso altera o enquadramento, sem mudar coordenadas do terreno ou física; continua uma câmera parcial, sem alegar equivalência à original.
+
+## Atualização de movimento (0.6.0)
+
+A integração agora também possui comparação independente em 17 replays (3.740 estados), descrita em PLAY.md. Isso substitui a ausência de comparação integrada do marco 0.5 para esses cenários específicos; não altera os limites de cobertura de loops, plataformas e motor completo.

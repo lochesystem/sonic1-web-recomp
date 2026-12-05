@@ -119,25 +119,25 @@
       },
       {
         "tick": 120,
-        "x": 306,
-        "y": 873,
+        "x": 303,
+        "y": 870,
         "angle": 0,
         "grounded": false,
-        "cameraX": 146,
+        "cameraX": 143,
         "cameraY": 766
       },
       {
         "tick": 180,
-        "x": 657,
+        "x": 653,
         "y": 947,
         "angle": 0,
         "grounded": true,
-        "cameraX": 497,
+        "cameraX": 493,
         "cameraY": 811
       },
       {
         "tick": 240,
-        "x": 1005,
+        "x": 1001,
         "y": 876,
         "angle": 0,
         "grounded": true,
@@ -193,7 +193,7 @@
     "minimum": 846.09375,
     "endX": 1012
   },
-  "tapJumpMinY": 903.90625,
+  "tapJumpMinY": 910.40625,
   "heldJumpMinY": 849.15625,
   "scope": "Candidate integration/regression checks over real terrain; not an independent full original-engine replay comparison."
 }

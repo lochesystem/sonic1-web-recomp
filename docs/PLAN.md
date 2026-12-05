@@ -7,9 +7,9 @@ Laboratório: https://lochesystem.github.io/sonic1-web-recomp/
 |---|---|---|---|
 | 0 — identidade/CalcSine | Concluído | ZIP/ROM aceito, seno/cosseno e bolinha | SHA-256 exato e 66.560 casos de D0/D1 sem divergência |
 | 1 — primeira imagem | Concluído | Logo SEGA original, estático, fundo branco, sem som | Saída completa de Nemesis/Enigma igual ao 68000; compositor independente confere pixels |
-| 2 — tela inicial | Parcial concluído (0.3) | Sonic aparece e anima, água muda de cor, Start reconhecido; cenário parado e sem som | 22 casos de codecs e 512 ticks do objeto Sonic iguais ao 68000; composição visual sem comparação independente de framebuffer |
-| 3 — movimento | Estudo parcial 0.5 | Andar, frear e pular no começo da GHZ; toque e teclado | 9.219 saídas de inércia de chão iguais ao original. Pulo integrado e animação ainda parciais; sem rolamento no chão |
-| 4 — Green Hill Act 1 | Trecho inicial 0.5 | Câmera, rampas, loops, anéis, inimigos, dano e fim do ato | Completar a fase e comparar estados/eventos; não usar física aproximada |
+| 2 — tela inicial | Parcial concluído (0.3) | Sonic aparece e anima, água muda de cor, Start reconhecido; cenário parado e sem som | 23 casos de codecs e 512 ticks do objeto Sonic iguais ao 68000; composição visual sem comparação independente de framebuffer |
+| 3 — movimento | Trecho validado 0.6 | Andar, frear e pular no começo da GHZ; toque e teclado | 9.219 saídas de inércia de chão iguais ao original. 3.740 estados de movimento iguais ao original em 17 replays; animação e cobertura geral ainda parciais; sem rolamento no chão |
+| 4 — Green Hill Act 1 | Trecho inicial 0.6 | Câmera, rampas, loops, anéis, inimigos, dano e fim do ato | Completar a fase e comparar estados/eventos; não usar física aproximada |
 | 5 — jogo completo | Pendente | Outras fases, água, especiais, chefes, áudio e final | Cobertura registrada por ato e sistema; regressões automatizadas |
 
 ## Arquitetura
@@ -24,4 +24,4 @@ Ghidra headless instalado/funcional. Ponte REA→Ghidra bloqueada pelo socket lo
 
 ## Próxima entrega
 
-Trecho inicial da GHZ disponível com terreno da ROM, sensores e câmera. A seção fica limitada aos primeiros 1024 pixels, antes de plataformas que dependem de objetos ainda ausentes. Sensores passaram em 26.939 comparações com o 68000; replays integrados ainda não foram comparados ao motor original. Próximo: validar movimento integrado por tick, aterrissagem e ângulos; em seguida implementar plataformas/pontes e ampliar o percurso. Scrolling do título e áudio continuam pendentes.
+Trecho inicial da GHZ disponível com sensores, câmera, anéis coletáveis, HUD de estudo e reinício. Visualizador/exportador de 88 sprites da ROM disponível. Sensores passaram em 26.939 comparações e movimento em 3.740 estados nos cenários do começo da fase. O limite continua em 1024 pixels. Próximo: implementar plataformas/pontes e ampliar o percurso, acrescentando replays de referência para novos obstáculos. Loops, inimigos, dano e áudio seguem pendentes.

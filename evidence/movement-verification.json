@@ -1,0 +1,35 @@
+{
+  "scenarios": [
+    "walk--1-0",
+    "brake--1-0",
+    "coast--1-0",
+    "jump-25-1",
+    "jump-25-24",
+    "jump-50-1",
+    "jump-50-24",
+    "jump-75-1",
+    "jump-75-24",
+    "jump-100-1",
+    "jump-100-24",
+    "jump-125-1",
+    "jump-125-24",
+    "jump-150-1",
+    "jump-150-24",
+    "jump-175-1",
+    "jump-175-24"
+  ],
+  "cases": 17,
+  "ticks": 3740,
+  "firstDifferences": [],
+  "reference": "Original Sonic_MdNormal@0x12e18 and Sonic_MdJump@0x12e3c in Unicorn M68000. Original terrain and movement code, QueueSound2 only stubbed to RTS.",
+  "fields": [
+    "x8.8",
+    "y8.8",
+    "vx",
+    "vy",
+    "inertia",
+    "angle",
+    "grounded"
+  ],
+  "scope": "17 deterministic 220-tick opening replays: walk, reverse/brake, coast and seven jump timings with tap/hold. Excludes camera, animation, rings, objects, boundary clamp, loops, left bound and general full-game equivalence."
+}

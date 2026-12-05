@@ -8,10 +8,16 @@ Carregue a ROM e use Start na tela inicial ou Iniciar/reiniciar teste. Setas mov
 
 Sprites são lidos dos mapas originais em 0x211E2, DPLC em 0x217FE e arte crua em 0x21AFE. A paleta Sonic vem de 0x2388. Os blocos/tabelas foram localizados por correspondência binária com s1disasm. Os dados não são distribuídos no código.
 
-## Terreno e limites — marco 0.5
+## Movimento integrado — 0.6.0
 
-O piso artificial foi substituído pelo layout original da GHZ. Veja TERRAIN.md para dados e sensores. A seção termina em X=1012 (limite do trecho de 1024 pixels); a câmera acompanha o jogador. Quedas fora do mapa reiniciam o trecho. Não há pontes, objetos, loops, anéis, inimigos nem áudio.
+A comparação independente executa Sonic_MdNormal (0x12E18) e Sonic_MdJump (0x12E3C) da ROM original com terreno nos endereços de RAM originais. Apenas QueueSound2 é isolada como RTS. Foram corrigidos o início do salto antes da aceleração, a ausência de deslocamento no primeiro tick do salto, a manutenção da velocidade Y no chão, a gravidade antes da resolução aérea e a regra de aterrissagem (distância estritamente negativa e transferência de velocidade por ângulo).
 
-O pulo usa constantes observadas (impulso 0x680, gravidade 0x38, corte ao soltar -0x400, aceleração aérea 0x18), mas a integração completa não foi comparada ao motor original. Aterrissagem, câmera, escolha/tempo dos quadros e movimento em ângulos ainda são parciais. Os sensores isolados têm comparação independente; o movimento integrado tem testes de regressão do candidato. Não chamar esse movimento completo de fiel ou 1:1.
+`python3 tools/verify-movement.py ROM.bin` compara 17 sequências de 220 ticks (3.740 estados), com caminhada, freada/inversão, desaceleração livre e pulos em sete instantes com toque/segurar. Sem divergências em X/Y 8.8, velocidades X/Y, inércia, ângulo e chão/ar. Não compara câmera, animação, objetos, anéis, loops, limite artificial ou todo o conjunto possível de entradas/estados. Evidência: `evidence/movement-verification.json`.
 
-Próximo passo: comparar estados de movimento no mesmo tick com o original, corrigir aterrissagem/ângulos e depois implementar objetos de plataforma antes de ampliar o trecho.
+## Terreno e limites
+
+O layout original da GHZ é limitado aos primeiros 1024 pixels (fim em X=1012), antes de plataformas que dependem de objetos ainda ausentes. Veja TERRAIN.md. A câmera mantém o centro de Sonic no chão a 136 pixels do topo. Quedas fora do mapa reiniciam a sessão. Não há pontes, loops, inimigos, dano ou áudio. Anéis e HUD de estudo estão documentados em RINGS.md.
+
+A seleção/temporização dos quadros de caminhada, freada e salto continuam parciais. Fora dos cenários comparados, física e colisão precisam de mais cobertura. Não chamar o jogo completo de fiel ou 1:1.
+
+Próximo passo: plataformas/pontes para ampliar o trecho, com mais replays de referência nos novos obstáculos.

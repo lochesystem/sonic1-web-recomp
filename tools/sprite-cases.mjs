@@ -1,0 +1,1 @@
+import fs from'node:fs';import{createSonicSprites}from'../web/sprites.js';const get=createSonicSprites(new Uint8Array(fs.readFileSync(process.argv[2])));console.log(JSON.stringify(Array.from({length:88},(_,id)=>{const s=get(id);return{...s,rgba:Buffer.from(s.rgba).toString('base64')};})));

@@ -2,13 +2,13 @@
 
 Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegador.
 
-## Estado real — marco 0.5.1
+## Estado real — marco 0.6.0
 
-O laboratório reconstrói a tela inicial animada, o logo SEGA e agora os **primeiros 1.024 pixels da Green Hill Act 1**, usando mapas, arte e colisões da ROM. Start abre esse trecho: setas movem, Espaço/Z pulam, com botões de toque disponíveis. A câmera acompanha o Sonic pelas pequenas inclinações. A ROM é guardada localmente após a primeira seleção válida.
+O laboratório reconstrói a tela inicial animada, o logo SEGA e agora os **primeiros 1.024 pixels da Green Hill Act 1**, usando mapas, arte e colisões da ROM. Start abre esse trecho: setas movem, Espaço/Z pulam, com botões de toque disponíveis. A câmera acompanha o Sonic pelas pequenas inclinações. A ROM é guardada localmente após a primeira seleção válida. Há anéis coletáveis, contagem/tempo de estudo e reinício da sessão. O visualizador permite inspecionar 88 quadros do Sonic e baixar PNGs, spritesheet, JSON ou tudo em ZIP, sem envio ao servidor.
 
-Os sensores de chão/parede foram comparados em **26.939 consultas** às rotinas 68000 originais, sem divergências de distância ou ângulo. Os codecs passaram em 22 casos; CalcSine em 66.560; animação do título em 512 ticks; inércia de chão em 9.219 casos. Os replays integrados verificam percurso, aterrissagem, altura variável do pulo e repetibilidade, mas **não equivalem a uma comparação do motor inteiro com o original**.
+Os sensores de chão/parede foram comparados em **26.939 consultas** às rotinas 68000 originais, sem divergências de distância ou ângulo. A integração de movimento foi comparada em 17 sequências (3.740 ticks) ao 68000, sem divergências nos sete campos de estado testados. Os 88 sprites foram conferidos contra a carga DPLC original e um compositor independente. Os codecs passaram em 23 casos; CalcSine em 66.560; animação do título em 512 ticks; inércia de chão em 9.219 casos. A cobertura do movimento se limita aos replays do trecho inicial; **não equivale à validação do motor inteiro**.
 
-Ainda faltam pontes e outros objetos, loops, anéis, inimigos, dano e áudio. Pulo, transferência de velocidade na aterrissagem, animação e câmera continuam parciais. O frontend não usa emulador; Unicorn executa as rotinas originais somente na validação offline. Veja [terreno](docs/TERRAIN.md) e [validação](docs/VALIDATION.md).
+Ainda faltam pontes e outros objetos, loops, inimigos, dano e áudio. Foram corrigidos ordem do pulo, gravidade e aterrissagem. Física fora dos cenários testados, animação e câmera continuam parciais. O frontend não usa emulador; Unicorn executa as rotinas originais somente na validação offline. Veja [terreno](docs/TERRAIN.md) e [validação](docs/VALIDATION.md).
 
 A ROM enviada corresponde à revisão USA/Europe de 512 KiB, SHA-256 `46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6`. Outras revisões são recusadas neste marco para não aplicar endereços errados.
 
@@ -68,3 +68,5 @@ O workflow incluído publica somente `web/` no GitHub Pages, automaticamente em 
 - Recompilador a avaliar: https://github.com/mstan/segagenesisrecomp
 
 O disassembly é referência de pesquisa e não foi incorporado ao projeto. Não presumimos licença permissiva sobre código, arte ou áudio do jogo. Sonic pertence à SEGA. A redistribuição de dependências ou de código derivado exigirá revisão dos termos correspondentes.
+
+Veja [extração dos sprites](docs/SPRITES.md) e [anéis/HUD](docs/RINGS.md).

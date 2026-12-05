@@ -1,0 +1,8 @@
+import fs from'node:fs';import assert from'node:assert/strict';import{readRings,newRingSession,stepRings,createRingSprites,formatTime}from'../web/rings.js';import{createTerrain}from'../web/terrain.js';import{newPlayer,stepTerrainPlayer}from'../web/play.js';import{zipStore}from'../web/sprite-viewer.js';
+const b=new Uint8Array(fs.readFileSync(process.argv[2])),rom=new DataView(b.buffer),world=createTerrain(b),rings=readRings(b);
+assert.deepEqual(rings.map(r=>[r.x,r.y]),[[324,864],[348,864],[372,864],[820,556],[820,580],[820,604],[820,628],[820,652],[820,676]]);
+let best={count:0};for(let at=60;at<125;at++){const p=newPlayer(),s=newRingSession(b);for(let t=0;t<220;t++){stepTerrainPlayer(p,{right:t>=10,left:false,jump:t>=at&&t<at+24},world,rom);stepRings(s,p);}if(s.count>best.count)best={count:s.count,jumpAt:at};}
+assert.equal(best.count,3,'The three starting rings must be reachable with a running jump');
+const s=newRingSession(b),p={...newPlayer(),x:324*256,y:864*256};stepRings(s,p);stepRings(s,p);assert.equal(s.count,1,'A collected ring cannot count twice');assert.equal(newRingSession(b).count,0);assert.ok(newRingSession(b).rings.every(r=>!r.collected));assert.equal(formatTime(3660),'1:01');assert.equal(createRingSprites(b).length,8);
+const zip=new Uint8Array(await zipStore([{name:'sample.json',data:new TextEncoder().encode('{"ok":true}')}]).arrayBuffer());fs.writeFileSync('/tmp/sonic-zip-test.zip',zip);
+console.log(JSON.stringify({ringsInSection:rings.length,reachableOpeningRings:best,collectionOnce:true,reset:true,scope:'ROM layout coordinates and candidate collection/replay regression, not original whole object engine equivalence'},null,2));
