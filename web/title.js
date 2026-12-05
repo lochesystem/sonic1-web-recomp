@@ -1,4 +1,4 @@
-import {nemesis,enigma,kosinski} from './codecs.js?v=0.11.0';
+import {nemesis,enigma,kosinski} from './codecs.js?v=0.11.1';
 // Qualified REV00 addresses, checked against the original cartridge and disassembly.
 export const TITLE=Object.freeze({palette:0x2288,foreground:0x1e26e,sonic:0x1f27a,tm:0x20c48,map:0x1e15a,ghz:0x3c692,blocks:0x3bcf2,chunks:0x3f09a,layout:0x68f62,sonicMaps:0xa888,psbMaps:0xa7c4,waterCycle:0x1b66});
 const mod=(n,d)=>((n%d)+d)%d;

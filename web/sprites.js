@@ -12,7 +12,7 @@ export function rasterSprite(tiles,pieces,colors){
   }
   return {width,height,originX:-left,originY:-top,rgba};
 }
-export function createSonicSprites(bytes){const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),colors=palette(bytes,0x2388),cache=new Map();return frame=>{
+export function createSonicSprites(bytes,{colors:customColors}={}){const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),colors=customColors??palette(bytes,0x2388),cache=new Map();return frame=>{
   if(!Number.isInteger(frame)||frame<0||frame>=SONIC_FRAMES)throw new Error('Quadro fora do intervalo 0–87.');if(cache.has(frame))return cache.get(frame);
   const plc=0x217fe+v.getUint16(0x217fe+frame*2),tiles=[];
   for(let i=0;i<bytes[plc];i++){const code=v.getUint16(plc+1+i*2),at=0x21afe+(code&4095)*32,count=((code>>12)+1)*32;tiles.push(...bytes.slice(at,at+count));}

@@ -1,0 +1,24 @@
+{
+  "frames": 88,
+  "palettePhases": 3,
+  "comparisons": 264,
+  "recoloredPixels": 75012,
+  "transparentPixelsPreserved": true,
+  "originsAndDimensionsPreserved": true,
+  "allPreviewFramesFit": true,
+  "nonBlueColorsPreserved": true,
+  "zeroBlendMatchesOriginal": true,
+  "romUnmodified": true,
+  "originalRendererUnmodified": true,
+  "auraToggle": true,
+  "controllers": {
+    "separateCanvases": true,
+    "exclusiveKeyboard": true,
+    "transformDoesNotChangePhysicsOrResources": true,
+    "transformRestoresCanvasFocus": true,
+    "pauseFreezesVisualsAndGame": true,
+    "returnToOriginal": true,
+    "cleanup": true
+  },
+  "scope": "Original ROM sprite recoloring and headless controller integration. Keeps Sonic 1 silhouette/poses and physics; does not introduce Sonic 2 sprites, powers, speed or ring drain. No independent original Super Sonic equivalence or real-browser claim."
+}
