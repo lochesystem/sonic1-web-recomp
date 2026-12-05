@@ -9,7 +9,7 @@ Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a R
 
 ## Ponto de partida
 
-Base **0.8.0**: trecho de **1.856 pixels** da GHZ, ponte, Motobug, anéis/dano/morte/reinício, HUD de estudo, leitura/cache local da ROM e extração dos 88 sprites. Limite artificial em X=1844. O próximo obstáculo é a parede curva: aderência por ângulo e loops ainda não estão implementados. Há música do título/GHZ e efeitos das ações atuais, executando o subsistema original de som em WASM. Não há outros atos completos; áudio do restante do jogo e fidelidade integral ainda estão pendentes. A ideia de motor para um jogo novo permanece isolada, fora desta entrega.
+Base **0.9.0**: trecho de **2.112 pixels** da GHZ, ponte, Motobug, anéis/dano/morte/reinício, áudio, extração de sprites e primeira parede curva. Limite artificial em X=2100. P1 está **em andamento**: sensores de apoio nos quatro quadrantes, obstáculos no chão e queda por velocidade foram traduzidos; quatro replays da primeira curva foram comparados. Loops completos, rolamento, salto orientado/colisão aérea geral e animação/câmera completas ainda não estão encerrados. Veja [CURVES.md](CURVES.md). A ideia de motor para um jogo novo permanece isolada.
 
 A base inicial de 0.7.0 foi **20% concluído / 80% restante**; após dividir o pacote de áudio, o protótipo 0.8.0 acrescenta 1 ponto: **21% / 79%**, segundo os 100 pontos definidos em progress.json. É escopo planejado, não horas ou data de término. Os números atualizados são gerados em PROGRESS.md e no README; ao alterar pesos, justifique no histórico. Um protótipo concluído não fecha a área inteira.
 

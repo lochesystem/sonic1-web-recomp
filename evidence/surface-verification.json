@@ -1,0 +1,21 @@
+{
+  "cases": 18984,
+  "surface_cases": 7536,
+  "repel_cases": 8448,
+  "obstacle_cases": 3000,
+  "mismatches": 0,
+  "quadrants": {
+    "0": 1962,
+    "64": 1826,
+    "128": 1948,
+    "192": 1800
+  },
+  "outcomes": {
+    "aligned": 114,
+    "detached": 7148,
+    "deep_unchanged": 274
+  },
+  "rom_sha256": "46160baa06362c711c9f1a5017cb7371026444936c8af5e93a78996cf32ff2a6",
+  "reference": "Original REV00 Sonic_AnglePos@0x145ee, Sonic_SlopeRepel@0x13546 and Sonic_WallSpeedAdjust@0x1300c executed in Unicorn M68000, original terrain scans and RAM layout.",
+  "scope": "Standing radius 19/9, all 256 angles and fractional positions; fields x, y, angle, grounded. Includes asymmetric quadrant boundaries. Excludes on-object flag, SBZ stick, rolling radii, loop-behind terrain flag, headroom probes, airborne collision, animation and complete loops."
+}

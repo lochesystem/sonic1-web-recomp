@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated": "2026-12-05",
-  "baseline_version": "0.8.0",
+  "baseline_version": "0.9.0",
   "baseline_commit": "5ced2f2ab412f808d0d68ebe486dc7bde5355150",
   "method": "100 weighted scope points; binary credit per explicitly scoped task, including completed prototypes. Planning estimate, not measured engineering hours or full-game fidelity.",
   "categories": [
@@ -198,12 +198,16 @@
           "id": "FIS-04",
           "title": "Aderência a curvas e loops",
           "weight": 4,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Correr por chão, paredes e teto; transitar entre quadrantes, perder aderência/escorregar sem velocidade e tratar caminho diante/atrás dos loops. Validar rápido/devagar em ambos os sentidos.",
           "depends_on": [
             "FIS-03"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/CURVES.md",
+            "evidence/surface-verification.json",
+            "evidence/curve-verification.json"
+          ]
         },
         {
           "id": "FIS-05",

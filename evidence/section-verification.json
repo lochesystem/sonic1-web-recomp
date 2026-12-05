@@ -1,5 +1,5 @@
 {
-  "sectionPixels": 1856,
+  "sectionPixels": 2112,
   "replayTicks": 600,
   "walking": {
     "trace": [
@@ -63,39 +63,39 @@
         "y": 914,
         "angle": 16,
         "grounded": true,
-        "cameraX": 1536,
+        "cameraX": 1541,
         "cameraY": 778
       },
       {
         "tick": 420,
-        "x": 1844,
-        "y": 934,
-        "angle": 244,
-        "grounded": true,
-        "cameraX": 1536,
-        "cameraY": 798
+        "x": 1936,
+        "y": 819,
+        "angle": 240,
+        "grounded": false,
+        "cameraX": 1776,
+        "cameraY": 739
       },
       {
         "tick": 480,
-        "x": 1844,
-        "y": 934,
-        "angle": 244,
+        "x": 2100,
+        "y": 878,
+        "angle": 252,
         "grounded": true,
-        "cameraX": 1536,
-        "cameraY": 798
+        "cameraX": 1792,
+        "cameraY": 742
       },
       {
         "tick": 540,
-        "x": 1844,
-        "y": 934,
-        "angle": 244,
+        "x": 2100,
+        "y": 878,
+        "angle": 252,
         "grounded": true,
-        "cameraX": 1536,
-        "cameraY": 798
+        "cameraX": 1792,
+        "cameraY": 742
       }
     ],
-    "minimum": 874.21484375,
-    "endX": 1844
+    "minimum": 819.29296875,
+    "endX": 2100
   },
   "jumping": {
     "trace": [
@@ -159,39 +159,39 @@
         "y": 920,
         "angle": 16,
         "grounded": true,
-        "cameraX": 1536,
+        "cameraX": 1553,
         "cameraY": 784
       },
       {
         "tick": 420,
-        "x": 1844,
-        "y": 934,
+        "x": 1942,
+        "y": 819,
         "angle": 244,
-        "grounded": true,
-        "cameraX": 1536,
-        "cameraY": 798
+        "grounded": false,
+        "cameraX": 1782,
+        "cameraY": 739
       },
       {
         "tick": 480,
-        "x": 1844,
-        "y": 934,
-        "angle": 244,
+        "x": 2100,
+        "y": 878,
+        "angle": 252,
         "grounded": true,
-        "cameraX": 1536,
-        "cameraY": 798
+        "cameraX": 1792,
+        "cameraY": 742
       },
       {
         "tick": 540,
-        "x": 1844,
-        "y": 934,
-        "angle": 244,
+        "x": 2100,
+        "y": 878,
+        "angle": 252,
         "grounded": true,
-        "cameraX": 1536,
-        "cameraY": 798
+        "cameraX": 1792,
+        "cameraY": 742
       }
     ],
-    "minimum": 846.09375,
-    "endX": 1844
+    "minimum": 819.3359375,
+    "endX": 2100
   },
   "tapJumpMinY": 910.40625,
   "heldJumpMinY": 849.15625,

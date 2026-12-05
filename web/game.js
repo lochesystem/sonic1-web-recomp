@@ -1,6 +1,6 @@
-import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.8.0';
-import{newRingSession,stepRings}from'./rings.js?v=0.8.0';
-import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.8.0';
+import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.9.0';
+import{newRingSession,stepRings}from'./rings.js?v=0.9.0';
+import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.9.0';
 export function newGame(bytes,terrain){const objects=newObjects(bytes,SECTION_END);return {player:newPlayer(),session:newRingSession(bytes,SECTION_END),objects,world:withBridges(terrain,objects)};}
 export function stepGame(game,input,terrain,bytes,rom){const {player:p,session,objects,world}=game;if(p.invulnerable>0&&!p.hurt&&!p.dead)p.invulnerable--;
  stepBridges(bytes,objects,p);stepEnemies(objects,p,terrain);

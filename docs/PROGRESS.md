@@ -1,6 +1,6 @@
 # Acompanhamento do port
 
-Base: **0.8.0**, atualizada em **2026-12-05**. Runtime de referência: [`5ced2f2`](https://github.com/lochesystem/sonic1-web-recomp/commit/5ced2f2ab412f808d0d68ebe486dc7bde5355150).
+Base: **0.9.0**, atualizada em **2026-12-05**. Runtime de referência: [`5ced2f2`](https://github.com/lochesystem/sonic1-web-recomp/commit/5ced2f2ab412f808d0d68ebe486dc7bde5355150).
 
 **21% do escopo concluído · 79% restante · 16/53 pacotes concluídos.**
 
@@ -95,9 +95,10 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
   - **Aceite:** 17 replays, 3740 estados sem divergências nos sete campos de movimento, para caminhada/freada e pulos cobertos; sem equivalência geral implícita.
   - **Depende de:** FIS-01, FIS-02.
   - **Evidência/contexto:** [evidence/movement-verification.json](../evidence/movement-verification.json).
-- [ ] **FIS-04 — Aderência a curvas e loops** (4 pontos; Pendente).
+- [ ] **FIS-04 — Aderência a curvas e loops** (4 pontos; Em andamento).
   - **Aceite:** Correr por chão, paredes e teto; transitar entre quadrantes, perder aderência/escorregar sem velocidade e tratar caminho diante/atrás dos loops. Validar rápido/devagar em ambos os sentidos.
   - **Depende de:** FIS-03.
+  - **Evidência/contexto:** [docs/CURVES.md](../docs/CURVES.md), [evidence/surface-verification.json](../evidence/surface-verification.json), [evidence/curve-verification.json](../evidence/curve-verification.json).
 - [ ] **FIS-05 — Rolamento e controles de postura** (2 pontos; Pendente).
   - **Aceite:** Rolar no chão, reduzir/restaurar hitbox, abaixar, olhar para cima, empurrar e equilibrar nas bordas; validar entrada/saída e transições.
   - **Depende de:** FIS-03.

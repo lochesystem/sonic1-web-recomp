@@ -1,6 +1,6 @@
-# Validar o marco 0.8.0
+# Validar o marco 0.9.0
 
-1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.8.0**.
+1. Abra https://lochesystem.github.io/sonic1-web-recomp/ . Confira **MARCO 0.9.0**.
 2. Selecione o mesmo ZIP original ou a ROM .md/.bin/.gen. Ela permanece no navegador.
 3. Na tela inicial, Sonic deve aparecer após meio segundo, subir e mover o dedo. A água muda de cor; o cenário permanece parado.
 4. Teste **Pausar**, **Continuar** e **Reiniciar abertura**.
@@ -8,7 +8,7 @@
 6. O logo SEGA do marco anterior e a CalcSine continuam abaixo. Em ângulo 0: seno 0/cosseno 256; em 64: seno 256/cosseno 0.
 7. Selecione um arquivo inválido: os dois quadros devem ser limpos e os controles desativados.
 
-O teste agora usa o terreno original da GHZ, limitado aos primeiros 1856 pixels. Ande até o fim: a câmera deve acompanhar e o Sonic deve subir as pequenas inclinações. Confira X=1844 e a mensagem de fim do trecho; reinicie e teste pulos curtos e longos. Música do título/GHZ e efeitos atuais estão disponíveis desde 0.8.0. Ainda faltam loops, os demais inimigos/objetos, transição original de Start para GHZ ou scrolling do título. O texto gráfico PRESS START está ausente como na revisão original 00, sem aplicar o bugfix da comunidade.
+O teste agora usa o terreno original da GHZ, limitado aos primeiros 2112 pixels. Ande até o fim: a câmera deve acompanhar e o Sonic deve subir as pequenas inclinações. Confira X=2100 e a mensagem de fim do trecho; reinicie e teste pulos curtos e longos. Música do título/GHZ e efeitos atuais estão disponíveis desde 0.8.0. Ainda faltam loops, os demais inimigos/objetos, transição original de Start para GHZ ou scrolling do título. O texto gráfico PRESS START está ausente como na revisão original 00, sem aplicar o bugfix da comunidade.
 
 ## Evidências
 
@@ -53,7 +53,7 @@ As prévias usam tempo fixo, o HUD é de estudo e não há áudio de coleta. Dow
 2. Reinicie, pegue os três primeiros anéis pulando em movimento e encoste no Motobug sem atacar: deve haver recuo, anéis espalhados e proteção temporária piscando. Recupere um anel após a breve restrição inicial de coleta.
 3. Reinicie e ataque o Motobug durante o pulo: ele deve desaparecer em uma explosão, Sonic deve reagir ao impacto e o contador de Motobugs deve subir uma vez.
 4. Atravesse a ponte perto de X=1192. Pare no centro: os troncos devem ceder. Pule: a ponte deve subir; aterrisse de novo e volte pelos dois lados, sem cair através dela. Passar por baixo não deve prender Sonic no topo.
-5. Continue até X=1844 e confira a mensagem de fim do trecho. O limite fica antes da parede curva ainda não implementada.
+5. Continue até X=2100 e confira a mensagem de fim do trecho. O limite fica depois da primeira parede curva. Chegando com velocidade, Sonic sobe, sai em arco e aterrissa no patamar seguinte. Confira também frenagem e retorno, conforme [CURVES.md](CURVES.md).
 6. As prévias/exportações dos 88 sprites devem continuar disponíveis. O enquadramento permanece mais baixo e a ROM guardada deve carregar automaticamente.
 
 Evidências novas: `object-verification.json`, `damage-verification.json` e `game-verification.json`. Comparações de rotinas isoladas não equivalem a uma comparação completa do motor de objetos/combate. Sem áudio, sistema de vidas, pontuação ou animais libertados.

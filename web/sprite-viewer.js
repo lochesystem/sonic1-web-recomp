@@ -1,4 +1,4 @@
-import {createSonicSprites,SONIC_FRAMES,PREVIEWS} from './sprites.js?v=0.8.0';
+import {createSonicSprites,SONIC_FRAMES,PREVIEWS} from './sprites.js?v=0.9.0';
 const $=id=>document.getElementById(id);
 function canvasSprite(s){const c=document.createElement('canvas');c.width=s.width;c.height=s.height;c.getContext('2d').putImageData(new ImageData(s.rgba,s.width,s.height),0,0);return c;}
 function blob(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Não foi possível gerar PNG.')),'image/png'));}

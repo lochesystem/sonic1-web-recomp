@@ -1,9 +1,9 @@
-import { createTerrain } from './terrain.js?v=0.8.0';
-import {createSonicSprites} from './sprites.js?v=0.8.0';
-import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.8.0';
-export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.8.0';
-import{createObjectSprites}from'./objects.js?v=0.8.0';
-import{newGame,stepGame}from'./game.js?v=0.8.0';
+import { createTerrain } from './terrain.js?v=0.9.0';
+import {createSonicSprites} from './sprites.js?v=0.9.0';
+import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.9.0';
+export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.9.0';
+import{createObjectSprites}from'./objects.js?v=0.9.0';
+import{newGame,stepGame}from'./game.js?v=0.9.0';
 export class PlayLab {
   constructor(bytes,title,audio=null){
     this.audio=audio;
@@ -35,10 +35,17 @@ export class PlayLab {
     const p=this.player,ctx=this.ctx;
     const terrainFrame=this.terrain.render(p.cameraX,p.cameraY,p.ticks);
     ctx.putImageData(new ImageData(terrainFrame.rgba,320,224),0,0);
-    const speed=Math.abs(p.inertia);let frame=1;
-    if(p.dead)frame=77;else if(p.hurt)frame=85;else if(!p.grounded)frame=46+Math.floor(p.ticks/4)%5;
+    const speed=Math.abs(p.inertia);let frame=1,flip=p.facing<0,flipY=false;
+    if(p.dead)frame=77;else if(p.hurt)frame=85;else if(!p.grounded&&p.jumping)frame=46+Math.floor(p.ticks/4)%5;
     else if((this.input.left&&p.inertia>0x400)||(this.input.right&&p.inertia< -0x400))frame=55+Math.floor(p.ticks/4)%2;
     else if(speed>0)frame=(speed>=0x600?30:6)+Math.floor(p.ticks/Math.max(2,8-(speed>>8)))%(speed>=0x600?4:6);
+    if(!p.dead&&!p.hurt&&(!p.jumping||p.grounded)&&speed>0&&frame!==55&&frame!==56){
+      // Original angle-to-frame families/flips; animation cadence remains approximate.
+      const poseAngle=((p.facing<0?p.angle:(~p.angle&255))+16)&255;
+      flipY=poseAngle>=128;flip=flip!==flipY;
+      const family=(poseAngle>>4)&6;
+      frame+=family*(speed>=0x600?2:3);
+    }
     const image=ctx.getImageData(0,0,320,224);
     const cx=Math.floor(p.x/256)-Math.floor(p.cameraX),cy=Math.floor(p.y/256)-Math.floor(p.cameraY);
     for(const r of this.session.rings){if(r.collected&&!r.spark)continue;const ringFrame=r.collected?4+Math.min(3,Math.floor((24-r.spark)/6)):Math.floor(p.ticks/8)%4;blitSprite(image.data,this.ringSprites[ringFrame],r.x-Math.floor(p.cameraX),r.y-Math.floor(p.cameraY));}
@@ -48,12 +55,12 @@ export class PlayLab {
     for(const smoke of this.objects.smoke){const f=[3,6,3,6,4,6,4,6,4,6,5][Math.min(10,Math.floor((24-smoke.life)/2))];blitSprite(image.data,this.objectSprites.moto[f],Math.floor(smoke.x-p.cameraX),Math.floor(smoke.y-p.cameraY),smoke.flip);}
     for(const r of this.objects.lost){const f=r.collected?4+Math.min(3,Math.floor((24-r.spark)/6)):Math.floor(p.ticks/4)%4;blitSprite(image.data,this.ringSprites[f],Math.floor(r.x/256-p.cameraX),Math.floor(r.y/256-p.cameraY));}
     for(const e of this.objects.effects)blitSprite(image.data,this.objectSprites.explosion[Math.min(4,Math.floor((24-e.life)/5))],Math.floor(e.x-p.cameraX),Math.floor(e.y-p.cameraY));
-    if(!p.invulnerable||p.dead||Math.floor(p.ticks/4)%2===0)blitSprite(image.data,this.sonicSprites(frame),cx,cy,p.facing<0);
+    if(!p.invulnerable||p.dead||Math.floor(p.ticks/4)%2===0)blitSprite(image.data,this.sonicSprites(frame),cx,cy,flip,flipY);
     for(let i=0;i<terrainFrame.front.length;i+=4)if(terrainFrame.front[i+3])image.data.set(terrainFrame.front.subarray(i,i+4),i);
-    ctx.putImageData(image,0,0);ctx.fillStyle='rgba(8,15,34,.8)';ctx.fillRect(5,5,118,29);ctx.font='bold 10px monospace';ctx.fillStyle='#ffd04f';ctx.fillText('ANÉIS '+String(this.session.count).padStart(2,'0'),10,17);ctx.fillStyle='#fff';ctx.fillText('TEMPO '+formatTime(this.session.ticks),10,29);document.getElementById('playRings').textContent=this.session.count;document.getElementById('playTime').textContent=formatTime(this.session.ticks);document.getElementById('playSpeed').textContent=(p.vx/256).toFixed(2)+' px/quadro';document.getElementById('playPosition').textContent='X '+Math.floor(p.x/256)+' · Y '+Math.floor(p.y/256)+' · '+(p.grounded?'no chão':'no ar');
+    ctx.putImageData(image,0,0);ctx.fillStyle='rgba(8,15,34,.8)';ctx.fillRect(5,5,118,29);ctx.font='bold 10px monospace';ctx.fillStyle='#ffd04f';ctx.fillText('ANÉIS '+String(this.session.count).padStart(2,'0'),10,17);ctx.fillStyle='#fff';ctx.fillText('TEMPO '+formatTime(this.session.ticks),10,29);document.getElementById('playRings').textContent=this.session.count;document.getElementById('playTime').textContent=formatTime(this.session.ticks);document.getElementById('playSpeed').textContent=(p.vx/256).toFixed(2)+' px/quadro';document.getElementById('playPosition').textContent='X '+Math.floor(p.x/256)+' · Y '+Math.floor(p.y/256)+' · ângulo '+p.angle+' · '+(p.grounded?'apoiado':'no ar');
     document.getElementById('playKills').textContent=this.objects.kills;
     if(this.objects.eventTicks>0)document.getElementById('playStatus').textContent=this.objects.event;
-    else if(p.reachedEnd)document.getElementById('playStatus').textContent='Fim do trecho ampliado! Reinicie para enfrentar o Motobug e atravessar a ponte novamente.';
+    else if(p.reachedEnd)document.getElementById('playStatus').textContent='Fim do trecho ampliado! Primeira curva atravessada. Reinicie para testar outra velocidade.';
     else document.getElementById('playStatus').textContent='Green Hill · Pule em forma de bola para atacar · Ande sobre a ponte.';
   }
 }

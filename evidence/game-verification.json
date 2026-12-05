@@ -1,5 +1,5 @@
 {
-  "sectionPixels": 1856,
+  "sectionPixels": 2112,
   "fullRun": {
     "trace": [
       {
@@ -46,25 +46,25 @@
       },
       {
         "t": 420,
-        "x": 1844,
-        "y": 934,
+        "x": 1957,
+        "y": 823,
         "kills": 1
       },
       {
         "t": 480,
-        "x": 1844,
-        "y": 934,
+        "x": 2100,
+        "y": 878,
         "kills": 1
       },
       {
         "t": 540,
-        "x": 1844,
-        "y": 934,
+        "x": 2100,
+        "y": 878,
         "kills": 1
       }
     ],
     "maxBend": 64,
-    "end": 1844
+    "end": 2100
   },
   "bridgeStopJumpReturn": true,
   "bridgeOneWay": true,

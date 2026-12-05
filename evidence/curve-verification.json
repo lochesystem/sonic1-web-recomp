@@ -1,0 +1,22 @@
+{
+  "scenarios": [
+    "curve-fast-right",
+    "curve-slow-right",
+    "curve-coast",
+    "curve-reverse"
+  ],
+  "cases": 4,
+  "ticks": 360,
+  "firstDifferences": [],
+  "reference": "Original Sonic_MdNormal@0x12e18 and Sonic_MdJump@0x12e3c in Unicorn M68000. Original terrain and movement code, QueueSound2 only stubbed to RTS.",
+  "fields": [
+    "x8.8",
+    "y8.8",
+    "vx",
+    "vy",
+    "inertia",
+    "angle",
+    "grounded"
+  ],
+  "scope": "Four 90-tick first-curve replays from x1728: fast right, slower approach, coast, and brake/reverse. Artificial initial states. Excludes camera, animation, objects, rolling, jump from wall, full loops and general full-game equivalence."
+}

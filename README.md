@@ -5,12 +5,12 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 ## Acompanhamento
 
 <!-- PORT_PROGRESS_START -->
-**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.8.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
+**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.9.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
 
-## Estado real — marco 0.8.0
+## Estado real — marco 0.9.0
 
-O laboratório reconstrói a tela inicial animada, o logo SEGA e agora os **primeiros 1.856 pixels da Green Hill Act 1**, usando mapas, arte e colisões da ROM. Start abre esse trecho: setas movem, Espaço/Z pulam, com botões de toque disponíveis. A câmera acompanha o Sonic pelas pequenas inclinações. A ROM é guardada localmente após a primeira seleção válida. Há ponte flexível, Motobug, ataque em forma de bola no pulo, dano, anéis perdidos recuperáveis, morte e reinício completo. O HUD de estudo mostra anéis, tempo e inimigos derrotados. O visualizador permite inspecionar 88 quadros do Sonic e baixar PNGs, spritesheet, JSON ou tudo em ZIP, sem envio ao servidor.
+O laboratório reconstrói a tela inicial animada, o logo SEGA e agora os **primeiros 2.112 pixels da Green Hill Act 1**, usando mapas, arte e colisões da ROM. Start abre esse trecho: setas movem, Espaço/Z pulam, com botões de toque disponíveis. A primeira parede curva já permite subir, sair em arco e aterrissar no patamar seguinte; o limite agora é X=2100. [Escopo e evidências da curva](docs/CURVES.md). A câmera acompanha o Sonic pelas inclinações. A ROM é guardada localmente após a primeira seleção válida. Há ponte flexível, Motobug, ataque em forma de bola no pulo, dano, anéis perdidos recuperáveis, morte e reinício completo. O HUD de estudo mostra anéis, tempo e inimigos derrotados. O visualizador permite inspecionar 88 quadros do Sonic e baixar PNGs, spritesheet, JSON ou tudo em ZIP, sem envio ao servidor.
 
 Os sensores de chão/parede foram comparados em **26.939 consultas** às rotinas 68000 originais, sem divergências de distância ou ângulo. A integração de movimento foi comparada em 17 sequências (3.740 ticks) ao 68000, sem divergências nos sete campos de estado testados. Os 88 sprites foram conferidos contra a carga DPLC original e um compositor independente. A ponte passou em 204 configurações (2448 posições); o Motobug em 550 ticks; quatro estados iniciais de dano/morte coincidem com as rotinas originais. Os codecs passaram em 26 casos; CalcSine em 66.560; animação do título em 512 ticks; inércia de chão em 9.219 casos. A cobertura do movimento se limita aos replays do trecho inicial; **não equivale à validação do motor inteiro**.
 

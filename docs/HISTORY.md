@@ -1,4 +1,4 @@
-# Histórico — do zero ao marco 0.7.0
+# Histórico — do zero ao marco 0.9.0
 
 Este é o histórico de entregas verificáveis do laboratório, não uma declaração de que o jogo foi automaticamente recompilado. O gameplay atual traduz lógica manualmente para JavaScript e lê dados da ROM local. O áudio de 0.8.0 executa separadamente o subsistema de som original em WASM. Datas abaixo são as registradas nos commits; correções posteriores continuam preservadas no Git.
 
@@ -22,6 +22,8 @@ Este é o histórico de entregas verificáveis do laboratório, não uma declara
 
 A entrega [0.8.0 (5ced2f2)](https://github.com/lochesystem/sonic1-web-recomp/commit/5ced2f2ab412f808d0d68ebe486dc7bde5355150) acrescenta música do título/GHZ e efeitos de pulo, anéis, explosão, dano/perda e morte. Usa os drivers de som originais em emulação restrita de áudio, com volume/silêncio/opções e fontes completas de reconstrução. Gameplay continua JavaScript. Evidência e limites do PCM: [AUDIO.md](AUDIO.md), [audio-verification.json](../evidence/audio-verification.json). Áudio de futuras zonas e validação final não estão concluídos.
 
+A entrega **0.9.0** inicia P1: apoio por ângulo nos quatro quadrantes, obstáculo previsto pela velocidade, desprendimento abaixo de 2,5 px/quadro e manutenção da altura normal ao cair sem pular. Trecho ampliado de 1.856 para 2.112 pixels: primeira parede curva, saída em arco e patamar seguinte. Famílias de sprites acompanham o ângulo, com cadência ainda aproximada. São 18.984 casos isolados e quatro replays/360 estados da curva comparados com o 68000 original. [Escopo, reprodução e pendências](CURVES.md). FIS-04 permanece em andamento: **21% concluído / 79% restante**, sem mudar pesos ou conceder pontos ao pacote incompleto.
+
 Os marcos 0.1–0.5.1 constam em commits de 2026-12-04; os marcos 0.6–0.7 e suas correções, em 2026-12-05.
 
 ## Pesquisa REA/Ghidra
@@ -37,6 +39,8 @@ Na pesquisa inicial foram instalados REA 7.0.0, Ghidra 12.2 e JDK 25. O transpor
 | Título | 512 ticks do objeto Sonic | [title-verification.json](../evidence/title-verification.json) |
 | Inércia de chão | 9.219 saídas isoladas | [ground-verification.json](../evidence/ground-verification.json) |
 | Sensores | 26.939 consultas de distância/ângulo | [terrain-verification.json](../evidence/terrain-verification.json) |
+| Apoio, obstáculo e desprendimento | 18.984 casos isolados | [surface-verification.json](../evidence/surface-verification.json) |
+| Primeira curva | Quatro replays, 360 estados de sete campos | [curve-verification.json](../evidence/curve-verification.json) |
 | Movimento integrado inicial | 17 replays, 3.740 estados de sete campos | [movement-verification.json](../evidence/movement-verification.json) |
 | Sprites Sonic | 88 quadros, dimensões/origens/pixels | [sprite-verification.json](../evidence/sprite-verification.json) |
 | Ponte/Motobug | 204 configurações de ponte e 550 ticks de inimigo | [object-verification.json](../evidence/object-verification.json) |
@@ -52,6 +56,8 @@ Comparações de rotinas isoladas, regressões candidatas e inspeção visual s�
 | 2026-12-05 | 0.7.0 | 20 / 80 pontos (20% / 80%) | Primeira divisão editorial em 100 pontos, 52 pacotes e 12 áreas. 15 pacotes de base/protótipos concluídos. Não representa esforço medido ou prazo. |
 
 | 2026-12-05 | 0.8.0 | 21 / 79 pontos (21% / 79%) | Áudio original do laboratório antecipado por pedido do usuário. AUD-01 (3 pontos) dividido em AUD-00, protótipo concluído (1), e AUD-01 restante (2); total continua 100. Agora 53 pacotes, 16 concluídos. Motor para jogo novo permanece isolado. |
+
+| 2026-12-05 | 0.9.0 | 21 / 79 pontos (21% / 79%) | Primeira curva entregue; FIS-04 em andamento. Sem alteração de pesos e sem crédito parcial. |
 
 Não foram calculados percentuais retroativos para versões anteriores. Futuras mudanças de peso, escopo, aceite ou pontuação devem receber uma nova linha com justificativa; não sobrescrever esta base para aparentar evolução.
 
