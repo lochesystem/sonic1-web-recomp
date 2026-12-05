@@ -32,15 +32,29 @@ Os códigos P1–P6 identificam entregas futuras, não promessas de números de 
 
 Por pedido do usuário, a integração original de som do laboratório foi antecipada antes de P1, sem iniciar o motor para jogo próprio. AUD-00 cobre o protótipo título/GHZ/efeitos; AUD-01 continua aberto para a base completa, AUD-02/03 para toda a cobertura. O ponto foi separado do peso anterior de AUD-01, sem alterar o total de 100. Veja AUDIO.md e o histórico.
 
-## Próximo incremento concreto: P1
+## Próxima entrega: P1 completa — cinco itens juntos
 
-1. Traduzir o contato por quadrante e o estado de caminho diante/atrás do loop, aproveitando os sensores já comparados.
-2. Criar cenários de referência do original: entrada/saída de curva, parede esquerda/direita, teto, baixa/alta velocidade e perda de aderência.
-3. Implementar rolamento/posturas e salto/aterrissagem por orientação com seus estados/hitboxes.
+Escopo confirmado por Adriano em 2026-12-05: os cinco itens abaixo compõem a mesma entrega. A primeira curva de 0.9.0 é uma base parcial. Incrementos de implementação podem ser registrados separadamente, mas a entrega P1 só será encerrada após implementar e validar os cinco itens em conjunto.
+
+| Item | Pacotes | Aceite na entrega |
+|---|---|---|
+| 1. Loops completos | FIS-04; VIS-04 conforme necessário | Percorrer chão, paredes e teto, transitar entre quadrantes e tratar caminhos diante/atrás e oclusão do loop nos dois sentidos. |
+| 2. Aderência por velocidade | FIS-04 | Completar o loop em alta velocidade e perder aderência/escorregar em baixa velocidade; comparar entrada, saída e retorno nos dois sentidos. |
+| 3. Rolamento e posturas | FIS-05 | Rolar no chão com redução/restauração da hitbox, abaixar, olhar para cima, empurrar e equilibrar nas bordas; conferir entrada, saída e transições. |
+| 4. Saltos orientados | FIS-06 | Pular de rampas, paredes e teto com teste de espaço orientado, colisões aéreas, quique e transferência de velocidade na aterrissagem. |
+| 5. Animação e câmera | VIS-05 | Seleção e temporização dos quadros, orientação nas superfícies, câmera/parallax/limites e olhar acima/abaixo conferidos nos cenários da entrega. |
+
+### Ordem de implementação e validação
+
+1. Completar contato por quadrante, caminhos diante/atrás e composição do loop, aproveitando os sensores já comparados.
+2. Criar replays independentes do original para entrada/saída, paredes, teto, baixa/alta velocidade, perda de aderência e ambos os sentidos.
+3. Integrar rolamento/posturas e salto/aterrissagem por orientação, incluindo estados e hitboxes.
 4. Ajustar seleção/temporização dos sprites e câmera nos mesmos cenários.
-5. Liberar o próximo trecho somente até onde terreno e objetos estiverem implementados, com instruções claras de teste.
+5. Executar regressões do trecho existente com ponte, Motobug, anéis, dano, morte, reinício e áudio; publicar instruções para testar os cinco itens juntos.
 
-Ainda não há pacote marcado como `in_progress` por esta atualização documental. O próximo trabalho de implementação será registrado ao começar; documentar o plano não conta como concluir loops.
+Ampliar o trecho somente até onde terreno e objetos estiverem suportados. A conclusão exige as evidências dos pacotes FIS-04, FIS-05, FIS-06 e VIS-05, com os limites de VIS-04 registrados. Código, evidências, instruções e histórico devem acompanhar a entrega.
+
+Esta confirmação altera o agrupamento da entrega, sem conceder pontos ou alterar pesos. FIS-04 continua em andamento; os demais pacotes permanecem pendentes até o início de sua implementação. A estimativa atual segue em 21% concluído / 79% restante. A versão da entrega será definida após a validação. P2 — Green Hill Act 1 completa vem depois do aceite da P1.
 
 ## Regras de acompanhamento
 
