@@ -8,6 +8,10 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 **Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.10.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
 
+## Novo teste visual — 0.11.1
+
+A seção **Super Sonic — teste dourado** compara Sonic azul e dourado e permite jogar Green Hill com a aparência experimental. Inclui alternância durante a partida, três fases de brilho e partículas. A partida original permanece azul. Usa os 88 sprites e a física de Sonic 1; não adiciona as poses nem os poderes de Sonic 2. [Detalhes e validação](docs/SUPER.md).
+
 ## Green Hill Act 1 — 0.11.0
 
 O cenário padrão agora percorre o Act 1 inteiro, do início à placa: mapa original sem o limite do laboratório, pontes/plataformas, bordas que desabam, molas, espinhos, pedras, dez monitores e as cinco famílias de inimigos. Inclui HUD reconstruído da ROM, pontuação, vidas extras, animais, dois checkpoints, morte/game over, pausa e contagem de bônus. Ao terminar, abre a apresentação do Act 2 sobre seu terreno original. **O gameplay do Act 2 e a entrada nas Special Stages permanecem nas próximas entregas.**

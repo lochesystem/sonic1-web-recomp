@@ -74,3 +74,8 @@ Próximos trabalhos: [plano de entregas](PLAN.md). Estado atual e aceite por pac
 P1 0.10.0 foi publicada pelo PR #2 (`7f21f81`). P2 remove o limite de laboratório do cenário padrão e implementa o Act 1 do início à placa, objetos/inimigos do ato, HUD, pontuação/vidas, checkpoints, proteções, game over, pausa, bônus e apresentação do Act 2. Quatro replays contínuos com controles chegam ao fim sem teleporte; interações separadas e três primitivas/tabela de bônus têm evidências reproduzíveis. [Cobertura e limites](P2.md).
 
 A equivalência integral dos objetos, todas as rotas, interface real/mobile e áudio integrado permanecem abertas. Act 2 jogável e Special Stages continuam nas entregas seguintes. Atualiza o baseline documental para 0.10.0 e os pacotes envolvidos para em andamento; preserva **21% / 79%**, sem mudar pesos ou declarar concluídos pacotes globais que só têm subconjuntos implementados.
+
+
+## 0.11.1 — experimento separado de Super Sonic
+
+Nova seção com comparação animada e Green Hill jogável com paleta dourada, reflexos creme/branco, transição e partículas. Recolore somente os quatro azuis dos 88 sprites de Sonic 1; preserva os demais pixels e a física. Controle exclusivo entre seções, pausa e foco de teclado conferidos em integração. A referência de Super Sonic 2 não é distribuída nem apresentada como sprites originais portados. [Escopo e evidência](SUPER.md). O experimento não concede pontos ao port original.
