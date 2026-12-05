@@ -1,0 +1,6 @@
+{
+  "cases": 4,
+  "mismatches": 0,
+  "reference": "Original HurtSonic@0x1aff4 (including KillSonic branch) in Unicorn M68000; QueueSound2 stubbed to RTS.",
+  "scope": "Immediate velocity, inertia, angle, air state, routine and flash timer: with/without rings, on both sides of enemy. Excludes hitbox detection, subsequent hurt motion, ring scattering, object order and full combat equivalence."
+}

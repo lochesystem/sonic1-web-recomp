@@ -21,6 +21,9 @@ cases=[{'name':'Sega logo patterns','kind':'nemesis','offset':0x1dc00},
  {'name':'GHZ primary patterns','kind':'nemesis','offset':0x3c692},
  {'name':'GHZ blocks','kind':'enigma','offset':0x3bcf2},
  {'name':'GHZ chunks','kind':'kosinski','offset':0x3f09a},
+ {'name':'Bridge patterns','kind':'nemesis','offset':0x2f582},
+ {'name':'Motobug patterns','kind':'nemesis','offset':0x37582},
+ {'name':'Explosion patterns','kind':'nemesis','offset':0x39ab8},
  {'name':'Ring patterns','kind':'nemesis','offset':0x39564},
  {'name':'GHZ secondary patterns','kind':'nemesis','offset':0x3dcf2}]
 # Additional base tile inputs check Enigma's attribute/base arithmetic.

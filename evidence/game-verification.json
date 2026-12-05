@@ -1,0 +1,78 @@
+{
+  "sectionPixels": 1856,
+  "fullRun": {
+    "trace": [
+      {
+        "t": 0,
+        "x": 80,
+        "y": 944,
+        "kills": 0
+      },
+      {
+        "t": 60,
+        "x": 140,
+        "y": 940,
+        "kills": 0
+      },
+      {
+        "t": 120,
+        "x": 352,
+        "y": 942,
+        "kills": 0
+      },
+      {
+        "t": 180,
+        "x": 699,
+        "y": 943,
+        "kills": 0
+      },
+      {
+        "t": 240,
+        "x": 1026,
+        "y": 876,
+        "kills": 1
+      },
+      {
+        "t": 300,
+        "x": 1385,
+        "y": 876,
+        "kills": 1
+      },
+      {
+        "t": 360,
+        "x": 1737,
+        "y": 928,
+        "kills": 1
+      },
+      {
+        "t": 420,
+        "x": 1844,
+        "y": 934,
+        "kills": 1
+      },
+      {
+        "t": 480,
+        "x": 1844,
+        "y": 934,
+        "kills": 1
+      },
+      {
+        "t": 540,
+        "x": 1844,
+        "y": 934,
+        "kills": 1
+      }
+    ],
+    "maxBend": 64,
+    "end": 1844
+  },
+  "bridgeStopJumpReturn": true,
+  "bridgeOneWay": true,
+  "ringsLost": 3,
+  "ringsRecovered": 1,
+  "deathAndFullReset": true,
+  "invulnerability": true,
+  "lostRingsExpire": true,
+  "motoLedgeTurn": true,
+  "scope": "Candidate game integration/regression checks; independent original-routine comparisons are in object-verification.json, damage-verification.json and movement-verification.json. Not full object scheduler/combat equivalence."
+}

@@ -35,3 +35,7 @@ A câmera posiciona o centro do Sonic no chão a 136 pixels do topo, 40 pixels a
 ## Atualização de movimento (0.6.0)
 
 A integração agora também possui comparação independente em 17 replays (3.740 estados), descrita em PLAY.md. Isso substitui a ausência de comparação integrada do marco 0.5 para esses cenários específicos; não altera os limites de cobertura de loops, plataformas e motor completo.
+
+## Ampliação (0.7.0)
+
+O trecho atual vai a 1856 pixels, com ponte flexível e Motobug. Isso substitui o limite de 1024 do marco 0.5 descrito acima. A física de loops continua ausente, por isso a seção para antes da parede curva. Veja OBJECTS.md.

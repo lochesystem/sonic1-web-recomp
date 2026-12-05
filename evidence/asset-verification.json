@@ -66,6 +66,27 @@
       "sha256": "3bd8570f3a6aedcb6d709abaf81834af445a1eb8f105d0380a92650c53368078"
     },
     {
+      "name": "Bridge patterns",
+      "kind": "nemesis",
+      "offset": 193922,
+      "output_bytes": 320,
+      "sha256": "760ebcae057def7dd164812c250ff5985b9dba0735396df4ccdabcbdfa790065"
+    },
+    {
+      "name": "Motobug patterns",
+      "kind": "nemesis",
+      "offset": 226690,
+      "output_bytes": 928,
+      "sha256": "b749f141e8fd290cdd7ede6d304b9475a31a7734e53a821e83b11ec1250791a9"
+    },
+    {
+      "name": "Explosion patterns",
+      "kind": "nemesis",
+      "offset": 236216,
+      "output_bytes": 3072,
+      "sha256": "0e978cf21723b49336fc294aa1725b0c51d72074eb1343be0fe5e7ba71597cdd"
+    },
+    {
       "name": "Ring patterns",
       "kind": "nemesis",
       "offset": 234852,

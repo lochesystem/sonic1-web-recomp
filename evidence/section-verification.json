@@ -1,5 +1,5 @@
 {
-  "sectionPixels": 1024,
+  "sectionPixels": 1856,
   "replayTicks": 600,
   "walking": {
     "trace": [
@@ -45,57 +45,57 @@
         "y": 879,
         "angle": 252,
         "grounded": true,
-        "cameraX": 704,
+        "cameraX": 828,
         "cameraY": 743
       },
       {
         "tick": 300,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1347,
+        "y": 882,
+        "angle": 252,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1187,
+        "cameraY": 746
       },
       {
         "tick": 360,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1701,
+        "y": 914,
+        "angle": 16,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1536,
+        "cameraY": 778
       },
       {
         "tick": 420,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1844,
+        "y": 934,
+        "angle": 244,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1536,
+        "cameraY": 798
       },
       {
         "tick": 480,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1844,
+        "y": 934,
+        "angle": 244,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1536,
+        "cameraY": 798
       },
       {
         "tick": 540,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1844,
+        "y": 934,
+        "angle": 244,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1536,
+        "cameraY": 798
       }
     ],
-    "minimum": 876.62890625,
-    "endX": 1012
+    "minimum": 874.21484375,
+    "endX": 1844
   },
   "jumping": {
     "trace": [
@@ -141,57 +141,57 @@
         "y": 876,
         "angle": 0,
         "grounded": true,
-        "cameraX": 704,
+        "cameraX": 841,
         "cameraY": 740
       },
       {
         "tick": 300,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1360,
+        "y": 880,
+        "angle": 252,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1200,
+        "cameraY": 744
       },
       {
         "tick": 360,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1713,
+        "y": 920,
+        "angle": 16,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1536,
+        "cameraY": 784
       },
       {
         "tick": 420,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1844,
+        "y": 934,
+        "angle": 244,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1536,
+        "cameraY": 798
       },
       {
         "tick": 480,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1844,
+        "y": 934,
+        "angle": 244,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1536,
+        "cameraY": 798
       },
       {
         "tick": 540,
-        "x": 1012,
-        "y": 876,
-        "angle": 0,
+        "x": 1844,
+        "y": 934,
+        "angle": 244,
         "grounded": true,
-        "cameraX": 704,
-        "cameraY": 740
+        "cameraX": 1536,
+        "cameraY": 798
       }
     ],
     "minimum": 846.09375,
-    "endX": 1012
+    "endX": 1844
   },
   "tapJumpMinY": 910.40625,
   "heldJumpMinY": 849.15625,

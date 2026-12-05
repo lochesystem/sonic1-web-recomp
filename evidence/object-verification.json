@@ -1,0 +1,8 @@
+{
+  "bridge_cases": 204,
+  "bridge_log_positions": 2448,
+  "motobug_ticks": 550,
+  "mismatches": 0,
+  "reference": "Unicorn M68000 running original Bri_Bend@0x7620 and MotoBug@0xf61a. Original map, floor and animation routines; no patched motion procedures.",
+  "scope": "12-log bend at every standing index, nudge 0..64 step4; isolated 550-tick Motobug spawn/motion replay with camera following the enemy to keep it loaded. Excludes complete object scheduler, bridge-player integration and combat equivalence."
+}

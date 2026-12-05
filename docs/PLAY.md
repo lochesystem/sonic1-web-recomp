@@ -16,8 +16,8 @@ A comparação independente executa Sonic_MdNormal (0x12E18) e Sonic_MdJump (0x1
 
 ## Terreno e limites
 
-O layout original da GHZ é limitado aos primeiros 1024 pixels (fim em X=1012), antes de plataformas que dependem de objetos ainda ausentes. Veja TERRAIN.md. A câmera mantém o centro de Sonic no chão a 136 pixels do topo. Quedas fora do mapa reiniciam a sessão. Não há pontes, loops, inimigos, dano ou áudio. Anéis e HUD de estudo estão documentados em RINGS.md.
+O layout original da GHZ é limitado aos primeiros 1856 pixels (fim em X=1844), antes de uma parede curva que depende da física de loops. Veja TERRAIN.md. A câmera mantém o centro de Sonic no chão a 136 pixels do topo. Quedas fora do mapa reiniciam a sessão. Uma ponte, Motobug e dano estão disponíveis (OBJECTS.md). Loops e áudio seguem ausentes. Anéis e HUD de estudo estão documentados em RINGS.md.
 
 A seleção/temporização dos quadros de caminhada, freada e salto continuam parciais. Fora dos cenários comparados, física e colisão precisam de mais cobertura. Não chamar o jogo completo de fiel ou 1:1.
 
-Próximo passo: plataformas/pontes para ampliar o trecho, com mais replays de referência nos novos obstáculos.
+Próximo passo: ampliar a cobertura de interações e tratar a parede curva/loops antes de avançar o limite.

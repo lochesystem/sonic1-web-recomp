@@ -9,7 +9,7 @@ Laboratório: https://lochesystem.github.io/sonic1-web-recomp/
 | 1 — primeira imagem | Concluído | Logo SEGA original, estático, fundo branco, sem som | Saída completa de Nemesis/Enigma igual ao 68000; compositor independente confere pixels |
 | 2 — tela inicial | Parcial concluído (0.3) | Sonic aparece e anima, água muda de cor, Start reconhecido; cenário parado e sem som | 23 casos de codecs e 512 ticks do objeto Sonic iguais ao 68000; composição visual sem comparação independente de framebuffer |
 | 3 — movimento | Trecho validado 0.6 | Andar, frear e pular no começo da GHZ; toque e teclado | 9.219 saídas de inércia de chão iguais ao original. 3.740 estados de movimento iguais ao original em 17 replays; animação e cobertura geral ainda parciais; sem rolamento no chão |
-| 4 — Green Hill Act 1 | Trecho inicial 0.6 | Câmera, rampas, loops, anéis, inimigos, dano e fim do ato | Completar a fase e comparar estados/eventos; não usar física aproximada |
+| 4 — Green Hill Act 1 | Trecho inicial 0.7 | Câmera, rampas, loops, anéis, inimigos, dano e fim do ato | Completar a fase e comparar estados/eventos; não usar física aproximada |
 | 5 — jogo completo | Pendente | Outras fases, água, especiais, chefes, áudio e final | Cobertura registrada por ato e sistema; regressões automatizadas |
 
 ## Arquitetura
@@ -24,4 +24,4 @@ Ghidra headless instalado/funcional. Ponte REA→Ghidra bloqueada pelo socket lo
 
 ## Próxima entrega
 
-Trecho inicial da GHZ disponível com sensores, câmera, anéis coletáveis, HUD de estudo e reinício. Visualizador/exportador de 88 sprites da ROM disponível. Sensores passaram em 26.939 comparações e movimento em 3.740 estados nos cenários do começo da fase. O limite continua em 1024 pixels. Próximo: implementar plataformas/pontes e ampliar o percurso, acrescentando replays de referência para novos obstáculos. Loops, inimigos, dano e áudio seguem pendentes.
+Trecho ampliado para 1856 pixels, com uma ponte flexível, o primeiro Motobug, ataque pelo pulo, dano, perda/recuperação de anéis e morte/reinício. Mantidos HUD de estudo, extração de sprites e enquadramento. As rotinas isoladas de deformação, movimento do inimigo e estados iniciais de dano têm comparações independentes (OBJECTS.md). A integração ainda é parcial. Próximo: ampliar a cobertura das interações e tratar a parede curva/loops antes de avançar o limite. Outros inimigos, monitores, checkpoints e áudio seguem pendentes.

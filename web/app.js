@@ -1,10 +1,10 @@
-import { identify, calcSine } from './core.js?v=0.6.0';
-import { segaFrame, nemesis, enigma } from './codecs.js?v=0.6.0';
-import { unpackRom } from './rom.js?v=0.6.0';
-import { createTitle, titleState } from './title.js?v=0.6.0';
-import { PlayLab } from './play.js?v=0.6.0';
-import { SpriteViewer } from './sprite-viewer.js?v=0.6.0';
-import { readSavedRom, saveRom, forgetRom } from './rom-cache.js?v=0.6.0';
+import { identify, calcSine } from './core.js?v=0.7.0';
+import { segaFrame, nemesis, enigma } from './codecs.js?v=0.7.0';
+import { unpackRom } from './rom.js?v=0.7.0';
+import { createTitle, titleState } from './title.js?v=0.7.0';
+import { PlayLab } from './play.js?v=0.7.0';
+import { SpriteViewer } from './sprite-viewer.js?v=0.7.0';
+import { readSavedRom, saveRom, forgetRom } from './rom-cache.js?v=0.7.0';
 let playLab=null,spriteViewer=null,hasSavedRom=false;
 const $ = id => document.getElementById(id);
 const canvas = $('view'), ctx = canvas.getContext('2d');
@@ -43,7 +43,7 @@ function draw() {
   ctx.fillStyle='#ffd04f';ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();
 }
 function resetGame(){
-  if(spriteViewer){spriteViewer.destroy();spriteViewer=null;}$('playRings').textContent='0';$('playTime').textContent='0:00';$('playPosition').textContent='—';
+  if(spriteViewer){spriteViewer.destroy();spriteViewer=null;}$('playRings').textContent='0';$('playKills').textContent='0';$('playTime').textContent='0:00';$('playPosition').textContent='—';
   if(playLab){playLab.destroy();playLab=null;}$('playStatus').textContent='Carregue a ROM e pressione Start ou Iniciar teste.';$('playSpeed').textContent='0.00 px/quadro';
   titleScene=null;titleRunning=false;titleSignature='';
   for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=true;
