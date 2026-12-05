@@ -1,10 +1,10 @@
-import { identify, calcSine } from './core.js';
-import { segaFrame, nemesis, enigma } from './codecs.js';
-import { unpackRom } from './rom.js';
-import { createTitle, titleState } from './title.js';
-import { PlayLab } from './play.js';
-import { SpriteViewer } from './sprite-viewer.js';
-import { readSavedRom, saveRom, forgetRom } from './rom-cache.js';
+import { identify, calcSine } from './core.js?v=0.6.0';
+import { segaFrame, nemesis, enigma } from './codecs.js?v=0.6.0';
+import { unpackRom } from './rom.js?v=0.6.0';
+import { createTitle, titleState } from './title.js?v=0.6.0';
+import { PlayLab } from './play.js?v=0.6.0';
+import { SpriteViewer } from './sprite-viewer.js?v=0.6.0';
+import { readSavedRom, saveRom, forgetRom } from './rom-cache.js?v=0.6.0';
 let playLab=null,spriteViewer=null,hasSavedRom=false;
 const $ = id => document.getElementById(id);
 const canvas = $('view'), ctx = canvas.getContext('2d');
