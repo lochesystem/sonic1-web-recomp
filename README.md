@@ -5,7 +5,7 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 ## Acompanhamento
 
 <!-- PORT_PROGRESS_START -->
-**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.7.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
+**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.8.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
 
 ## Estado real — marco 0.8.0
