@@ -7,9 +7,9 @@ Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a R
 - [Roteiro de validação no navegador](VALIDATION.md)
 - [Fonte de tarefas e estados](progress.json)
 
-## Implementação em revisão
+## Entrega atual
 
-O candidato **0.10.0**, na branch `feat/p1-complete`, implementa os cinco itens da P1. Comparações independentes e regressões passaram; publicação e conferência da interface real ainda pendem de autorização para `main`. Veja [escopo, evidências e aceite pendente](P1.md). A versão pública de referência e a estimativa de escopo continuam as abaixo até o fechamento da entrega.
+P1 **0.10.0** publicada pelo PR #2, com aceite ampliado de interface ainda aberto. P2 **0.11.0** implementa o percurso completo da Green Hill Act 1 e seus sistemas de partida; quatro replays contínuos chegam à placa, aos bônus e à apresentação do Act 2. Veja [cobertura e limites](P2.md). O Act 2 jogável é P3; Special Stages são P5. Os pacotes globais continuam em andamento até cumprir todo o aceite, sem inflar o percentual pela abertura do mapa.
 
 ## Ponto de partida
 

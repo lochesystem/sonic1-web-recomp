@@ -8,7 +8,7 @@ export function rasterSprite(tiles,pieces,colors){
   // Earlier mapping entries have sprite priority.
   for(const p of [...pieces].reverse())for(let y=0;y<p.h*8;y++)for(let x=0;x<p.w*8;x++){
     const sx=p.tile&0x800?p.w*8-1-x:x,sy=p.tile&0x1000?p.h*8-1-y:y,tile=(p.tile&2047)+(sx>>3)*p.h+(sy>>3),packed=tiles[tile*32+(sy&7)*4+((sx&7)>>1)]||0,pixel=sx&1?packed&15:packed>>4;
-    if(pixel)rgba.set([...colors[pixel],255],((p.y+y-top)*width+p.x+x-left)*4);
+    if(pixel)rgba.set([...colors[(colors.length>16?((p.tile>>13)&3)*16:0)+pixel],255],((p.y+y-top)*width+p.x+x-left)*4);
   }
   return {width,height,originX:-left,originY:-top,rgba};
 }

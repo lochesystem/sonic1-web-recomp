@@ -1,4 +1,4 @@
-import {nemesis,enigma,kosinski} from './codecs.js?v=0.10.0';
+import {nemesis,enigma,kosinski} from './codecs.js?v=0.11.0';
 export const GHZ=Object.freeze({layout:0x68c7e,background:0x68f62,blocks:0x3bcf2,chunks:0x3f09a,art1:0x3c692,art2:0x3dcf2,palette:0x23a8,sonicPalette:0x2388,cycle:0x1b86,collision:0x64a00,angles:0x62900,heights:0x62a00,widths:0x63a00});
 const mod=(v,n)=>((v%n)+n)%n;
 const signed8=n=>(n<<24)>>24;
@@ -9,14 +9,15 @@ export function ghzScroll(cameraX,cameraY,row){
   const scroll=sourceY<112?Math.floor(cameraX*3/8):sourceY<152?hills:hills+Math.floor(waterStep*(sourceY-152)/65536);
   return {sourceY,scroll};
 }
-export function createTerrain(bytes){
+export function createTerrain(bytes,{act=0}={}){
+  const layout=act===1?0x68d74:GHZ.layout;
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),blocks=enigma(bytes,GHZ.blocks),chunks=kosinski(bytes,GHZ.chunks),cv=new DataView(chunks.buffer);
   const vram=new Uint8Array(65536);vram.set(nemesis(bytes,GHZ.art1));vram.set(nemesis(bytes,GHZ.art2),0x1cd*32);
   const palette=[];for(let i=0;i<16;i++)palette.push(view.getUint16(GHZ.sonicPalette+i*2,false));for(let i=0;i<48;i++)palette.push(view.getUint16(GHZ.palette+i*2,false));
   const palettes=Array.from({length:4},(_,step)=>{const colors=palette.slice();for(let i=0;i<4;i++)colors[40+i]=view.getUint16(GHZ.cycle+step*8+i*2,false);return colors.map(w=>[1,5,9].map(s=>Math.round(((w>>s)&7)*255/7)));});
-  const width=bytes[GHZ.layout]+1,height=bytes[GHZ.layout+1]+1;
+  const width=bytes[layout]+1,height=bytes[layout+1]+1;
   function chunkAt(x,y,background=false){
-    const at=background?GHZ.background:GHZ.layout,w=bytes[at]+1,h=bytes[at+1]+1;
+    const at=background?GHZ.background:layout,w=bytes[at]+1,h=bytes[at+1]+1;
     const col=Math.floor((x&0x7fff)/256),row=Math.floor((y&0x7ff)/256);if(col>=w||row>=h)return 0;
     return bytes[at+2+row*w+col];
   }
@@ -77,5 +78,5 @@ export function createTerrain(bytes){
     }
     return {rgba,front};
   }
-  return {probe,blockAt,chunkAt,render,width:width*256,height:height*256,chunks,blocks};
+  return {probe,blockAt,chunkAt,render,width:width*256,height:height*256,chunks,blocks,vram};
 }

@@ -1,7 +1,8 @@
-import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.10.0';
-import{stepAnimation}from'./animation.js?v=0.10.0';
-import{newRingSession,stepRings}from'./rings.js?v=0.10.0';
-import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.10.0';
+import{newAct1Game,stepAct1Game}from'./ghz.js?v=0.11.0';
+import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.11.0';
+import{stepAnimation}from'./animation.js?v=0.11.0';
+import{newRingSession,stepRings}from'./rings.js?v=0.11.0';
+import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.11.0';
 export const PRACTICE_SCENES=Object.freeze({
  'loop-right':{x:5390,y:684,inertia:1536,facing:1},
  'loop-left':{x:5660,y:684,inertia:-1536,facing:-1},
@@ -9,6 +10,7 @@ export const PRACTICE_SCENES=Object.freeze({
  'loop-roll':{x:5390,y:689,inertia:2048,facing:1,rolling:true,radius:14,widthRadius:7,pose:'roll'},
 });
 export function newGame(bytes,terrain,scene='opening'){
+ if(scene==='act1')return newAct1Game(bytes,terrain);
  const practice=PRACTICE_SCENES[scene],objects=newObjects(bytes,SECTION_END),player=newPlayer();
  if(practice){
   objects.bridges=[];objects.stumps=[];objects.enemies=[];
@@ -16,7 +18,7 @@ export function newGame(bytes,terrain,scene='opening'){
  }
  return {player,scene:practice?scene:'opening',session:practice?{...newRingSession(bytes,0),rings:[]}:newRingSession(bytes,SECTION_END),objects,world:withBridges(terrain,objects)};
 }
-export function stepGame(game,input,terrain,bytes,rom){const {player:p,session,objects,world}=game;if(p.invulnerable>0&&!p.hurt&&!p.dead)p.invulnerable--;
+export function stepGame(game,input,terrain,bytes,rom){if(game.isFullAct)return stepAct1Game(game,input,terrain,bytes,rom);const {player:p,session,objects,world}=game;if(p.invulnerable>0&&!p.hurt&&!p.dead)p.invulnerable--;
  stepBridges(bytes,objects,p);stepEnemies(objects,p,terrain);
  if(stepDamageMotion(p,world)){updateCamera(p,world);stepAnimation(p,rom);}else stepTerrainPlayer(p,input,world,rom);
  alignBridge(objects,p);

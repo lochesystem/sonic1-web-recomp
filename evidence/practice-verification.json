@@ -49,7 +49,10 @@
     "sceneChange": true,
     "cleanup": true,
     "renderHasPixels": true,
-    "rollSoundEvent": true
+    "rollSoundEvent": true,
+    "fullActSelection": true,
+    "pauseFreezesTime": true,
+    "resume": true
   },
   "scope": "Candidate game/controller integration using a minimal DOM/canvas adapter. No real browser execution, visual inspection, responsive layout, AudioWorklet or mobile-device validation."
 }

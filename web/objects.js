@@ -1,8 +1,8 @@
-import{nemesis}from'./codecs.js?v=0.10.0';
-import{calcSine}from'./core.js?v=0.10.0';
-import{mapping,palette,rasterSprite}from'./sprites.js?v=0.10.0';
+import{nemesis}from'./codecs.js?v=0.11.0';
+import{calcSine}from'./core.js?v=0.11.0';
+import{mapping,palette,rasterSprite}from'./sprites.js?v=0.11.0';
 export const OBJECT_ROM=Object.freeze({layout:0x6b096,bridgeArt:0x2f582,bridgeMap:0x7934,bendMax:0x76cc,bendAlign:0x77dc,motoArt:0x37582,motoMap:0xf7a0,explosionArt:0x39ab8,explosionMap:0x8ec6});
-export function readObjects(bytes,end=2048){const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),out=[];for(let at=OBJECT_ROM.layout;at+6<=bytes.length;at+=6){const x=v.getUint16(at);if(x===65535)break;if(x>=end)continue;const rawY=v.getUint16(at+2);out.push({id:at.toString(16),type:bytes[at+4]&127,x,y:rawY&4095,flip:!!(rawY&0x4000),sub:bytes[at+5]});}return out;}
+export function readObjects(bytes,end=2048,layout=OBJECT_ROM.layout){const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),out=[];for(let at=layout;at+6<=bytes.length;at+=6){const x=v.getUint16(at);if(x===65535)break;if(x>=end)continue;const rawY=v.getUint16(at+2);out.push({id:at.toString(16),type:bytes[at+4]&127,x,y:rawY&4095,flip:!!(rawY&0x4000),sub:bytes[at+5]});}return out;}
 export function newObjects(bytes,end=2048){const list=readObjects(bytes,end);return {bridges:list.filter(o=>o.type===0x11).map(o=>({...o,count:o.sub,nudge:0,current:0,logs:Array(o.sub).fill(o.y)})),stumps:list.filter(o=>o.type===0x1c),enemies:list.filter(o=>o.type===0x40).map(o=>({...o,x:o.x*256,y:o.y*256,vx:0,vy:0,mode:'dormant',wait:0,direction:-1,ticks:0,smokeTime:0,defeated:false})),smoke:[],effects:[],lost:[],kills:0,event:'',eventTicks:0};}
 export function bendBridge(bytes,b){const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),sine=calcSine(v,b.nudge).sine,depth=bytes[OBJECT_ROM.bendMax+b.count*16+b.current],right=b.count-b.current-1;return Array.from({length:b.count},(_,i)=>{const at=i<=b.current?b.current*16+i:right*16+b.count-1-i;return b.y+Math.floor((bytes[OBJECT_ROM.bendAlign+at]+1)*depth*sine/65536);});}
 function bridgeLog(b,x){const index=Math.floor((x-(b.x-Math.floor(b.count/2)*16-8))/16);return index>=0&&index<b.count?index:-1;}

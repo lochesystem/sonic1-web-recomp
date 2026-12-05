@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "updated": "2026-12-05",
-  "baseline_version": "0.9.0",
-  "baseline_commit": "19f970c6392a4ada5475edd0d31fce22001031a0",
+  "baseline_version": "0.10.0",
+  "baseline_commit": "7f21f8127e33321a7fa2d74bce4d0d5958ee36e8",
   "method": "100 weighted scope points; binary credit per explicitly scoped task, including completed prototypes. Planning estimate, not measured engineering hours or full-game fidelity.",
   "categories": [
     {
@@ -297,36 +297,48 @@
           "id": "OBJ-03",
           "title": "Plataformas e mecanismos restantes",
           "weight": 3,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Plataformas móveis, oscilantes, que desmoronam e mecanismos específicos de cada zona, com pouso, transporte e saída corretos.",
           "depends_on": [
             "OBJ-02",
             "FIS-06"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         },
         {
           "id": "OBJ-04",
           "title": "Monitores, molas, perigos e efeitos",
           "weight": 3,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Monitores/power-ups, molas, espinhos e demais perigos com duração, velocidades, efeitos e colisões conferidos; inventariar os tipos encontrados por ato.",
           "depends_on": [
             "COM-04"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         },
         {
           "id": "OBJ-05",
           "title": "Checkpoint e carregamento de objetos",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Ativação/desativação por câmera, persistência de objetos coletados/destruídos e gatilho de checkpoint corretos; não duplicar objetos ao voltar.",
           "depends_on": [
             "OBJ-01",
             "OBJ-03"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         }
       ]
     },
@@ -368,12 +380,16 @@
           "id": "COM-03",
           "title": "Outros inimigos e projéteis",
           "weight": 4,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Inventário por zona, movimentos, ataques, projéteis, animações e colisões dos demais tipos; validar encontros e retorno da câmera.",
           "depends_on": [
             "COM-01"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         },
         {
           "id": "COM-04",
@@ -392,13 +408,17 @@
           "id": "COM-05",
           "title": "Animais e recompensas",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Libertar animais, mostrar pontos, aplicar cadeia de recompensas e integrar às contagens; preservar comportamento por zona.",
           "depends_on": [
             "COM-04",
             "SIS-01"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         }
       ]
     },
@@ -411,47 +431,63 @@
           "id": "SIS-01",
           "title": "Vidas, pontuação e vidas extras",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Pontuação, bônus, vidas iniciais/ganhas/perdidas e regras de game over funcionam sem depender de reinício artificial do laboratório.",
           "depends_on": [
             "COM-02"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         },
         {
           "id": "SIS-02",
           "title": "Tempo, bônus e resultados",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Tempo limite, fim do ato, contagem de bônus, congelamento/liberação de controles e transição preservam estado correto.",
           "depends_on": [
             "SIS-01"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         },
         {
           "id": "SIS-03",
           "title": "HUD, pausa e apresentações originais",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "HUD original, apresentação de atos, pausa e telas de resultado substituem os componentes de estudo com dados e transições verificados.",
           "depends_on": [
             "SIS-01",
             "VIS-04"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         },
         {
           "id": "SIS-04",
           "title": "Retomada, checkpoint e continue",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Morrer retoma o checkpoint ou início conforme regra, mantendo/restaurando os estados corretos; game over e continue completos. ROM em cache não é savegame.",
           "depends_on": [
             "OBJ-05",
             "SIS-01"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         }
       ]
     },
@@ -464,7 +500,7 @@
           "id": "GHZ-01",
           "title": "Act 1 do início ao fim",
           "weight": 3,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Remover limites artificiais; completar rotas, inimigos e objetos necessários, chegar à placa e entrar no próximo ato em uma partida normal.",
           "depends_on": [
             "FIS-04",
@@ -475,7 +511,11 @@
             "COM-04",
             "SIS-02"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/P2.md",
+            "evidence/ghz1-integration.json",
+            "evidence/ghz-kinematics.json"
+          ]
         },
         {
           "id": "GHZ-02",

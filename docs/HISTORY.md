@@ -68,3 +68,9 @@ Comparações de rotinas isoladas, regressões candidatas e inspeção visual s�
 Não foram calculados percentuais retroativos para versões anteriores. Futuras mudanças de peso, escopo, aceite ou pontuação devem receber uma nova linha com justificativa; não sobrescrever esta base para aparentar evolução.
 
 Próximos trabalhos: [plano de entregas](PLAN.md). Estado atual e aceite por pacote: [PROGRESS.md](PROGRESS.md).
+
+## 0.11.0 — percurso completo de Green Hill Act 1
+
+P1 0.10.0 foi publicada pelo PR #2 (`7f21f81`). P2 remove o limite de laboratório do cenário padrão e implementa o Act 1 do início à placa, objetos/inimigos do ato, HUD, pontuação/vidas, checkpoints, proteções, game over, pausa, bônus e apresentação do Act 2. Quatro replays contínuos com controles chegam ao fim sem teleporte; interações separadas e três primitivas/tabela de bônus têm evidências reproduzíveis. [Cobertura e limites](P2.md).
+
+A equivalência integral dos objetos, todas as rotas, interface real/mobile e áudio integrado permanecem abertas. Act 2 jogável e Special Stages continuam nas entregas seguintes. Atualiza o baseline documental para 0.10.0 e os pacotes envolvidos para em andamento; preserva **21% / 79%**, sem mudar pesos ou declarar concluídos pacotes globais que só têm subconjuntos implementados.

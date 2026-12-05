@@ -3,7 +3,7 @@ const TABLE=0x13b48;
 export function animationId(p){
   if(p.dead)return 24;if(p.hurt)return 26;
   if(p.rolling)return 2;
-  return {idle:5,balance:6,look:7,duck:8,brake:13}[p.pose]??0;
+  return {idle:5,balance:6,look:7,duck:8,brake:13,spring:16}[p.pose]??0;
 }
 export function stepAnimation(p,rom){
   const a=p.animation??={id:5,previous:255,index:0,timer:0,frame:1,flip:false,flipY:false};
