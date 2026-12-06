@@ -9,7 +9,9 @@ Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a R
 
 ## Entrega atual
 
-P1 **0.10.0** publicada pelo PR #2, com aceite ampliado de interface ainda aberto. P2 **0.11.0** implementa o percurso completo da Green Hill Act 1 e seus sistemas de partida; quatro replays contínuos chegam à placa, aos bônus e à apresentação do Act 2. Veja [cobertura e limites](P2.md). O Act 2 jogável é P3; Special Stages são P5. Os pacotes globais continuam em andamento até cumprir todo o aceite, sem inflar o percentual pela abertura do mapa.
+P1 **0.10.0** implementada/publicada, com aceite ampliado de fidelidade aberto. P2 **0.11.0** implementou o Act 1. O primeiro incremento da P3, **0.12.0**, acrescenta o Act 2 jogável e a sequência contínua Act 1 → Act 2 → apresentação do Act 3, mantendo vidas e pontuação. [Escopo, evidências e limites do Act 2](ACT2.md).
+
+O próximo incremento de conteúdo é **Act 3 jogável**, seguido pelo chefe, cápsula e saída da zona. Special Stages continuam em P5. Os pacotes globais permanecem em andamento até cumprir todo o aceite; o tamanho do mapa e o número de testes não geram pontos automaticamente. GameSir foi confirmado pelo usuário no celular; o aceite ampliado de dispositivos/opções continua aberto.
 
 ## Ponto de partida
 
@@ -36,7 +38,7 @@ Os códigos P1–P6 identificam entregas futuras, não promessas de números de 
 
 Por pedido do usuário, a integração original de som do laboratório foi antecipada antes de P1, sem iniciar o motor para jogo próprio. AUD-00 cobre o protótipo título/GHZ/efeitos; AUD-01 continua aberto para a base completa, AUD-02/03 para toda a cobertura. O ponto foi separado do peso anterior de AUD-01, sem alterar o total de 100. Veja AUDIO.md e o histórico.
 
-## Próxima entrega: P1 completa — cinco itens juntos
+## Agrupamento histórico da P1 — cinco itens juntos
 
 Escopo confirmado por Adriano em 2026-12-05: os cinco itens abaixo compõem a mesma entrega. A primeira curva de 0.9.0 é uma base parcial. Incrementos de implementação podem ser registrados separadamente, mas a entrega P1 só será encerrada após implementar e validar os cinco itens em conjunto.
 
@@ -58,7 +60,7 @@ Escopo confirmado por Adriano em 2026-12-05: os cinco itens abaixo compõem a me
 
 Ampliar o trecho somente até onde terreno e objetos estiverem suportados. A conclusão exige as evidências dos pacotes FIS-04, FIS-05, FIS-06 e VIS-05, com os limites de VIS-04 registrados. Código, evidências, instruções e histórico devem acompanhar a entrega.
 
-Esta confirmação altera o agrupamento da entrega, sem conceder pontos ou alterar pesos. FIS-04 continua em andamento; os demais pacotes permanecem pendentes até o início de sua implementação. A estimativa atual segue em 21% concluído / 79% restante. A versão da entrega será definida após a validação. P2 — Green Hill Act 1 completa vem depois do aceite da P1.
+Esta confirmação altera o agrupamento da entrega, sem conceder pontos ou alterar pesos. FIS-04 continua em andamento; os demais pacotes permanecem pendentes até o início de sua implementação. A estimativa atual segue em 21% concluído / 79% restante. A versão da entrega será definida após a validação. Esse agrupamento foi implementado em 0.10.0; P2 e o incremento de Act 2 da P3 já têm implementação jogável. As pendências de aceite dos pacotes globais continuam explícitas no rastreador.
 
 ## Regras de acompanhamento
 

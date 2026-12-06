@@ -42,4 +42,4 @@ npm run progress:check
 
 [Evidência](../evidence/gamepad-verification.json): amostras simuladas com os controladores reais PlayLab/SuperLab em adaptador DOM/Canvas. Verifica direções, zona morta, movimento, Spin Dash, Start, transformação, exclusividade, foco, desconexão/reconexão, mapeamento/persistência, API bloqueada e limpeza de eventos. Não houve GameSir físico, pareamento Bluetooth/USB, medição de latência ou validação de navegador móvel.
 
-Aceite físico pendente: testar no aparelho de Adriano, confirmar identificação/layout, pulo variável, novos toques de Spin Dash, transformação, pausa, desconexão/reconexão e retomada com entradas neutras. WEB-02 permanece em andamento; fullscreen, demais opções e matriz de dispositivos continuam no plano.
+Confirmação do usuário em 2026-12-06: o GameSir funcionou no celular ("deu certo"). Isso confirma o uso básico relatado; modelo/modo e métricas não foram informados. Aceite ampliado pendente: pulo variável, novos toques de Spin Dash, transformação, pausa, desconexão/reconexão e retomada com entradas neutras. WEB-02 permanece em andamento; fullscreen, demais opções e matriz de dispositivos continuam no plano.

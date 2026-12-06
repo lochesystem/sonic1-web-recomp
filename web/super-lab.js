@@ -1,7 +1,7 @@
-import {cancelSpinDash} from './spin-dash.js?v=0.11.4';
-import {PlayLab} from './play.js?v=0.11.4';
-import {createSonicSprites,PREVIEWS} from './sprites.js?v=0.11.4';
-import {createSuperSprites,drawSuperAura} from './super-sprites.js?v=0.11.4';
+import {cancelSpinDash} from './spin-dash.js?v=0.12.0';
+import {PlayLab} from './play.js?v=0.12.0';
+import {createSonicSprites,PREVIEWS} from './sprites.js?v=0.12.0';
+import {createSuperSprites,drawSuperAura} from './super-sprites.js?v=0.12.0';
 
 export class SuperLab{
  constructor(bytes,audio,onStart){

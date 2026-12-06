@@ -1,4 +1,4 @@
-import {nemesis,enigma,kosinski} from './codecs.js?v=0.11.4';
+import {nemesis,enigma,kosinski} from './codecs.js?v=0.12.0';
 export const GHZ=Object.freeze({layout:0x68c7e,background:0x68f62,blocks:0x3bcf2,chunks:0x3f09a,art1:0x3c692,art2:0x3dcf2,palette:0x23a8,sonicPalette:0x2388,cycle:0x1b86,collision:0x64a00,angles:0x62900,heights:0x62a00,widths:0x63a00});
 const mod=(v,n)=>((v%n)+n)%n;
 const signed8=n=>(n<<24)>>24;
@@ -10,7 +10,7 @@ export function ghzScroll(cameraX,cameraY,row){
   return {sourceY,scroll};
 }
 export function createTerrain(bytes,{act=0}={}){
-  const layout=act===1?0x68d74:GHZ.layout;
+  const layout=[GHZ.layout,0x68d74,0x68e40][act]??GHZ.layout;
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),blocks=enigma(bytes,GHZ.blocks),chunks=kosinski(bytes,GHZ.chunks),cv=new DataView(chunks.buffer);
   const vram=new Uint8Array(65536);vram.set(nemesis(bytes,GHZ.art1));vram.set(nemesis(bytes,GHZ.art2),0x1cd*32);
   const palette=[];for(let i=0;i<16;i++)palette.push(view.getUint16(GHZ.sonicPalette+i*2,false));for(let i=0;i<48;i++)palette.push(view.getUint16(GHZ.palette+i*2,false));
@@ -78,5 +78,5 @@ export function createTerrain(bytes,{act=0}={}){
     }
     return {rgba,front};
   }
-  return {probe,blockAt,chunkAt,render,width:width*256,height:height*256,chunks,blocks,vram};
+  return {act:act+1,layout,probe,blockAt,chunkAt,render,width:width*256,height:height*256,chunks,blocks,vram};
 }

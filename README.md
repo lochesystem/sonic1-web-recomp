@@ -5,8 +5,12 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 ## Acompanhamento
 
 <!-- PORT_PROGRESS_START -->
-**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.10.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
+**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.11.4, 2026-12-06. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
+
+## Green Hill Acts 1 e 2 — 0.12.0
+
+Agora o resultado do Act 1 abre o **Act 2 jogável**, preservando vidas e pontuação. Há também seleção direta de Act 2 nas seções original e Super Sonic. Inclui os mecanismos do ato: pêndulos, paredes quebráveis, plataformas grandes, molas laterais, monitores de velocidade/vida, checkpoint e resultados. Ao terminar, abre a apresentação do Act 3; seu gameplay e o chefe são os próximos incrementos. [Cobertura, testes e limites](docs/ACT2.md).
 
 ## Controle externo — 0.11.4
 
@@ -18,7 +22,7 @@ A seção **Super Sonic — teste dourado** compara Sonic azul e dourado e permi
 
 ## Green Hill Act 1 — 0.11.0
 
-O cenário padrão agora percorre o Act 1 inteiro, do início à placa: mapa original sem o limite do laboratório, pontes/plataformas, bordas que desabam, molas, espinhos, pedras, dez monitores e as cinco famílias de inimigos. Inclui HUD reconstruído da ROM, pontuação, vidas extras, animais, dois checkpoints, morte/game over, pausa e contagem de bônus. Ao terminar, abre a apresentação do Act 2 sobre seu terreno original. **O gameplay do Act 2 e a entrada nas Special Stages permanecem nas próximas entregas.**
+O cenário padrão agora percorre o Act 1 inteiro, do início à placa: mapa original sem o limite do laboratório, pontes/plataformas, bordas que desabam, molas, espinhos, pedras, dez monitores e as cinco famílias de inimigos. Inclui HUD reconstruído da ROM, pontuação, vidas extras, animais, dois checkpoints, morte/game over, pausa e contagem de bônus. Ao terminar, abre a apresentação do Act 2 sobre seu terreno original. **O Act 2 tornou-se jogável em 0.12.0; Special Stages continuam nas próximas entregas.**
 
 Quatro replays contínuos com controles, sem reposicionar Sonic, chegam aos resultados e à entrada seguinte. Há regressões separadas para interações e comparações independentes de três primitivas de movimento e da tabela de bônus. Isso não demonstra equivalência integral do motor de objetos: hitboxes, agendamento, animações e rotas ainda precisam de comparação ampliada e aceite no navegador/celular. [Escopo, testes e limites da P2](docs/P2.md).
 

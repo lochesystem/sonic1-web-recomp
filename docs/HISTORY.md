@@ -94,3 +94,10 @@ Carregar parado com ↓ + novos toques no pulo; soltar ↓ lança rolando nos do
 ## 0.11.4 — controle externo nas duas partidas
 
 Gamepad API com polling por quadro, direcional/analógico, zona morta, pulo, Start e transformação. Roteamento exclusivo por seção, configuração de sete ações, preferências locais e tratamento de perda de foco/desconexão com cancelamento de carga. Base conceitual de polling/edges consultada em `lochesystem/neve-brava/src/input/InputManager.ts`, sem restrição de marca DualSense neste port. Testes simulados; GameSir físico/mobile pendem de validação. WEB-02 fica em andamento; percentual preservado. [Detalhes](GAMEPAD.md).
+
+
+## 0.12.0 — Green Hill Act 2 jogável
+
+Primeiro incremento da P3: Act 2 do início à placa, continuidade desde Act 1 com vidas/pontuação, seleção direta, mecanismos específicos e apresentação do Act 3. Três replays de Act 2 e uma campanha contínua passaram sem injetar posição/poderes. Comparação independente de 645 estados de pêndulo/plataforma; fixtures de checkpoint, paredes, molas e monitores. Corrige queda durante dano abaixo do mapa e mantém gravidade na corrida após a placa. [Cobertura e limitações](ACT2.md).
+
+Plano histórico de P1 esclarecido; próximo conteúdo é Act 3/chefe. Registra confirmação de GameSir no celular. Baseline documental 0.11.4; GHZ-02 em andamento por aceite ampliado/dependências, sem alterar pesos nem inflar os 21%.
