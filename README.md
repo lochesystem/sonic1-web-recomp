@@ -8,6 +8,10 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 **Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.12.0, 2026-12-06. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
 
+## Tela cheia nos testes — 0.13.1
+
+Clique em **Tela cheia** acima da partida original ou do experimento Super Sonic. O jogo ocupa a tela mantendo a proporção, com os controles de toque disponíveis. **Ocultar controles** libera mais espaço para teclado/GameSir; **Mostrar controles** restaura os botões. Saia por **Sair da tela cheia** ou Esc. Navegadores sem Fullscreen API usam o modo ampliado na própria página. Girar o celular para a horizontal permite aproveitar melhor a tela.
+
 ## Green Hill Acts 1–3, chefe e cápsula — 0.13.0
 
 A sequência agora percorre os **três atos**, mantendo vidas e pontuação. O Act 3 inclui espinhos giratórios, arena, Eggman de oito acertos com bola pendular, fuga, cápsula e animais, música/efeitos do chefe e resultados. Há seleção direta de Act 2 ou Act 3 nas seções original e Super Sonic. A versão termina em **GREEN HILL CLEAR**; Marble Zone e Special Stages ainda não estão implementadas. [Cobertura, testes e limites](docs/ACT3.md).
