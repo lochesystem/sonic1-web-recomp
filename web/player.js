@@ -1,5 +1,6 @@
-import{calcSine}from'./core.js?v=0.11.2';
-import{stepAnimation}from'./animation.js?v=0.11.2';
+import{stepSpinDash}from'./spin-dash.js?v=0.11.3';
+import{calcSine}from'./core.js?v=0.11.3';
+import{stepAnimation}from'./animation.js?v=0.11.3';
 // REV00 movement: positions/velocities use 8.8, terrain angles use 0..255.
 export function groundSpeed(speed,direction){
   if(direction<0)return speed>0?(speed-128<0?-128:speed-128):Math.max(-1536,speed-12);
@@ -167,6 +168,7 @@ function posture(p,input,world){
 }
 export function stepTerrainPlayer(p,input,terrain,rom){
   const world=playerWorld(p,terrain);p.fell=false;
+  if(stepSpinDash(p,input)){alignTerrainSurface(p,world);stepAnimation(p,rom);p.wasJump=!!input.jump;p.ticks++;updateCamera(p,terrain);return;}
   if(p.grounded){
     if(tryJump(p,input,world,rom)){p.wasJump=!!input.jump;p.ticks++;stepAnimation(p,rom);updateLoopPath(p,terrain);updateCamera(p,terrain);return;}
     if(p.rolling){p.pose='roll';rollSpeed(p,input,rom);}

@@ -1,12 +1,13 @@
-import{createGhzSprites}from'./ghz-assets.js?v=0.11.2';
-import{createGhzHud}from'./ghz-hud.js?v=0.11.2';
-import{drawGhzObjects,drawActOverlay,drawInvincibilityStars}from'./ghz-render.js?v=0.11.2';
-import { createTerrain } from './terrain.js?v=0.11.2';
-import {createSonicSprites} from './sprites.js?v=0.11.2';
-import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.11.2';
-export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.11.2';
-import{createObjectSprites}from'./objects.js?v=0.11.2';
-import{newGame,stepGame}from'./game.js?v=0.11.2';
+import{cancelSpinDash}from'./spin-dash.js?v=0.11.3';
+import{createGhzSprites}from'./ghz-assets.js?v=0.11.3';
+import{createGhzHud}from'./ghz-hud.js?v=0.11.3';
+import{drawGhzObjects,drawActOverlay,drawInvincibilityStars}from'./ghz-render.js?v=0.11.3';
+import { createTerrain } from './terrain.js?v=0.11.3';
+import {createSonicSprites} from './sprites.js?v=0.11.3';
+import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.11.3';
+export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.11.3';
+import{createObjectSprites}from'./objects.js?v=0.11.3';
+import{newGame,stepGame}from'./game.js?v=0.11.3';
 export class PlayLab {
   constructor(bytes,title,audio=null,options={}){
     this.options=options;this.el=id=>document.getElementById((options.prefix??'')+id);
@@ -30,14 +31,14 @@ export class PlayLab {
     this.draw();
   }
   reset(){this.game=newGame(this.bytes,this.terrain,this.el('playScene').value);this.options.preparePlayer?.(this.game.player);Object.assign(this,this.game);this.clear();this.last=0;this.accumulator=0;}
-  clear(){for(const key of Object.keys(this.input))this.input[key]=false;}
+  clear(){cancelSpinDash(this.player);for(const key of Object.keys(this.input))this.input[key]=false;}
   togglePause(){if(!this.active)return;this.paused=!this.paused;this.clear();this.last=0;this.accumulator=0;this.audio?.pauseGame?.(this.paused);this.el('playPause').textContent=this.paused?'Continuar partida':'Pausar partida';if(!this.paused)this.canvas.focus();}
   start(){this.options.onStart?.(this);this.paused=false;this.el('playPause').textContent='Pausar partida';this.reset();this.audio?.setScene('game',{activate:true,restart:true});this.active=true;this.el('playStatus').textContent='Green Hill · ← → para andar · Espaço/Z para pular · P para pausar.';this.canvas.focus();this.draw();}
   destroy(){this.active=false;for(const remove of this.removers)remove();this.clear();this.ctx.clearRect(0,0,320,224);for(const id of ['resetPlay','playLeft','playRight','playUp','playDown','playScene','playPause','playJump'])this.el(id).disabled=true;}
-  tick(){this.options.preparePlayer?.(this.player);const old=this.game,p=old.player,previous={grounded:p.grounded,dead:p.dead,hurt:p.hurt,rolling:p.rolling,count:old.session.count,kills:old.objects.kills};this.game=stepGame(this.game,this.input,this.terrain,this.bytes,this.view);Object.assign(this,this.game);const next=this.player;this.options.preparePlayer?.(next);
+  tick(){this.player.spinDashEvent=null;this.options.preparePlayer?.(this.player);const old=this.game,p=old.player,previous={grounded:p.grounded,dead:p.dead,hurt:p.hurt,rolling:p.rolling,count:old.session.count,kills:old.objects.kills};this.game=stepGame(this.game,this.input,this.terrain,this.bytes,this.view);Object.assign(this,this.game);const next=this.player;this.options.preparePlayer?.(next);if(next.spinDashEvent)this.audio?.effect('roll');
     if(this.game!==old)this.audio?.setScene('game',{restart:true});
-    if(this.game.isFullAct){for(const event of this.game.soundEvents){if(['clear','invincible','greenHill'].includes(event))this.audio?.music?.(event);else this.audio?.effect(event);}if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded)this.audio?.effect('roll');}
-    else if(this.game===old){if(!previous.dead&&next.dead)this.audio?.effect('death');else if(!previous.hurt&&next.hurt)this.audio?.effect('damage');if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded)this.audio?.effect('roll');if(this.session.count>previous.count)this.audio?.effect('ring');if(this.objects.kills>previous.kills)this.audio?.effect('enemy');}
+    if(this.game.isFullAct){for(const event of this.game.soundEvents){if(['clear','invincible','greenHill'].includes(event))this.audio?.music?.(event);else this.audio?.effect(event);}if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded&&!next.spinCharging)this.audio?.effect('roll');}
+    else if(this.game===old){if(!previous.dead&&next.dead)this.audio?.effect('death');else if(!previous.hurt&&next.hurt)this.audio?.effect('damage');if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded&&!next.spinCharging)this.audio?.effect('roll');if(this.session.count>previous.count)this.audio?.effect('ring');if(this.objects.kills>previous.kills)this.audio?.effect('enemy');}
 
   }
   update(time){if(!this.active||this.paused)return;if(this.last)this.accumulator+=Math.min(100,time-this.last);this.last=time;let changed=false;while(this.accumulator>=1000/60){this.tick();this.accumulator-=1000/60;changed=true;}if(changed)this.draw();}
@@ -66,7 +67,8 @@ export class PlayLab {
     if(this.game.isFullAct)drawActOverlay(ctx,this.game);
     this.el('playRings').textContent=this.session.count;this.el('playTime').textContent=formatTime(this.session.ticks);this.el('playSpeed').textContent=(p.vx/256).toFixed(2)+' px/quadro';this.el('playPosition').textContent='X '+Math.floor(p.x/256)+' · Y '+Math.floor(p.y/256)+' · ângulo '+p.angle+' · '+(p.grounded?'apoiado':'no ar')+(p.rolling?' · bola':'')+(p.behind?' · atrás do loop':'');
     this.el('playKills').textContent=this.objects.kills;
-    if(this.objects.eventTicks>0)this.el('playStatus').textContent=this.objects.event;
+    if(p.spinCharging)this.el('playStatus').textContent='Spin Dash · Carga '+Math.round(p.spinCharge/2048*100)+'% · Aperte pulo para carregar; solte ↓ para disparar.';
+    else if(this.objects.eventTicks>0)this.el('playStatus').textContent=this.objects.event;
     else if(this.game.isFullAct)this.el('playStatus').textContent=({title:'Green Hill Act 1 · Prepare-se!',play:'Green Hill Act 1 · Pontuação '+this.game.score+' · Vidas '+this.game.lives+(this.game.checkpoint?' · Checkpoint '+this.game.checkpoint.id:''),sign:'Ato concluído! Preparando os bônus…',results:'Contando os bônus de tempo e anéis…',gameover:'Game Over · Iniciar / reiniciar para começar outra partida.',act2:'Green Hill Act 1 concluída · Entrada do Act 2.'})[this.game.phase];
     else if(this.game.scene!=='opening')this.el('playStatus').textContent='Loop original · ← → para controlar · ↓ sem direção para rolar · Pule na parede/teto · Cenário de física sem objetos.';
     else if(p.reachedEnd)this.el('playStatus').textContent='Fim do trecho ampliado! Primeira curva atravessada. Reinicie para testar outra velocidade.';

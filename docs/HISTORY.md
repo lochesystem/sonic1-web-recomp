@@ -84,3 +84,8 @@ Nova seção com comparação animada e Green Hill jogável com paleta dourada, 
 ## 0.11.2 — invencibilidade da forma dourada
 
 A transformação experimental agora mantém o poder do monitor de invencibilidade: estrelas, proteção de contato/projéteis/espinhos e derrota de inimigos ao encostar. A proteção fica separada do temporizador do monitor e sai ao voltar ao azul. Abismos e limite de tempo continuam fatais. Partida original preservada. Testes de cinco famílias, perigos, reversão, duração, estrelas e temporizador independente em `evidence/super-power-verification.json`.
+
+
+## 0.11.3 — Spin Dash na seção experimental
+
+Carregar parado com ↓ + novos toques no pulo; soltar ↓ lança rolando nos dois sentidos. Carga/cap/decaimento, animação em bola, status e som de rolamento de Sonic 1. Teclado/toque, cancelamento por pausa/perda de foco e partida original sem mudança. Mecânica inspirada, sem alegação de equivalência ao Sonic 2. [Escopo e testes](SUPER.md).

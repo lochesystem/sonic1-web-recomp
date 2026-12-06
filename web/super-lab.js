@@ -1,11 +1,12 @@
-import {PlayLab} from './play.js?v=0.11.2';
-import {createSonicSprites,PREVIEWS} from './sprites.js?v=0.11.2';
-import {createSuperSprites,drawSuperAura} from './super-sprites.js?v=0.11.2';
+import {cancelSpinDash} from './spin-dash.js?v=0.11.3';
+import {PlayLab} from './play.js?v=0.11.3';
+import {createSonicSprites,PREVIEWS} from './sprites.js?v=0.11.3';
+import {createSuperSprites,drawSuperAura} from './super-sprites.js?v=0.11.3';
 
 export class SuperLab{
  constructor(bytes,audio,onStart){
   this.el=id=>document.getElementById('super-'+id);this.normal=createSonicSprites(bytes);this.gold=createSuperSprites(bytes);this.level=12;this.target=12;this.flash=0;this.clock=0;this.animationTick=0;this.signature='';this.listeners=[];
-  this.play=new PlayLab(bytes,null,audio,{prefix:'super-',onStart,preparePlayer:p=>{p.superInvincible=this.target>0&&!p.dead;},sprites:(frame,p)=>this.gold(frame,this.level,Math.floor(p.ticks/8)%3),decorate:(pixels,p,x,y)=>drawSuperAura(pixels,p,x,y,this.level,this.flash)});
+  this.play=new PlayLab(bytes,null,audio,{prefix:'super-',onStart,preparePlayer:p=>{p.superInvincible=this.target>0&&!p.dead;p.spinDashEnabled=true;if(p.dead||p.hurt)cancelSpinDash(p);},sprites:(frame,p)=>this.gold(frame,this.level,Math.floor(p.ticks/8)%3),decorate:(pixels,p,x,y)=>drawSuperAura(pixels,p,x,y,this.level,this.flash)});
   const on=(id,event,fn)=>{const e=this.el(id);e.addEventListener(event,fn);this.listeners.push(()=>e.removeEventListener(event,fn));};
   on('transform','click',()=>{this.target=this.target?0:12;this.play.player.superInvincible=this.target>0&&!this.play.player.dead;this.flash=36;audio?.effect('shield');this.sync();if(this.play.active)this.play.canvas.focus();});
   on('sequence','change',()=>{this.signature='';this.drawPreview();});
