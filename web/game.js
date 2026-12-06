@@ -1,8 +1,8 @@
-import{newAct1Game,newAct2Game,stepAct1Game}from'./ghz.js?v=0.12.0';
-import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.12.0';
-import{stepAnimation}from'./animation.js?v=0.12.0';
-import{newRingSession,stepRings}from'./rings.js?v=0.12.0';
-import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.12.0';
+import{newAct1Game,newAct2Game,newAct3Game,stepAct1Game}from'./ghz.js?v=0.13.0';
+import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.13.0';
+import{stepAnimation}from'./animation.js?v=0.13.0';
+import{newRingSession,stepRings}from'./rings.js?v=0.13.0';
+import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.13.0';
 export const PRACTICE_SCENES=Object.freeze({
  'loop-right':{x:5390,y:684,inertia:1536,facing:1},
  'loop-left':{x:5660,y:684,inertia:-1536,facing:-1},
@@ -10,6 +10,7 @@ export const PRACTICE_SCENES=Object.freeze({
  'loop-roll':{x:5390,y:689,inertia:2048,facing:1,rolling:true,radius:14,widthRadius:7,pose:'roll'},
 });
 export function newGame(bytes,terrain,scene='opening'){
+ if(scene==='act3')return newAct3Game(bytes,terrain);
  if(scene==='act2')return newAct2Game(bytes,terrain);
  if(scene==='act1')return newAct1Game(bytes,terrain);
  const practice=PRACTICE_SCENES[scene],objects=newObjects(bytes,SECTION_END),player=newPlayer();

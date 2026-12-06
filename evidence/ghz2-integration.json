@@ -786,5 +786,5 @@
     "hurtPitDeath": true,
     "newSpriteFrames": true
   },
-  "scope": "Candidate integration with three input-only Act 2 routes and a continuous Act 1/2 campaign. Interaction fixtures inject initial states and are separate. Act 3 is presentation only; Special Stages absent. Not full original object scheduler, combat, camera, all routes or VDP equivalence."
+  "scope": "Candidate integration with three input-only Act 2 routes and a continuous Act 1/2 campaign. Interaction fixtures inject initial states and are separate. Stops at entry into playable Act 3; that act has separate coverage. Special Stages absent. Not full original object scheduler, combat, camera, all routes or VDP equivalence."
 }

@@ -1,14 +1,14 @@
-import{emptyPadInput,mergePadInput}from'./gamepad.js?v=0.12.0';
-import{cancelSpinDash}from'./spin-dash.js?v=0.12.0';
-import{createGhzSprites}from'./ghz-assets.js?v=0.12.0';
-import{createGhzHud}from'./ghz-hud.js?v=0.12.0';
-import{drawGhzObjects,drawActOverlay,drawInvincibilityStars}from'./ghz-render.js?v=0.12.0';
-import { createTerrain } from './terrain.js?v=0.12.0';
-import {createSonicSprites} from './sprites.js?v=0.12.0';
-import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.12.0';
-export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.12.0';
-import{createObjectSprites}from'./objects.js?v=0.12.0';
-import{newGame,stepGame}from'./game.js?v=0.12.0';
+import{emptyPadInput,mergePadInput}from'./gamepad.js?v=0.13.0';
+import{cancelSpinDash}from'./spin-dash.js?v=0.13.0';
+import{createGhzSprites}from'./ghz-assets.js?v=0.13.0';
+import{createGhzHud}from'./ghz-hud.js?v=0.13.0';
+import{drawGhzObjects,drawActOverlay,drawInvincibilityStars}from'./ghz-render.js?v=0.13.0';
+import { createTerrain } from './terrain.js?v=0.13.0';
+import {createSonicSprites} from './sprites.js?v=0.13.0';
+import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.13.0';
+export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.13.0';
+import{createObjectSprites}from'./objects.js?v=0.13.0';
+import{newGame,stepGame}from'./game.js?v=0.13.0';
 export class PlayLab {
   constructor(bytes,title,audio=null,options={}){
     this.options=options;this.el=id=>document.getElementById((options.prefix??'')+id);
@@ -38,14 +38,14 @@ export class PlayLab {
   destroy(){this.active=false;for(const remove of this.removers)remove();this.clear();this.ctx.clearRect(0,0,320,224);for(const id of ['resetPlay','playLeft','playRight','playUp','playDown','playScene','playPause','playJump'])this.el(id).disabled=true;}
   tick(){this.player.spinDashEvent=null;this.options.preparePlayer?.(this.player);const old=this.game,p=old.player,previous={grounded:p.grounded,dead:p.dead,hurt:p.hurt,rolling:p.rolling,count:old.session.count,kills:old.objects.kills};this.game=stepGame(this.game,mergePadInput(this.input,this.padInput),this.baseTerrain,this.bytes,this.view);Object.assign(this,this.game);const next=this.player;this.options.preparePlayer?.(next);if(next.spinDashEvent)this.audio?.effect('roll');
     if(this.game!==old)this.audio?.setScene('game',{restart:true});
-    if(this.game.isFullAct){for(const event of this.game.soundEvents){if(['clear','invincible','greenHill'].includes(event))this.audio?.music?.(event);else this.audio?.effect(event);}if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded&&!next.spinCharging)this.audio?.effect('roll');}
+    if(this.game.isFullAct){for(const event of this.game.soundEvents){if(['clear','invincible','greenHill','boss'].includes(event))this.audio?.music?.(event);else this.audio?.effect(event);}if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded&&!next.spinCharging)this.audio?.effect('roll');}
     else if(this.game===old){if(!previous.dead&&next.dead)this.audio?.effect('death');else if(!previous.hurt&&next.hurt)this.audio?.effect('damage');if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded&&!next.spinCharging)this.audio?.effect('roll');if(this.session.count>previous.count)this.audio?.effect('ring');if(this.objects.kills>previous.kills)this.audio?.effect('enemy');}
 
   }
   update(time){if(!this.active||this.paused)return;if(this.last)this.accumulator+=Math.min(100,time-this.last);this.last=time;let changed=false;while(this.accumulator>=1000/60){this.tick();this.accumulator-=1000/60;changed=true;}if(changed)this.draw();}
   draw(){
     const p=this.player,ctx=this.ctx;
-    const nextAct=this.game.isFullAct&&this.game.phase==='act3';
+    const nextAct=this.game.isFullAct&&this.game.phase==='complete';
     const terrainFrame=(this.game.terrain??this.baseTerrain).render(p.cameraX,p.cameraY,p.ticks);
     ctx.putImageData(new ImageData(terrainFrame.rgba,320,224),0,0);
     const {frame=1,flip=p.facing<0,flipY=false}=p.animation??{};
@@ -70,7 +70,7 @@ export class PlayLab {
     this.el('playKills').textContent=this.objects.kills;
     if(p.spinCharging)this.el('playStatus').textContent='Spin Dash · Carga '+Math.round(p.spinCharge/2048*100)+'% · Aperte pulo para carregar; solte ↓ para disparar.';
     else if(this.objects.eventTicks>0)this.el('playStatus').textContent=this.objects.event;
-    else if(this.game.isFullAct)this.el('playStatus').textContent=({title:'Green Hill Act '+this.game.act+' · Prepare-se!',play:'Green Hill Act '+this.game.act+' · Pontuação '+this.game.score+' · Vidas '+this.game.lives+(this.game.checkpoint?' · Checkpoint '+this.game.checkpoint.id:''),sign:'Ato concluído! Preparando os bônus…',results:'Contando os bônus de tempo e anéis…',gameover:'Game Over · Iniciar / reiniciar para começar outra partida.',act3:'Green Hill Act 2 concluída · Entrada do Act 3.'})[this.game.phase];
+    else if(this.game.isFullAct)this.el('playStatus').textContent=({title:'Green Hill Act '+this.game.act+' · Prepare-se!',play:(this.game.boss&&this.game.boss.hits>0?'Eggman · '+this.game.boss.hits+' acertos restantes · ':'')+'Green Hill Act '+this.game.act+' · Pontuação '+this.game.score+' · Vidas '+this.game.lives+(this.game.checkpoint?' · Checkpoint '+this.game.checkpoint.id:''),sign:'Ato concluído! Preparando os bônus…',results:'Contando os bônus de tempo e anéis…',gameover:'Game Over · Iniciar / reiniciar para começar outra partida.',capsule:'Cápsula aberta! Libertando os animais…',complete:'Green Hill concluída · Animais libertados! Marble Zone vem na próxima etapa.'})[this.game.phase];
     else if(this.game.scene!=='opening')this.el('playStatus').textContent='Loop original · ← → para controlar · ↓ sem direção para rolar · Pule na parede/teto · Cenário de física sem objetos.';
     else if(p.reachedEnd)this.el('playStatus').textContent='Fim do trecho ampliado! Primeira curva atravessada. Reinicie para testar outra velocidade.';
     else this.el('playStatus').textContent='Green Hill · Pule em forma de bola para atacar · Ande sobre a ponte.';

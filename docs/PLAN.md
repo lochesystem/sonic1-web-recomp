@@ -9,9 +9,9 @@ Objetivo: jogar Sonic 1 de Mega Drive do começo ao fim no navegador, usando a R
 
 ## Entrega atual
 
-P1 **0.10.0** implementada/publicada, com aceite ampliado de fidelidade aberto. P2 **0.11.0** implementou o Act 1. O primeiro incremento da P3, **0.12.0**, acrescenta o Act 2 jogável e a sequência contínua Act 1 → Act 2 → apresentação do Act 3, mantendo vidas e pontuação. [Escopo, evidências e limites do Act 2](ACT2.md).
+P1 **0.10.0** implementada/publicada, com aceite ampliado de fidelidade aberto. P2 **0.11.0** implementou o Act 1; **0.12.0** acrescentou o Act 2. O incremento P3 **0.13.0** inclui Act 3 jogável, chefe, cápsula/animais/resultados e sequência contínua dos três atos. [Escopo e limites](ACT3.md).
 
-O próximo incremento de conteúdo é **Act 3 jogável**, seguido pelo chefe, cápsula e saída da zona. Special Stages continuam em P5. Os pacotes globais permanecem em andamento até cumprir todo o aceite; o tamanho do mapa e o número de testes não geram pontos automaticamente. GameSir foi confirmado pelo usuário no celular; o aceite ampliado de dispositivos/opções continua aberto.
+A versão termina na conclusão da Green Hill. O próximo conteúdo é **Marble Zone (P4)**; a passagem à próxima zona depende dessa implementação. P3 mantém pendências de comparação/aceite de câmera, objetos, combate, apresentação e áudio. Special Stages continuam em P5. GameSir foi confirmado pelo usuário no celular; o aceite ampliado de dispositivos/opções continua aberto. Pacotes globais não ganham pontos por tamanho de mapa ou quantidade de testes.
 
 ## Ponto de partida
 

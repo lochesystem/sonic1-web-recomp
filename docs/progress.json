@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "updated": "2026-12-06",
-  "baseline_version": "0.11.4",
-  "baseline_commit": "24d22ae506bf6c93670cb3637469f63b827437eb",
+  "baseline_version": "0.12.0",
+  "baseline_commit": "5922bb44e5d8ca4f1d41affa0b364ea3c8d8bc42",
   "method": "100 weighted scope points; binary credit per explicitly scoped task, including completed prototypes. Planning estimate, not measured engineering hours or full-game fidelity.",
   "categories": [
     {
@@ -536,25 +536,33 @@
           "id": "GHZ-03",
           "title": "Act 3",
           "weight": 1,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Completar o percurso do ato, limites de câmera e transição para arena, sem barreiras artificiais.",
           "depends_on": [
             "GHZ-02"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/ACT3.md",
+            "evidence/ghz3-integration.json",
+            "evidence/ghz3-primitives.json"
+          ]
         },
         {
           "id": "GHZ-04",
           "title": "Chefe, cápsula e saída da zona",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Arena, padrões do chefe, dano/derrota, cápsula, animais e passagem à próxima zona funcionam em sequência.",
           "depends_on": [
             "GHZ-03",
             "COM-05",
             "SIS-03"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/ACT3.md",
+            "evidence/ghz3-integration.json",
+            "evidence/ghz3-primitives.json"
+          ]
         }
       ]
     },

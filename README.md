@@ -5,12 +5,14 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 ## Acompanhamento
 
 <!-- PORT_PROGRESS_START -->
-**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.11.4, 2026-12-06. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
+**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.12.0, 2026-12-06. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
 
-## Green Hill Acts 1 e 2 — 0.12.0
+## Green Hill Acts 1–3, chefe e cápsula — 0.13.0
 
-Agora o resultado do Act 1 abre o **Act 2 jogável**, preservando vidas e pontuação. Há também seleção direta de Act 2 nas seções original e Super Sonic. Inclui os mecanismos do ato: pêndulos, paredes quebráveis, plataformas grandes, molas laterais, monitores de velocidade/vida, checkpoint e resultados. Ao terminar, abre a apresentação do Act 3; seu gameplay e o chefe são os próximos incrementos. [Cobertura, testes e limites](docs/ACT2.md).
+A sequência agora percorre os **três atos**, mantendo vidas e pontuação. O Act 3 inclui espinhos giratórios, arena, Eggman de oito acertos com bola pendular, fuga, cápsula e animais, música/efeitos do chefe e resultados. Há seleção direta de Act 2 ou Act 3 nas seções original e Super Sonic. A versão termina em **GREEN HILL CLEAR**; Marble Zone e Special Stages ainda não estão implementadas. [Cobertura, testes e limites](docs/ACT3.md).
+
+Act 2 foi acrescentado em 0.12.0, com pêndulos, paredes quebráveis, plataformas grandes, molas laterais e monitores de velocidade/vida. [Registro do incremento](docs/ACT2.md).
 
 ## Controle externo — 0.11.4
 

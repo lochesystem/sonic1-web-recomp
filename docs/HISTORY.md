@@ -101,3 +101,12 @@ Gamepad API com polling por quadro, direcional/analógico, zona morta, pulo, Sta
 Primeiro incremento da P3: Act 2 do início à placa, continuidade desde Act 1 com vidas/pontuação, seleção direta, mecanismos específicos e apresentação do Act 3. Três replays de Act 2 e uma campanha contínua passaram sem injetar posição/poderes. Comparação independente de 645 estados de pêndulo/plataforma; fixtures de checkpoint, paredes, molas e monitores. Corrige queda durante dano abaixo do mapa e mantém gravidade na corrida após a placa. [Cobertura e limitações](ACT2.md).
 
 Plano histórico de P1 esclarecido; próximo conteúdo é Act 3/chefe. Registra confirmação de GameSir no celular. Baseline documental 0.11.4; GHZ-02 em andamento por aceite ampliado/dependências, sem alterar pesos nem inflar os 21%.
+
+
+## Green Hill Act 3, chefe e cápsula — 0.13.0 (2026-12-06)
+
+Act 2 passa ao Act 3 jogável com vidas/pontos preservados. Inclui quatro hélices de espinhos, arena, nave de oito acertos com bola pendular, proteção entre acertos, explosão/recuperação/fuga, câmera bloqueada/desbloqueio, cápsula acionada pelo apoio no botão, animais e resultados. Música de chefe e som de acerto vêm do driver da ROM. Seletores original e experimental permitem iniciar diretamente no Act 3. A tela GREEN HILL CLEAR encerra o incremento; Marble ainda não está implementada.
+
+Partida desde Act 3 e campanha contínua Acts 1/2/3 chegam à conclusão com comandos normais e três vidas. Fixtures de combate/dano/checkpoint ficam identificadas à parte. O oráculo M68000 de GBall_Move compara 1.024 quadros/6.144 posições de elos, sem divergências de ângulo, velocidade, direção e coordenadas. Regressões de Acts 1/2, P1, controlador/gamepad e experimentos passam. [Escopo, reprodução e limites](ACT3.md), [#12](https://github.com/lochesystem/sonic1-web-recomp/issues/12).
+
+GHZ-03/GHZ-04 iniciados, permanecendo em andamento: rotas e câmera ampliadas, agendamento/hitboxes/prioridades, coreografia/animais/RNG e áudio exato precisam de aceite/comparação. Saída para Marble depende de P4. Sem alteração de pesos/pontos: 21%/79%. Não se declara equivalência integral ao Mega Drive.

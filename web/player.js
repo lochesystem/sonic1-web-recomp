@@ -1,6 +1,6 @@
-import{stepSpinDash}from'./spin-dash.js?v=0.12.0';
-import{calcSine}from'./core.js?v=0.12.0';
-import{stepAnimation}from'./animation.js?v=0.12.0';
+import{stepSpinDash}from'./spin-dash.js?v=0.13.0';
+import{calcSine}from'./core.js?v=0.13.0';
+import{stepAnimation}from'./animation.js?v=0.13.0';
 // REV00 movement: positions/velocities use 8.8, terrain angles use 0..255.
 export function groundSpeed(speed,direction,shoes=false){
   const accel=shoes?24:12,max=shoes?3072:1536;
