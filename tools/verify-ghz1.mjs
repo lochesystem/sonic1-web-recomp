@@ -12,10 +12,10 @@ for(const period of [50,60,70,100]){
   maxX=Math.max(maxX,g.player.x/256);for(const s of g.soundEvents)events.add(s);for(const e of g.objects.enemies)if(e.active)visited.add(e.kind);
   assert.ok([g.player.x,g.player.y,g.player.vx,g.player.vy,g.score,g.lives].every(Number.isFinite));assert.ok(g.player.x>=20*256&&g.player.x<=ACT1.end*256);
   if(tick%90===0){render(g);trace.push({tick,phase:g.phase,x:Math.floor(g.player.x/256),y:Math.floor(g.player.y/256),rings:g.session.count,lives:g.lives});}
-  if(g.phase==='act2')break;if(g.phase==='gameover')break;
+  if(g.act===2)break;if(g.phase==='gameover')break;
  }
- assert.equal(g.phase,'act2',`Natural route ${period} must finish`);assert.ok(maxX>=ACT1.signX);assert.ok(events.has('signpost')&&events.has('clear')&&events.has('cash'));assert.equal(g.act,2);assert.equal(g.player.x,80*256);assert.equal(g.player.y,252*256);assert.ok(g.score>0&&g.checkpoint?.id===2);
- routes.push({jumpPeriod:period,ticks:tick,maxX,score:g.score,lives:g.lives,checkpoint:g.checkpoint.id,enemyKinds:[...visited],events:[...events],trace});
+ assert.equal(g.phase,'title',`Natural route ${period} must finish`);assert.ok(maxX>=ACT1.signX);assert.ok(events.has('signpost')&&events.has('clear')&&events.has('cash'));assert.equal(g.act,2);assert.equal(g.player.x,80*256);assert.equal(g.player.y,252*256);assert.ok(g.score>0&&g.completedActs[0]?.checkpoint===2);
+ routes.push({jumpPeriod:period,ticks:tick,maxX,score:g.score,lives:g.lives,checkpoint:g.completedActs[0].checkpoint,enemyKinds:[...visited],events:[...events],trace});
 }
 // Synthetic interaction fixtures are separate from the continuous routes above.
 function fixture(x,y,extra={}){const g=newGame(bytes,terrain,'act1');g.phase='play';Object.assign(g.player,{x:x*256,y:y*256,cameraX:Math.max(0,x-160),cameraY:Math.max(0,y-136)},extra);return g;}

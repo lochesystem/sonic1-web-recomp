@@ -1,7 +1,8 @@
-import{nemesis}from'./codecs.js?v=0.11.4';
-import{mapping,palette,rasterSprite}from'./sprites.js?v=0.11.4';
+import{nemesis}from'./codecs.js?v=0.12.0';
+import{mapping,palette,rasterSprite}from'./sprites.js?v=0.12.0';
 // Qualified REV00 addresses. Only descriptors are shipped; pixels come from ROM.
 export const GHZ_ASSETS=Object.freeze({
+ swing:{map:0x7c48,art:0x2f468,pal:2},swingChain:{map:0x7c48,art:0x2f468,pal:0},smash:{map:0xd2b6,art:0x2fd3e,pal:2},springSide:{map:0xdd1a,art:0x3a462},
  platform:{map:0x813c,level:true,pal:2},ledge:{map:0x85a0,level:true,pal:2},
  crab:{map:0x9750,art:0x35a06},buzz:{map:0x9a36,art:0x35ef4},missile:{map:0x9b06,art:0x35ef4,pal:1},
  chopper:{map:0xabca,art:0x36b6c},newtron:{map:0xdf42,art:0x3780c},

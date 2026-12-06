@@ -1,0 +1,7 @@
+{
+  "swingCases": 516,
+  "largePlatformCases": 129,
+  "mismatches": 0,
+  "reference": "REV00 Swing_Move@0x7b64 and Plat_DownUp_LargeGHZ2@0x80ba executed with Unicorn/M68000.",
+  "scope": "Isolated pendulum positions for 129 angles, two radii and both flips; large-platform raw Y and previous-oscillation update. Does not compare rider transport, collision, activation, animation, fragments, springs, audio or complete game."
+}

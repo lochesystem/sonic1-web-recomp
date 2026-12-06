@@ -1,0 +1,790 @@
+{
+  "inventory": {
+    "spikes": 33,
+    "rock": 11,
+    "monitor": 10,
+    "scenery": 8,
+    "rings": 74,
+    "chopper": 9,
+    "waterfall": 4,
+    "bridge": 4,
+    "smash": 6,
+    "spring": 6,
+    "edge": 22,
+    "buzz": 12,
+    "moto": 6,
+    "crab": 4,
+    "platform": 9,
+    "swing": 3,
+    "newtron": 11,
+    "checkpoint": 1,
+    "ledge": 4,
+    "bonus": 5,
+    "sign": 1,
+    "giant": 1
+  },
+  "naturalRoutes": [
+    {
+      "waitX": 2120,
+      "ticks": 2581,
+      "maxX": 8179,
+      "completed": [
+        {
+          "act": 2,
+          "score": 11300,
+          "lives": 3,
+          "checkpoint": 0,
+          "ticks": 2002,
+          "rings": 8,
+          "bonus": 10800
+        }
+      ],
+      "stoodOn": [
+        "swing",
+        "platform",
+        "ledge"
+      ],
+      "events": [
+        "waterfall",
+        "ring",
+        "enemy",
+        "damage",
+        "collapse",
+        "signpost",
+        "clear",
+        "cash",
+        "bonus",
+        "greenHill"
+      ],
+      "trace": [
+        {
+          "tick": 0,
+          "x": 80,
+          "y": 252,
+          "phase": "title",
+          "lives": 3
+        },
+        {
+          "tick": 90,
+          "x": 80,
+          "y": 257,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 180,
+          "x": 371,
+          "y": 183,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 270,
+          "x": 879,
+          "y": 295,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 360,
+          "x": 1319,
+          "y": 200,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 450,
+          "x": 1814,
+          "y": 145,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 540,
+          "x": 2316,
+          "y": 562,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 630,
+          "x": 2545,
+          "y": 489,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 720,
+          "x": 2838,
+          "y": 445,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 810,
+          "x": 3216,
+          "y": 684,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 900,
+          "x": 3398,
+          "y": 597,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 990,
+          "x": 3883,
+          "y": 634,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1080,
+          "x": 4148,
+          "y": 625,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1170,
+          "x": 4586,
+          "y": 591,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1260,
+          "x": 5094,
+          "y": 602,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1350,
+          "x": 5581,
+          "y": 620,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1440,
+          "x": 5780,
+          "y": 535,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1530,
+          "x": 6093,
+          "y": 440,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1620,
+          "x": 6069,
+          "y": 455,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1710,
+          "x": 6382,
+          "y": 414,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1800,
+          "x": 6912,
+          "y": 684,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1890,
+          "x": 7157,
+          "y": 604,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1980,
+          "x": 7240,
+          "y": 627,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 2070,
+          "x": 7788,
+          "y": 948,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 2160,
+          "x": 8179,
+          "y": 945,
+          "phase": "sign",
+          "lives": 3
+        },
+        {
+          "tick": 2250,
+          "x": 8179,
+          "y": 945,
+          "phase": "sign",
+          "lives": 3
+        },
+        {
+          "tick": 2340,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        },
+        {
+          "tick": 2430,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        },
+        {
+          "tick": 2520,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        }
+      ]
+    },
+    {
+      "waitX": 2160,
+      "ticks": 2581,
+      "maxX": 8179,
+      "completed": [
+        {
+          "act": 2,
+          "score": 11300,
+          "lives": 3,
+          "checkpoint": 0,
+          "ticks": 2002,
+          "rings": 8,
+          "bonus": 10800
+        }
+      ],
+      "stoodOn": [
+        "swing",
+        "platform",
+        "ledge"
+      ],
+      "events": [
+        "waterfall",
+        "ring",
+        "enemy",
+        "damage",
+        "collapse",
+        "signpost",
+        "clear",
+        "cash",
+        "bonus",
+        "greenHill"
+      ],
+      "trace": [
+        {
+          "tick": 0,
+          "x": 80,
+          "y": 252,
+          "phase": "title",
+          "lives": 3
+        },
+        {
+          "tick": 90,
+          "x": 80,
+          "y": 257,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 180,
+          "x": 371,
+          "y": 183,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 270,
+          "x": 879,
+          "y": 295,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 360,
+          "x": 1319,
+          "y": 200,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 450,
+          "x": 1814,
+          "y": 145,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 540,
+          "x": 2316,
+          "y": 562,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 630,
+          "x": 2545,
+          "y": 489,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 720,
+          "x": 2838,
+          "y": 445,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 810,
+          "x": 3216,
+          "y": 684,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 900,
+          "x": 3398,
+          "y": 597,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 990,
+          "x": 3883,
+          "y": 634,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1080,
+          "x": 4148,
+          "y": 625,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1170,
+          "x": 4586,
+          "y": 591,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1260,
+          "x": 5094,
+          "y": 602,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1350,
+          "x": 5581,
+          "y": 620,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1440,
+          "x": 5780,
+          "y": 535,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1530,
+          "x": 6093,
+          "y": 440,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1620,
+          "x": 6069,
+          "y": 455,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1710,
+          "x": 6382,
+          "y": 414,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1800,
+          "x": 6912,
+          "y": 684,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1890,
+          "x": 7157,
+          "y": 604,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1980,
+          "x": 7240,
+          "y": 627,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 2070,
+          "x": 7788,
+          "y": 948,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 2160,
+          "x": 8179,
+          "y": 945,
+          "phase": "sign",
+          "lives": 3
+        },
+        {
+          "tick": 2250,
+          "x": 8179,
+          "y": 945,
+          "phase": "sign",
+          "lives": 3
+        },
+        {
+          "tick": 2340,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        },
+        {
+          "tick": 2430,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        },
+        {
+          "tick": 2520,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        }
+      ]
+    },
+    {
+      "waitX": 2200,
+      "ticks": 2581,
+      "maxX": 8179,
+      "completed": [
+        {
+          "act": 2,
+          "score": 11100,
+          "lives": 3,
+          "checkpoint": 1,
+          "ticks": 2002,
+          "rings": 6,
+          "bonus": 10600
+        }
+      ],
+      "stoodOn": [
+        "swing",
+        "platform",
+        "ledge"
+      ],
+      "events": [
+        "waterfall",
+        "ring",
+        "enemy",
+        "damage",
+        "checkpoint",
+        "collapse",
+        "signpost",
+        "clear",
+        "cash",
+        "bonus",
+        "greenHill"
+      ],
+      "trace": [
+        {
+          "tick": 0,
+          "x": 80,
+          "y": 252,
+          "phase": "title",
+          "lives": 3
+        },
+        {
+          "tick": 90,
+          "x": 80,
+          "y": 257,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 180,
+          "x": 371,
+          "y": 183,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 270,
+          "x": 879,
+          "y": 295,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 360,
+          "x": 1319,
+          "y": 200,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 450,
+          "x": 1814,
+          "y": 145,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 540,
+          "x": 2302,
+          "y": 562,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 630,
+          "x": 2557,
+          "y": 430,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 720,
+          "x": 2724,
+          "y": 431,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 810,
+          "x": 3168,
+          "y": 424,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 900,
+          "x": 3421,
+          "y": 561,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 990,
+          "x": 3835,
+          "y": 634,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1080,
+          "x": 4138,
+          "y": 625,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1170,
+          "x": 4567,
+          "y": 587,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1260,
+          "x": 5073,
+          "y": 617,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1350,
+          "x": 5559,
+          "y": 620,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1440,
+          "x": 5778,
+          "y": 535,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1530,
+          "x": 6090,
+          "y": 441,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1620,
+          "x": 6069,
+          "y": 455,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1710,
+          "x": 6382,
+          "y": 414,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1800,
+          "x": 6912,
+          "y": 684,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1890,
+          "x": 7157,
+          "y": 604,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 1980,
+          "x": 7240,
+          "y": 627,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 2070,
+          "x": 7789,
+          "y": 948,
+          "phase": "play",
+          "lives": 3
+        },
+        {
+          "tick": 2160,
+          "x": 8179,
+          "y": 945,
+          "phase": "sign",
+          "lives": 3
+        },
+        {
+          "tick": 2250,
+          "x": 8179,
+          "y": 945,
+          "phase": "sign",
+          "lives": 3
+        },
+        {
+          "tick": 2340,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        },
+        {
+          "tick": 2430,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        },
+        {
+          "tick": 2520,
+          "x": 8179,
+          "y": 945,
+          "phase": "results",
+          "lives": 3
+        }
+      ]
+    }
+  ],
+  "campaign": {
+    "ticks": 5312,
+    "act2Entry": {
+      "score": 15700,
+      "lives": 3,
+      "x": 20480,
+      "y": 64512,
+      "rings": 0,
+      "ticks": 0,
+      "checkpoint": null
+    },
+    "completed": [
+      {
+        "act": 1,
+        "score": 15700,
+        "lives": 3,
+        "checkpoint": 2,
+        "ticks": 2151,
+        "rings": 49,
+        "bonus": 14900
+      },
+      {
+        "act": 2,
+        "score": 26800,
+        "lives": 3,
+        "checkpoint": 1,
+        "ticks": 2002,
+        "rings": 6,
+        "bonus": 10600
+      }
+    ]
+  },
+  "renderFrames": 89,
+  "fixtures": {
+    "checkpointRespawn": true,
+    "smashRollingThreshold": true,
+    "wallFragments": true,
+    "horizontalSpring": true,
+    "monitorRewards": {
+      "shoes": true,
+      "life": true
+    },
+    "shoesIncreaseAcceleration": true,
+    "hurtPitDeath": true,
+    "newSpriteFrames": true
+  },
+  "scope": "Candidate integration with three input-only Act 2 routes and a continuous Act 1/2 campaign. Interaction fixtures inject initial states and are separate. Act 3 is presentation only; Special Stages absent. Not full original object scheduler, combat, camera, all routes or VDP equivalence."
+}

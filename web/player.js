@@ -1,11 +1,12 @@
-import{stepSpinDash}from'./spin-dash.js?v=0.11.4';
-import{calcSine}from'./core.js?v=0.11.4';
-import{stepAnimation}from'./animation.js?v=0.11.4';
+import{stepSpinDash}from'./spin-dash.js?v=0.12.0';
+import{calcSine}from'./core.js?v=0.12.0';
+import{stepAnimation}from'./animation.js?v=0.12.0';
 // REV00 movement: positions/velocities use 8.8, terrain angles use 0..255.
-export function groundSpeed(speed,direction){
-  if(direction<0)return speed>0?(speed-128<0?-128:speed-128):Math.max(-1536,speed-12);
-  if(direction>0)return speed<0?(speed+128>=0?128:speed+128):Math.min(1536,speed+12);
-  return speed>0?Math.max(0,speed-12):Math.min(0,speed+12);
+export function groundSpeed(speed,direction,shoes=false){
+  const accel=shoes?24:12,max=shoes?3072:1536;
+  if(direction<0)return speed>0?(speed-128<0?-128:speed-128):Math.max(-max,speed-accel);
+  if(direction>0)return speed<0?(speed+128>=0?128:speed+128):Math.min(max,speed+accel);
+  return speed>0?Math.max(0,speed-accel):Math.min(0,speed+accel);
 }
 // REV00 Sonic_AnglePos: the quadrant boundaries are intentionally asymmetric.
 export function surfaceQuadrant(angle){
@@ -92,7 +93,7 @@ export function rollSpeed(p,input,rom){
     if(input.left){if(p.inertia>0)p.inertia=p.inertia<32?-128:p.inertia-32;else p.facing=-1;}
     if(input.right){if(p.inertia<0)p.inertia=p.inertia+32<0?p.inertia+32:128;else p.facing=1;}
   }
-  p.inertia=p.inertia>0?Math.max(0,p.inertia-6):Math.min(0,p.inertia+6);
+  p.inertia=p.inertia>0?Math.max(0,p.inertia-(p.shoes>0?12:6)):Math.min(0,p.inertia+(p.shoes>0?12:6));
   if(!p.inertia){stand(p);p.pose='idle';}
   const {sine,cosine}=calcSine(rom,p.angle);p.vx=clamp((p.inertia*cosine)>>8,-4096,4096);p.vy=(p.inertia*sine)>>8;
 }
@@ -178,7 +179,7 @@ export function stepTerrainPlayer(p,input,terrain,rom){
       if(!p.lockTime){
         for(const direction of [-1,1])if(direction<0?input.left:input.right){
           const same=direction<0?p.inertia<=0:p.inertia>=0;
-          p.inertia=groundSpeed(p.inertia,direction);
+          p.inertia=groundSpeed(p.inertia,direction,p.shoes>0);
           if(same){
             if(p.facing!==direction){p.pushing=false;if(p.animation)p.animation.previous=1;}
             p.facing=direction;p.pose='walk';
@@ -190,7 +191,7 @@ export function stepTerrainPlayer(p,input,terrain,rom){
       }
       if(!p.lockTime)posture(p,input,world);
       else p.lookShift+=clamp(96-p.lookShift,-2,2);
-      if(!input.left&&!input.right)p.inertia=groundSpeed(p.inertia,0);
+      if(!input.left&&!input.right)p.inertia=groundSpeed(p.inertia,0,p.shoes>0);
       const {sine,cosine}=calcSine(rom,p.angle);p.vx=(p.inertia*cosine)>>8;p.vy=(p.inertia*sine)>>8;
     }
     adjustGroundObstacle(p,world);
@@ -200,8 +201,8 @@ export function stepTerrainPlayer(p,input,terrain,rom){
     if(p.jumping&&!input.jump&&p.vy<-1024)p.vy=-1024;
     if(!p.jumping&&p.vy<-4032)p.vy=-4032;
     if(!p.rollJump){
-      if(input.left){p.vx=Math.max(-1536,p.vx-24);p.facing=-1;}
-      if(input.right){p.vx=Math.min(1536,p.vx+24);p.facing=1;}
+      if(input.left){p.vx=Math.max(p.shoes>0?-3072:-1536,p.vx-(p.shoes>0?48:24));p.facing=-1;}
+      if(input.right){p.vx=Math.min(p.shoes>0?3072:1536,p.vx+(p.shoes>0?48:24));p.facing=1;}
     }
     p.lookShift+=clamp(96-p.lookShift,-2,2);
     if(p.vy>=-1024&&p.vy<0)p.vx-=p.vx>>5;

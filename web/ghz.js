@@ -1,41 +1,58 @@
-import{calcSine}from'./core.js?v=0.11.4';
-import{newPlayer,stepTerrainPlayer,updateCamera}from'./player.js?v=0.11.4';
-import{stepAnimation}from'./animation.js?v=0.11.4';
-import{readObjects,newObjects,withBridges,stepBridges,alignBridge,stepMotobug,damagePlayer,stepDamageMotion,stepLostRings}from'./objects.js?v=0.11.4';
-import{newRingSession,stepRings}from'./rings.js?v=0.11.4';
+import{createTerrain}from'./terrain.js?v=0.12.0';
+import{calcSine}from'./core.js?v=0.12.0';
+import{newPlayer,stepTerrainPlayer,updateCamera}from'./player.js?v=0.12.0';
+import{stepAnimation}from'./animation.js?v=0.12.0';
+import{readObjects,newObjects,withBridges,stepBridges,alignBridge,stepMotobug,damagePlayer,stepDamageMotion,stepLostRings}from'./objects.js?v=0.12.0';
+import{newRingSession,stepRings}from'./rings.js?v=0.12.0';
 export const isInvincible=p=>p.invincible>0||!!p.superInvincible;
-export const ACT1=Object.freeze({layout:0x68c7e,objects:0x6b096,signX:9568,cameraRight:0x24bf,end:0x24bf+320,ledgeSlope:0x8570});
-export const ACT1_TYPES=Object.freeze({0x0d:'sign',0x11:'bridge',0x18:'platform',0x1a:'ledge',0x1c:'scenery',0x1f:'crab',0x22:'buzz',0x25:'rings',0x26:'monitor',0x2b:'chopper',0x36:'spikes',0x3b:'rock',0x40:'moto',0x41:'spring',0x42:'newtron',0x44:'edge',0x49:'waterfall',0x79:'checkpoint',0x7d:'bonus',0x4b:'giant'});
+export const ACT1=Object.freeze({layout:0x68c7e,objects:0x6b096,signX:9568,cameraRight:0x24bf,end:0x24bf+320,ledgeSlope:0x8570,spawnY:944,act:1});
+export const ACT2=Object.freeze({layout:0x68d74,objects:0x6b5a0,signX:8032,cameraRight:0x1ebf,end:0x1ebf+320,ledgeSlope:0x8570,spawnY:252,act:2});
+export const GHZ_ACTS={1:ACT1,2:ACT2};
+export const ACT1_TYPES=Object.freeze({0x0d:'sign',0x11:'bridge',0x15:'swing',0x3c:'smash',0x18:'platform',0x1a:'ledge',0x1c:'scenery',0x1f:'crab',0x22:'buzz',0x25:'rings',0x26:'monitor',0x2b:'chopper',0x36:'spikes',0x3b:'rock',0x40:'moto',0x41:'spring',0x42:'newtron',0x44:'edge',0x49:'waterfall',0x79:'checkpoint',0x7d:'bonus',0x4b:'giant'});
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),s16=n=>(n<<16)>>16;
-export function inventoryAct1(bytes){const list=readObjects(bytes,ACT1.end),counts={};for(const o of list){if(!ACT1_TYPES[o.type])throw new Error(`Unsupported GHZ1 object 0x${o.type.toString(16)} at ${o.x}`);const key=ACT1_TYPES[o.type];counts[key]=(counts[key]??0)+1;}return counts;}
+export function inventoryGhz(bytes,act=1){const spec=GHZ_ACTS[act],list=readObjects(bytes,spec.end,spec.objects),counts={};for(const o of list){if(!ACT1_TYPES[o.type])throw new Error(`Unsupported GHZ${act} object 0x${o.type.toString(16)} at ${o.x}`);const key=ACT1_TYPES[o.type];counts[key]=(counts[key]??0)+1;}return counts;}
+export const inventoryAct1=bytes=>inventoryGhz(bytes,1);
+export const inventoryAct2=bytes=>inventoryGhz(bytes,2);
 export function signal(g,name){g.soundEvents.push(name);}
 export function addScore(g,amount){g.score=Math.min(9999990,Math.max(0,g.score+amount));while(g.score>=g.nextScoreLife){g.lives++;g.nextScoreLife+=50000;signal(g,'extraLife');}}
 export function awardRingLives(g){for(const threshold of [100,200])if(g.session.count>=threshold&&!g.ringLives.includes(threshold)){g.ringLives.push(threshold);g.lives++;signal(g,'extraLife');}}
 export function timeBonus(ticks){const bands=[50000,50000,10000,5000,4000,4000,3000,3000,2000,2000,2000,2000,1000,1000,1000,1000,500,500,500,500];return bands[Math.floor(ticks/900)]??0;}
-export function newAct1Game(bytes,terrain,run={}){
- const p=newPlayer();p.sectionEnd=ACT1.end;p.fullAct=true;
- const objects=newObjects(bytes,ACT1.end),list=readObjects(bytes,ACT1.end);
- objects.platforms=list.filter(o=>[0x18,0x1a].includes(o.type)).map(o=>({...o,kind:ACT1_TYPES[o.type],originX:o.x,originY:o.y,rawY:o.y,active:false,solid:true,nudge:0,delay:0,vy:0,falling:false,fallen:false,collapse:null}));
- objects.items=list.filter(o=>[0x26,0x36,0x3b,0x41,0x44,0x79,0x0d,0x7d,0x4b,0x49].includes(o.type)).map(o=>({...o,kind:ACT1_TYPES[o.type],active:false,broken:false,used:false,timer:0,vy:0}));
+export function newGhzGame(bytes,terrain,act=1,run={}){
+ const spec=GHZ_ACTS[act];if(terrain.act!==act)terrain=createTerrain(bytes,{act:act-1});
+ const p=newPlayer();p.sectionEnd=spec.end;p.fullAct=true;p.y=spec.spawnY*256;p.cameraY=spec.spawnY-136;
+ const objects=newObjects(bytes,spec.end,spec.objects),list=readObjects(bytes,spec.end,spec.objects);
+ objects.platforms=list.filter(o=>[0x18,0x1a,0x15].includes(o.type)).map(o=>({...o,kind:ACT1_TYPES[o.type],originX:o.x,originY:o.y,rawY:o.y,active:false,solid:true,nudge:0,delay:0,vy:0,falling:false,fallen:false,collapse:null,motion:0}));
+ objects.items=list.filter(o=>[0x3c,0x26,0x36,0x3b,0x41,0x44,0x79,0x0d,0x7d,0x4b,0x49].includes(o.type)).map(o=>({...o,kind:ACT1_TYPES[o.type],active:false,broken:false,used:false,timer:0,vy:0}));
  const moto=objects.enemies;for(const e of moto){e.kind='moto';e.originX=e.x/256;e.originY=e.y/256;}
  objects.enemies=[...moto,...list.filter(o=>[0x1f,0x22,0x2b,0x42].includes(o.type)).map(o=>({...o,kind:ACT1_TYPES[o.type],originX:o.x,originY:o.y,x:o.x*256,y:o.y*256,vx:0,vy:0,direction:o.flip?1:-1,mode:'dormant',ticks:0,wait:0,defeated:false,frame:0,flags:0,fired:false}))];
  objects.projectiles=[];objects.animals=[];objects.points=[];objects.fragments=[];
- const g={isFullAct:true,scene:'act1',phase:'title',phaseTicks:90,act:1,player:p,session:newRingSession(bytes,ACT1.end),objects,score:run.score??0,lives:run.lives??3,nextScoreLife:run.nextScoreLife??50000,ringLives:[],checkpoint:run.checkpoint??null,soundEvents:[],oscillator:{value:128,rate:0,down:false},combo:0,continueCount:run.continueCount??0,results:null};
+ const g={isFullAct:true,scene:'act'+act,phase:'title',phaseTicks:90,act,spec,terrain,bytes,completedActs:run.completedActs??[],player:p,session:newRingSession(bytes,spec.end,spec.objects),objects,score:run.score??0,lives:run.lives??3,nextScoreLife:run.nextScoreLife??50000,ringLives:[],checkpoint:run.checkpoint??null,soundEvents:[],oscillator:{value:128,rate:0,down:false},combo:0,continueCount:run.continueCount??0,results:null};
  if(g.checkpoint){Object.assign(p,{x:g.checkpoint.x*256,y:g.checkpoint.y*256,grounded:false,cameraX:g.checkpoint.cameraX,cameraY:g.checkpoint.cameraY});g.session.ticks=Math.max(0,g.checkpoint.ticks-60);}
- g.world=fullWorld(terrain,g,bytes);inventoryAct1(bytes);return g;
+ g.world=fullWorld(terrain,g,bytes);inventoryGhz(bytes,act);return g;
+}
+export const newAct1Game=(bytes,terrain,run={})=>newGhzGame(bytes,terrain,1,run);
+export const newAct2Game=(bytes,terrain,run={})=>newGhzGame(bytes,terrain,2,run);
+export function swingPosition(bytes,o,angle,radius=(o.sub&15)*16+8){const trig=calcSine(new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),o.flip?128-angle:angle);return{x:o.originX+((trig.cosine*radius)>>8),y:o.originY+((trig.sine*radius)>>8)};}
+export function stepLargePlatform(o,osc){o.rawY=o.originY+((o.motion-64)>>1);o.motion=osc;}
+export function smashWall(g,o,bytes,dir){o.broken=true;for(let piece=0;piece<8;piece++){const at=(dir>0?0xd276:0xd296)+piece*4,v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);g.objects.fragments.push({kind:'smash',x:o.x,y:o.y,sub:o.sub,piece,vx:v.getInt16(at),vy:v.getInt16(at+2),life:120});}signal(g,'collapse');}
+export function nextGhzAct(g,bytes){
+ const completedActs=[...g.completedActs,{act:g.act,score:g.score,lives:g.lives,checkpoint:g.checkpoint?.id??0,ticks:g.session.ticks,rings:g.session.count,bonus:g.results.total}];
+ if(g.act===1){const next=newAct2Game(bytes,createTerrain(bytes,{act:1}),{score:g.score,lives:g.lives,nextScoreLife:g.nextScoreLife,completedActs});signal(next,'greenHill');return next;}
+ g.completedActs=completedActs;g.act=3;g.phase='act3';g.terrain=createTerrain(bytes,{act:2});Object.assign(g.player,newPlayer(),{animation:undefined,shield:false,invincible:0,shoes:0,spinCharging:false,spinCharge:0});g.session={rings:[],count:0,ticks:0};g.checkpoint=null;g.objects.kills=0;signal(g,'greenHill');return g;
 }
 const visible=(p,x,y,margin=64)=>x>=p.cameraX-margin&&x<=p.cameraX+320+margin&&y>=p.cameraY-margin&&y<=p.cameraY+224+margin;
 export function oscillate(s){s.rate=s16(s.rate+(s.down?-8:8));s.value=(s.value+s.rate)&65535;const pixel=s.value>>8;if(!s.down&&pixel>=64)s.down=true;else if(s.down&&pixel<64)s.down=false;return pixel;}
 export function platformTop(o,x,bytes){
- if(!o.solid||o.fallen||Math.abs(x-o.x)>=(o.kind==='ledge'?48:32))return null;
+ if(!o.solid||o.fallen||Math.abs(x-o.x)>=(o.kind==='ledge'?48:o.kind==='swing'?24:32))return null;
  if(o.kind==='ledge'){let index=(Math.floor(x-o.x)+48)>>1;if(o.flip)index=48-index;return o.y-bytes[ACT1.ledgeSlope+clamp(index,0,47)];}
- return o.y-12;
+ return o.y-(o.kind==='swing'?8:12);
 }
 function solidBox(o){
  if(!o.active||o.broken)return null;
+ if(o.kind==='smash')return {x:o.x,y:o.y,hw:16,hh:32};
  if(o.kind==='rock')return {x:o.x,y:o.y,hw:16,hh:16};
  if(o.kind==='monitor')return {x:o.x,y:o.y,hw:15,hh:15};
- if(o.kind==='spring'&&!o.timer)return {x:o.x,y:o.y,hw:16,hh:8};
+ if(o.kind==='spring'&&!o.timer)return {x:o.x,y:o.y,hw:o.sub&16?8:16,hh:o.sub&16?14:8};
  if(o.kind==='spikes')return {x:o.x,y:o.y,hw:[20,16,4,28,64,16][o.sub>>4]??20,hh:16};
  if(o.kind==='edge'&&!(o.sub&16))return {x:o.x,y:o.y,hw:8,hh:40,sideOnly:true};
  return null;
@@ -105,10 +122,11 @@ function updatePlatforms(g,bytes){const p=g.player,osc=oscillate(g.oscillator);
  for(const o of g.objects.platforms){const active=Math.abs(o.originX-p.cameraX-160)<640;if(!active){o.active=false;continue;}if(!o.active){Object.assign(o,{active:true,x:o.originX,y:o.originY,rawY:o.originY,solid:true,fallen:false,falling:false,collapse:null,delay:0,vy:0,nudge:0});}
   const oldX=o.x,oldTop=platformTop(o,p.x/256,bytes),on=p.standingOn===o.id&&p.grounded;
   o.nudge=clamp(o.nudge+(on?4:-4),0,64);
-  if(o.kind==='ledge'){if(on&&o.collapse===null)o.collapse=7;if(o.collapse!==null&&--o.collapse<0&&!o.fallen){o.fallen=true;o.solid=false;for(let piece=0;piece<25;piece++)g.objects.fragments.push({kind:'ledge',x:o.x,y:o.y,flip:o.flip,sub:o.sub+2,piece,delay:bytes[0x8500+piece],vy:0,life:120});signal(g,'collapse');}}
+  if(o.kind==='swing'){Object.assign(o,swingPosition(bytes,o,osc));}
+  else if(o.kind==='ledge'){if(on&&o.collapse===null)o.collapse=7;if(o.collapse!==null&&--o.collapse<0&&!o.fallen){o.fallen=true;o.solid=false;for(let piece=0;piece<25;piece++)g.objects.fragments.push({kind:'ledge',x:o.x,y:o.y,flip:o.flip,sub:o.sub+2,piece,delay:bytes[0x8500+piece],vy:0,life:120});signal(g,'collapse');}}
   else if(o.falling){o.rawY+=o.vy/256;o.vy+=56;if(--o.delay<=0)o.solid=false;if(o.rawY>1280)o.fallen=true;}
   else if((o.sub&15)===3){if(on&&o.delay===0)o.delay=30;if(o.delay>0&&--o.delay===0){o.falling=true;o.delay=32;}}
-  else{const motion=osc-64,sub=o.sub&15;if(sub===1)o.x=o.originX+motion;if(sub===5)o.x=o.originX-motion;if(sub===2)o.rawY=o.originY+motion;if(sub===6)o.rawY=o.originY-motion;}
+  else{const motion=osc-64,sub=o.sub&15;if(sub===1)o.x=o.originX+motion;if(sub===5)o.x=o.originX-motion;if(sub===2)o.rawY=o.originY+motion;if(sub===6)o.rawY=o.originY-motion;if(sub===10)stepLargePlatform(o,osc);}
   if(o.kind==='platform')o.y=o.rawY+((calcSine(new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),o.nudge).sine*4)>>8);
   const newTop=platformTop(o,p.x/256+o.x-oldX,bytes);
   if(on&&newTop!==null&&oldTop!==null){p.x+=(o.x-oldX)*256;p.y+=(newTop-oldTop)*256;}
@@ -119,10 +137,11 @@ function attachSurface(g,bytes){const p=g.player;if(!p.grounded||p.dead){p.stand
  const candidates=surfaces(g,bytes,p.x/256).filter(s=>Math.abs(s.y-feet)<=3);
  const s=candidates[0];p.standingOn=s?.o.id??null;if(s){p.y=(Math.floor(s.y)-(p.radius??19))*256+(p.y&255);p.angle=0;p.vy=0;}
 }
-function boxes(g){const p=g.player,w=p.widthRadius??9,h=p.radius??19;
+function boxes(g,bytes){const p=g.player,w=p.widthRadius??9,h=p.radius??19;
  for(const o of g.objects.items){const x=p.x/256,y=p.y/256;const b=solidBox(o);if(!b)continue;
   if(o.kind==='monitor'&&(p.rolling||isInvincible(p))&&p.vy>=0)continue;
   if(Math.abs(x-b.x)>=b.hw+w||Math.abs(y-b.y)>=b.hh+h-2)continue;
+  if(o.kind==='smash'&&p.rolling&&Math.abs(p.vx)>=0x480&&Math.abs((p.framePrevX??p.x)/256-o.x)>=16){smashWall(g,o,bytes,p.vx>0?1:-1);p.x+=p.vx>0?1024:-1024;continue;}
   if((p.framePrevY??p.y)/256-h>=b.y+b.hh-3&&p.vy<0&&!b.sideOnly){p.y=(b.y+b.hh+h)*256;p.vy=0;if(o.kind==='monitor'){o.falling=true;o.vy=-384;}continue;}
   if(!b.sideOnly&&y+h<=b.y-b.hh+6)continue;
   const side=(p.framePrevX??p.x)/256<b.x?-1:1;p.x=(b.x+side*(b.hw+w))*256;p.vx=0;p.inertia=0;if(p.grounded)p.pushing=true;
@@ -147,7 +166,8 @@ function collisions(g,bytes){const p=g.player;if(p.dead||p.hurt)return;
  for(const o of g.objects.items){if(!o.active)continue;if(o.timer>0)o.timer--;
   const dx=p.x/256-o.x,dy=p.y/256-o.y;
   if(o.kind==='spikes'){const width=[20,16,4,28,64,16][o.sub>>4]??20;if(Math.abs(dx)<width+p.widthRadius&&Math.abs(dy)<=16+p.radius+1)hurtAct1(g,bytes,o.x);}
-  if(o.kind==='spring'&&!o.timer&&Math.abs(dx)<16+p.widthRadius&&(p.framePrevY/256+(p.radius??19))<=o.y-8+4&&p.y/256+(p.radius??19)>=o.y-8-2&&p.vy>=0){
+  if(o.kind==='spring'&&!o.timer&&(o.sub&16)&&Math.abs(dx)<p.widthRadius+10&&Math.abs(dy)<p.radius+12){const dir=o.flip?-1:1;p.vx=p.inertia=dir*(o.sub&2?2560:4096);p.facing=dir;p.lockTime=15;p.pushing=false;p.spinCharging=false;p.spinCharge=0;o.timer=16;signal(g,'spring');}
+  if(o.kind==='spring'&&!o.timer&&!(o.sub&16)&&Math.abs(dx)<16+p.widthRadius&&(p.framePrevY/256+(p.radius??19))<=o.y-8+4&&p.y/256+(p.radius??19)>=o.y-8-2&&p.vy>=0){
    p.vy=o.sub&2?-2560:-4096;p.grounded=false;p.jumping=false;p.rollJump=false;if(p.rolling){p.rolling=false;p.y-=5*256;}p.radius=19;p.widthRadius=9;p.pose='spring';p.standingOn=null;p.wasJump=true;o.timer=16;signal(g,'spring');
   }
   if(o.kind==='monitor'&&!o.broken&&Math.abs(dx)<p.widthRadius+15&&Math.abs(dy)<p.radius+15&&p.vy>=0&&(p.rolling||isInvincible(p))){
@@ -166,26 +186,26 @@ function updateExtras(g,bytes,terrain){const p=g.player;
  }
  for(const a of g.objects.animals){a.age++;a.x+=a.vx;a.y+=a.vy;a.vy+=a.kind==='animal'?24:56;if(a.vy>=0){const d=terrain.probe(Math.floor(a.x/256),Math.floor(a.y/256)+12).distance;if(d<0&&d>=-16){a.y+=d*256;a.vy=a.kind==='animal'?-1024:-1024;}}}
  g.objects.animals=g.objects.animals.filter(a=>a.age<360&&visible(p,a.x/256,a.y/256,256));
- for(const a of g.objects.fragments){if(a.delay>0)a.delay--;else{a.y+=a.vy/256;a.vy+=56;}a.life--;}
+ for(const a of g.objects.fragments){if(a.delay>0)a.delay--;else{a.x+=(a.vx??0)/256;a.y+=a.vy/256;a.vy+=a.kind==='smash'?112:56;}a.life--;}
  for(const a of g.objects.effects)a.life--;for(const a of g.objects.points){a.y-=0.5;a.life--;}
  g.objects.fragments=g.objects.fragments.filter(a=>a.life>0);g.objects.effects=g.objects.effects.filter(a=>a.life>0);g.objects.points=g.objects.points.filter(a=>a.life>0);if(g.objects.eventTicks>0)g.objects.eventTicks--;
  if(p.invincible>0&&--p.invincible===0)signal(g,'greenHill');if(p.shoes>0&&--p.shoes===0)signal(g,'speedNormal');
 }
 export function respawnAct1(g,bytes,terrain){
  const lives=g.lives-1;if(lives<=0){g.lives=0;g.phase='gameover';g.phaseTicks=0;return g;}
- return newAct1Game(bytes,terrain,{score:g.score,lives,nextScoreLife:g.nextScoreLife,checkpoint:g.checkpoint,continueCount:g.continueCount});
+ return newGhzGame(bytes,terrain,g.act,{score:g.score,lives,nextScoreLife:g.nextScoreLife,checkpoint:g.checkpoint,continueCount:g.continueCount,completedActs:g.completedActs});
 }
 export function stepAct1Game(g,input,terrain,bytes,rom){
- g.soundEvents=[];const p=g.player;
- if(g.phase==='gameover'||g.phase==='act2')return g;
+ terrain=g.terrain??terrain;g.soundEvents=[];const p=g.player,spec=g.spec??ACT1;
+ if(g.phase==='gameover'||g.phase==='act3')return g;
  if(g.phase==='title'){if(--g.phaseTicks<=0)g.phase='play';p.ticks++;return g;}
  if(g.phase==='sign'){
-  updateExtras(g,bytes,terrain);if(p.x<(ACT1.end-12)*256){p.vx=1536;p.inertia=1536;p.x=Math.min((ACT1.end-12)*256,p.x+p.vx);p.pose='walk';stepAnimation(p,rom);updateCamera(p,terrain);}p.ticks++;
+  updateExtras(g,bytes,terrain);p.vx=1536;p.inertia=1536;stepTerrainPlayer(p,{right:true},g.world,rom);
   if(--g.phaseTicks<=0){g.phase='results';g.phaseTicks=0;g.results={time:timeBonus(g.session.ticks),rings:g.session.count*100,total:0,ticks:0};signal(g,'clear');}return g;
  }
  if(g.phase==='results'){
   const r=g.results;r.ticks++;
-  if(r.ticks>90){let points=0;for(const field of ['time','rings']){const take=Math.min(100,r[field]);r[field]-=take;points+=take;}if(points){r.total+=points;addScore(g,points);if(r.ticks%4===0)signal(g,'cash');}else if(++g.phaseTicks===1)signal(g,'bonus');if(g.phaseTicks>=120){g.phase='act2';g.act=2;g.phaseTicks=0;Object.assign(p,{x:80*256,y:252*256,vx:0,vy:0,inertia:0,angle:0,grounded:true,rolling:false,shield:false,invincible:0,cameraX:0,cameraY:116});signal(g,'greenHill');}}
+  if(r.ticks>90){let points=0;for(const field of ['time','rings']){const take=Math.min(100,r[field]);r[field]-=take;points+=take;}if(points){r.total+=points;addScore(g,points);if(r.ticks%4===0)signal(g,'cash');}else if(++g.phaseTicks===1)signal(g,'bonus');if(g.phaseTicks>=120)return nextGhzAct(g,bytes);}
   return g;
  }
  if(p.dead){stepDamageMotion(p,g.world);stepAnimation(p,rom);if(p.restart)return respawnAct1(g,bytes,terrain);return g;}
@@ -193,9 +213,9 @@ export function stepAct1Game(g,input,terrain,bytes,rom){
  if(p.invulnerable>0&&!p.hurt)p.invulnerable--;
  updatePlatforms(g,bytes);updateExtras(g,bytes,terrain);stepBridges(bytes,g.objects,p);updateEnemies(g,terrain);
  if(stepDamageMotion(p,g.world)){updateCamera(p,terrain);stepAnimation(p,rom);}else stepTerrainPlayer(p,input,g.world,rom);
- if(p.fell){p.x=p.framePrevX;p.y=p.framePrevY;hurtAct1(g,bytes,p.x/256,{fatal:true});}
+ if(p.fell||p.y>terrain.height*256){p.x=p.framePrevX;p.y=p.framePrevY;hurtAct1(g,bytes,p.x/256,{fatal:true});}
  if(!wasGrounded&&p.grounded)g.combo=0;
- boxes(g);alignBridge(g.objects,p);attachSurface(g,bytes);
+ boxes(g,bytes);alignBridge(g.objects,p);attachSurface(g,bytes);
  if(!p.dead){const before=g.session.count;stepRings(g.session,p);if(g.session.count>before){signal(g,'ring');awardRingLives(g);}collisions(g,bytes);}
  stepLostRings(g.objects,g.session,p,terrain);awardRingLives(g);
  if(g.session.ticks>=36000)hurtAct1(g,bytes,p.x/256,{fatal:true});

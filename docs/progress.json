@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-05",
-  "baseline_version": "0.10.0",
-  "baseline_commit": "7f21f8127e33321a7fa2d74bce4d0d5958ee36e8",
+  "updated": "2026-12-06",
+  "baseline_version": "0.11.4",
+  "baseline_commit": "24d22ae506bf6c93670cb3637469f63b827437eb",
   "method": "100 weighted scope points; binary credit per explicitly scoped task, including completed prototypes. Planning estimate, not measured engineering hours or full-game fidelity.",
   "categories": [
     {
@@ -521,12 +521,16 @@
           "id": "GHZ-02",
           "title": "Act 2",
           "weight": 1,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Completar o ato, suas rotas e eventos, incluindo passagem de estado ao Act 3 e regressão dos mecanismos usados.",
           "depends_on": [
             "GHZ-01"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/ACT2.md",
+            "evidence/ghz2-integration.json",
+            "evidence/ghz2-primitives.json"
+          ]
         },
         {
           "id": "GHZ-03",

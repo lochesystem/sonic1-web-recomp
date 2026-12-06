@@ -52,7 +52,8 @@
     "rollSoundEvent": true,
     "fullActSelection": true,
     "pauseFreezesTime": true,
-    "resume": true
+    "resume": true,
+    "directAct2AndReturnToAct1Practice": true
   },
   "scope": "Candidate game/controller integration using a minimal DOM/canvas adapter. No real browser execution, visual inspection, responsive layout, AudioWorklet or mobile-device validation."
 }

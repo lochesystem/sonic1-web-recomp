@@ -79,3 +79,8 @@ O cenário padrão agora é **Green Hill Act 1 — partida completa**. Siga [con
 ## Controle externo (0.11.4)
 
 Siga [o roteiro de controle físico](GAMEPAD.md), nas duas seções, incluindo desconectar durante Spin Dash, retornar à página com analógico pressionado, pausar/retomar e remapear/restaurar. A evidência automática usa amostras simuladas, sem substituir GameSir real no celular.
+
+
+## Act 2 (0.12.0)
+
+Teste a passagem desde o Act 1 e o seletor direto de Act 2 nas duas seções, inclusive com controle externo. Confira pêndulos/transporte, paredes quebráveis em bola, plataformas grandes, molas laterais, monitores de velocidade/vida, checkpoint e resultados. O resultado abre apenas a apresentação do Act 3. [Evidências e limites](ACT2.md).

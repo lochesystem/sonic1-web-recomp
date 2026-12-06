@@ -1,6 +1,6 @@
 # Acompanhamento do port
 
-Base: **0.10.0**, atualizada em **2026-12-05**. Runtime de referência: [`7f21f81`](https://github.com/lochesystem/sonic1-web-recomp/commit/7f21f8127e33321a7fa2d74bce4d0d5958ee36e8).
+Base: **0.11.4**, atualizada em **2026-12-06**. Runtime de referência: [`24d22ae`](https://github.com/lochesystem/sonic1-web-recomp/commit/24d22ae506bf6c93670cb3637469f63b827437eb).
 
 **21% do escopo concluído · 79% restante · 16/53 pacotes concluídos.**
 
@@ -182,9 +182,10 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
   - **Aceite:** Remover limites artificiais; completar rotas, inimigos e objetos necessários, chegar à placa e entrar no próximo ato em uma partida normal.
   - **Depende de:** FIS-04, FIS-06, OBJ-03, OBJ-04, COM-03, COM-04, SIS-02.
   - **Evidência/contexto:** [docs/P2.md](../docs/P2.md), [evidence/ghz1-integration.json](../evidence/ghz1-integration.json), [evidence/ghz-kinematics.json](../evidence/ghz-kinematics.json).
-- [ ] **GHZ-02 — Act 2** (1 pontos; Pendente).
+- [ ] **GHZ-02 — Act 2** (1 pontos; Em andamento).
   - **Aceite:** Completar o ato, suas rotas e eventos, incluindo passagem de estado ao Act 3 e regressão dos mecanismos usados.
   - **Depende de:** GHZ-01.
+  - **Evidência/contexto:** [docs/ACT2.md](../docs/ACT2.md), [evidence/ghz2-integration.json](../evidence/ghz2-integration.json), [evidence/ghz2-primitives.json](../evidence/ghz2-primitives.json).
 - [ ] **GHZ-03 — Act 3** (1 pontos; Pendente).
   - **Aceite:** Completar o percurso do ato, limites de câmera e transição para arena, sem barreiras artificiais.
   - **Depende de:** GHZ-02.
