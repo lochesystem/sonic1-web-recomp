@@ -1,0 +1,19 @@
+{
+  "chargeOnDownAndJump": true,
+  "chargeStationary": true,
+  "feetPreserved": true,
+  "clockContinues": true,
+  "tapsRequired": true,
+  "cappedCharge": true,
+  "launchBothDirections": true,
+  "releaseJumpSuppressed": true,
+  "jumpAfterLaunch": true,
+  "cancelOnFocusOrPause": true,
+  "originalSonicUnchanged": true,
+  "airMovingAndHurtCannotStart": true,
+  "deathImpulsePreserved": true,
+  "timeOverFatal": true,
+  "respawnResetsCharge": true,
+  "maxLaunchBeforeFriction": 12,
+  "scope": "Optional experimental mechanic, tested through the candidate game on REV00 terrain with explicit initial fixtures. Inspired by Spin Dash; not original Sonic 2 code, sprites, sound or equivalence."
+}

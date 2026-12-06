@@ -1,4 +1,4 @@
-# Experimento Super Sonic — 0.11.2
+# Experimento Super Sonic — 0.11.3
 
 Seção separada **Super Sonic — teste dourado**, acessível em `#super-lab`. Usa a ROM local já validada, sem exigir Sonic 2 nem modificar o arquivo. A partida original, o título e o extrator continuam azuis.
 
@@ -32,3 +32,18 @@ node tools/verify-ghz1.mjs /caminho/sonic1.bin
 Os testes em Node não comprovam layout, áudio ou desempenho em celular. A aparência é experimental; não é validação de equivalência ao Super Sonic original. Este teste não altera os pontos do plano de port.
 
 [Regressão do poder](../evidence/super-power-verification.json): contatos com cinco famílias, projéteis e espinhos; forma azul vulnerável; proteção além de 1.300 ticks; monitor temporário independente; estrelas e morte por abismo/tempo. Fixtures de integração com estados iniciais injetados, sem alegar equivalência ao motor inteiro.
+
+
+## Spin Dash experimental (0.11.3)
+
+Disponível nas duas aparências desta seção. Parado no chão, segure ↓ e aperte Espaço/Z para começar a girar. Cada novo toque aumenta a carga; manter pulo apertado não repete a carga. Soltar ↓ dispara rolando no sentido para o qual Sonic estava olhando. No celular, segure ▼ e toque Pular com outro dedo. O status mostra a carga. Pulo volta a funcionar normalmente depois de soltar e apertar novamente.
+
+Carga máxima 8 unidades, com decaimento gradual, e saída de 8 a 12 px/quadro antes do atrito. Não começa no ar, ferido, em movimento rápido ou nas paredes/teto. Pausa, troca de seção e perda de foco cancelam a carga, evitando um disparo involuntário ao voltar. Morte/reinício limpam a carga. O tempo do ato continua contando durante o carregamento.
+
+Usa animação de bola e som de rolamento já presentes na ROM de Sonic 1. É uma mecânica opcional inspirada no Spin Dash; não executa código nem contém sprites, poeira ou som de Sonic 2. A seção original permanece com rolamento do Sonic 1, sem Spin Dash.
+
+```sh
+node tools/verify-spin-dash.mjs /caminho/sonic1.bin
+```
+
+[Regressão de Spin Dash](../evidence/spin-dash-verification.json): carregamento estacionário, carga por novos toques/cap, lançamento nos dois sentidos, bola/raios, pulo após disparo, cancelamento, inelegibilidade no ar/em movimento/ferido, morte/tempo e reinício. Integração de toque e cancelamento por perda de foco no teste de dois controladores. Fixtures no terreno da ROM; não é comparação de equivalência com o Spin Dash de Sonic 2.

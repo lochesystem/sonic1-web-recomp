@@ -1,8 +1,8 @@
-import{newAct1Game,stepAct1Game}from'./ghz.js?v=0.11.2';
-import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.11.2';
-import{stepAnimation}from'./animation.js?v=0.11.2';
-import{newRingSession,stepRings}from'./rings.js?v=0.11.2';
-import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.11.2';
+import{newAct1Game,stepAct1Game}from'./ghz.js?v=0.11.3';
+import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.11.3';
+import{stepAnimation}from'./animation.js?v=0.11.3';
+import{newRingSession,stepRings}from'./rings.js?v=0.11.3';
+import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.11.3';
 export const PRACTICE_SCENES=Object.freeze({
  'loop-right':{x:5390,y:684,inertia:1536,facing:1},
  'loop-left':{x:5660,y:684,inertia:-1536,facing:-1},
