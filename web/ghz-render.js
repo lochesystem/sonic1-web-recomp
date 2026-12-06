@@ -1,4 +1,5 @@
-import{blitSprite}from'./rings.js?v=0.11.1';
+import{blitSprite}from'./rings.js?v=0.11.2';
+import{isInvincible}from'./ghz.js?v=0.11.2';
 export function drawGhzObjects(pixels,g,sprite){
  const p=g.player,cx=Math.floor(p.cameraX),cy=Math.floor(p.cameraY),draw=(kind,frame,x,y,flip=false,flipY=false,alt=false)=>{
   if(x<cx-128||x>cx+448||y<cy-160||y>cy+384)return;
@@ -22,7 +23,11 @@ export function drawGhzObjects(pixels,g,sprite){
  for(const o of g.objects.points){const f=[100,200,500,1000,10000].indexOf(o.value);if(f>=0)draw('points',f,o.x,o.y);}
  for(const o of g.objects.fragments)blitSprite(pixels,sprite('ledge',o.sub,false,o.piece),Math.floor(o.x)-cx,Math.floor(o.y)-cy,o.flip);
  if(p.shield)draw('shield',Math.floor(p.ticks/8)%3,p.x/256,p.y/256);
- if(p.invincible>0)for(let i=0;i<4;i++){const a=p.ticks*.16+i*Math.PI/2;draw('stars',Math.floor((p.ticks+i*3)/4)%4,p.x/256+Math.cos(a)*24,p.y/256+Math.sin(a)*24);}
+ drawInvincibilityStars(pixels,p,sprite);
+}
+export function drawInvincibilityStars(pixels,p,sprite){
+ if(!isInvincible(p)||p.dead)return;
+ for(let i=0;i<4;i++){const a=p.ticks*.16+i*Math.PI/2;blitSprite(pixels,sprite('stars',Math.floor((p.ticks+i*3)/4)%4),Math.floor(p.x/256+Math.cos(a)*24-p.cameraX),Math.floor(p.y/256+Math.sin(a)*24-p.cameraY));}
 }
 export function drawActOverlay(ctx,g){
  if(!['title','results','gameover','act2'].includes(g.phase))return;

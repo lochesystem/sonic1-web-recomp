@@ -1,0 +1,12 @@
+{
+  "enemyFamilies": 5,
+  "walkingContactDefeatsEnemies": true,
+  "enemyProjectileAndSpikeImmunity": true,
+  "blueFormVulnerable": true,
+  "powerSurvives1300Ticks": true,
+  "monitorTimerIndependent": true,
+  "normalMonitorSurvivesReversion": true,
+  "starsReuseExistingRenderer": true,
+  "pitsAndTimeOverFatal": true,
+  "scope": "Candidate integration fixtures on REV00 terrain, with explicit injected contact states. Same existing invincibility predicates for monitor and experimental form. No full original engine equivalence claim."
+}

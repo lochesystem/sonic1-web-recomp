@@ -79,3 +79,8 @@ A equivalência integral dos objetos, todas as rotas, interface real/mobile e á
 ## 0.11.1 — experimento separado de Super Sonic
 
 Nova seção com comparação animada e Green Hill jogável com paleta dourada, reflexos creme/branco, transição e partículas. Recolore somente os quatro azuis dos 88 sprites de Sonic 1; preserva os demais pixels e a física. Controle exclusivo entre seções, pausa e foco de teclado conferidos em integração. A referência de Super Sonic 2 não é distribuída nem apresentada como sprites originais portados. [Escopo e evidência](SUPER.md). O experimento não concede pontos ao port original.
+
+
+## 0.11.2 — invencibilidade da forma dourada
+
+A transformação experimental agora mantém o poder do monitor de invencibilidade: estrelas, proteção de contato/projéteis/espinhos e derrota de inimigos ao encostar. A proteção fica separada do temporizador do monitor e sai ao voltar ao azul. Abismos e limite de tempo continuam fatais. Partida original preservada. Testes de cinco famílias, perigos, reversão, duração, estrelas e temporizador independente em `evidence/super-power-verification.json`.
