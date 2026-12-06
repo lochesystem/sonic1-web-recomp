@@ -74,3 +74,8 @@ O áudio executa apenas o subsistema original de som em WASM. Comparação de re
 ## P2 — Act 1 inteiro (0.11.0)
 
 O cenário padrão agora é **Green Hill Act 1 — partida completa**. Siga [controles, roteiro de aceite, evidências e limites](P2.md): percorra até a placa, use objetos, confira os dois checkpoints e o consumo de vidas, pause/retome, veja os resultados e a apresentação do Act 2. Os cenários de estudo anteriores permanecem no seletor. As quatro partidas automáticas em Node não substituem o aceite no navegador/celular.
+
+
+## Controle externo (0.11.4)
+
+Siga [o roteiro de controle físico](GAMEPAD.md), nas duas seções, incluindo desconectar durante Spin Dash, retornar à página com analógico pressionado, pausar/retomar e remapear/restaurar. A evidência automática usa amostras simuladas, sem substituir GameSir real no celular.

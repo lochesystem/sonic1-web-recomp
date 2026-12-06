@@ -89,3 +89,8 @@ A transformação experimental agora mantém o poder do monitor de invencibilida
 ## 0.11.3 — Spin Dash na seção experimental
 
 Carregar parado com ↓ + novos toques no pulo; soltar ↓ lança rolando nos dois sentidos. Carga/cap/decaimento, animação em bola, status e som de rolamento de Sonic 1. Teclado/toque, cancelamento por pausa/perda de foco e partida original sem mudança. Mecânica inspirada, sem alegação de equivalência ao Sonic 2. [Escopo e testes](SUPER.md).
+
+
+## 0.11.4 — controle externo nas duas partidas
+
+Gamepad API com polling por quadro, direcional/analógico, zona morta, pulo, Start e transformação. Roteamento exclusivo por seção, configuração de sete ações, preferências locais e tratamento de perda de foco/desconexão com cancelamento de carga. Base conceitual de polling/edges consultada em `lochesystem/neve-brava/src/input/InputManager.ts`, sem restrição de marca DualSense neste port. Testes simulados; GameSir físico/mobile pendem de validação. WEB-02 fica em andamento; percentual preservado. [Detalhes](GAMEPAD.md).

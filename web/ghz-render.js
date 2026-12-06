@@ -1,5 +1,5 @@
-import{blitSprite}from'./rings.js?v=0.11.3';
-import{isInvincible}from'./ghz.js?v=0.11.3';
+import{blitSprite}from'./rings.js?v=0.11.4';
+import{isInvincible}from'./ghz.js?v=0.11.4';
 export function drawGhzObjects(pixels,g,sprite){
  const p=g.player,cx=Math.floor(p.cameraX),cy=Math.floor(p.cameraY),draw=(kind,frame,x,y,flip=false,flipY=false,alt=false)=>{
   if(x<cx-128||x>cx+448||y<cy-160||y>cy+384)return;

@@ -1,4 +1,4 @@
-import { ROM_SHA256 } from './core.js?v=0.11.3';
+import { ROM_SHA256 } from './core.js?v=0.11.4';
 const DATABASE='sonic1-web-recomp', STORE='roms';
 function openDatabase(){
   return new Promise((resolve,reject)=>{

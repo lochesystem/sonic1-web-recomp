@@ -1,6 +1,6 @@
-import{stepSpinDash}from'./spin-dash.js?v=0.11.3';
-import{calcSine}from'./core.js?v=0.11.3';
-import{stepAnimation}from'./animation.js?v=0.11.3';
+import{stepSpinDash}from'./spin-dash.js?v=0.11.4';
+import{calcSine}from'./core.js?v=0.11.4';
+import{stepAnimation}from'./animation.js?v=0.11.4';
 // REV00 movement: positions/velocities use 8.8, terrain angles use 0..255.
 export function groundSpeed(speed,direction){
   if(direction<0)return speed>0?(speed-128<0?-128:speed-128):Math.max(-1536,speed-12);
