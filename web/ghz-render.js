@@ -1,6 +1,6 @@
-import{bossChain}from'./ghz-boss.js?v=0.13.0';
-import{blitSprite}from'./rings.js?v=0.13.0';
-import{swingPosition,isInvincible,helixFrame}from'./ghz.js?v=0.13.0';
+import{bossChain}from'./ghz-boss.js?v=0.13.1';
+import{blitSprite}from'./rings.js?v=0.13.1';
+import{swingPosition,isInvincible,helixFrame}from'./ghz.js?v=0.13.1';
 export function drawGhzObjects(pixels,g,sprite){
  const p=g.player,cx=Math.floor(p.cameraX),cy=Math.floor(p.cameraY),draw=(kind,frame,x,y,flip=false,flipY=false,alt=false)=>{
   if(x<cx-128||x>cx+448||y<cy-160||y>cy+384)return;

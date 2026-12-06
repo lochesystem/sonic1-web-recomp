@@ -91,3 +91,8 @@ Teste a passagem desde o Act 1 e o seletor direto de Act 2 nas duas seções, in
 Confira 0.13.0 e selecione **Green Hill — testar Act 3**, disponível também no experimento. Percorra o ato, ative o checkpoint anterior à arena e confira a retomada ao morrer. Na arena, a câmera trava e muda a música; salte das plataformas em bola para acertar oito vezes o Eggman, respeitando o intervalo de proteção e evitando a bola. Confira dano/anéis, fuga e abertura dos limites à direita. Aterrisse no botão da cápsula: explosões, abertura, animais e resultados devem aparecer em sequência.
 
 Jogue também desde Act 1 e confira a passagem automática de vidas/pontos para os outros dois atos. A versão termina em GREEN HILL CLEAR; Marble Zone ainda não inicia. Verifique toque/GameSir, pausa/retomada, som de acerto e música original retornando após a batalha. [Evidências automatizadas e limites](ACT3.md). O oráculo da bola é uma comparação isolada em M68000; as partidas contínuas e fixtures são testes do candidato, sem afirmar equivalência de todo o motor.
+
+
+## Tela cheia — 0.13.1
+
+Nas seções original e Super Sonic, inicie a partida e clique em **Tela cheia**. Confira o jogo inteiro sem distorção/corte, pausa/pulo/direções acessíveis e retorno à página por botão/Esc. Use **Ocultar controles** com GameSir ou teclado; **Mostrar controles** deve restaurá-los. Gire o celular e confira a adaptação em retrato/paisagem. A partida conserva estado; comandos pressionados são limpos ao mudar de modo. Em navegador sem Fullscreen API, o modo ampliado ocupa o viewport, podendo manter as barras do navegador.

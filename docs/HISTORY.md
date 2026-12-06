@@ -110,3 +110,8 @@ Act 2 passa ao Act 3 jogável com vidas/pontos preservados. Inclui quatro hélic
 Partida desde Act 3 e campanha contínua Acts 1/2/3 chegam à conclusão com comandos normais e três vidas. Fixtures de combate/dano/checkpoint ficam identificadas à parte. O oráculo M68000 de GBall_Move compara 1.024 quadros/6.144 posições de elos, sem divergências de ângulo, velocidade, direção e coordenadas. Regressões de Acts 1/2, P1, controlador/gamepad e experimentos passam. [Escopo, reprodução e limites](ACT3.md), [#12](https://github.com/lochesystem/sonic1-web-recomp/issues/12).
 
 GHZ-03/GHZ-04 iniciados, permanecendo em andamento: rotas e câmera ampliadas, agendamento/hitboxes/prioridades, coreografia/animais/RNG e áudio exato precisam de aceite/comparação. Saída para Marble depende de P4. Sem alteração de pesos/pontos: 21%/79%. Não se declara equivalência integral ao Mega Drive.
+
+
+## Tela cheia — 0.13.1 (2026-12-06)
+
+Botões nas partidas original e Super Sonic ampliam o canvas com proporção preservada e controles de toque acessíveis. Ocultar/mostrar controles permite aproveitar o espaço com GameSir/teclado. Fullscreen API quando disponível, modo fixo no viewport como fallback; saída por botão/Esc e restauração ao sair pelo navegador. Entrar/sair/ocultar limpa comandos pressionados, sem reiniciar o jogo. Sem mudança nos pontos de escopo. Sintaxe e regressão do controlador verificadas; aceite físico no celular continua com o usuário.
