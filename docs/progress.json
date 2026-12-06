@@ -752,12 +752,15 @@
           "id": "WEB-02",
           "title": "Controle e opções",
           "weight": 1,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Gamepad, remapeamento/controles de toque refinados, tela cheia, escala e opções relevantes testados em desktop e celular.",
           "depends_on": [
             "WEB-01"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/GAMEPAD.md",
+            "evidence/gamepad-verification.json"
+          ]
         },
         {
           "id": "WEB-03",

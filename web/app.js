@@ -1,18 +1,20 @@
-import { identify, calcSine } from './core.js?v=0.11.3';
-import { segaFrame, nemesis, enigma } from './codecs.js?v=0.11.3';
-import { unpackRom } from './rom.js?v=0.11.3';
-import { createTitle, titleState } from './title.js?v=0.11.3';
-import { AudioLab } from './audio.js?v=0.11.3';
-import { PlayLab } from './play.js?v=0.11.3';
-import { SuperLab } from './super-lab.js?v=0.11.3';
-import { SpriteViewer } from './sprite-viewer.js?v=0.11.3';
-import { readSavedRom, saveRom, forgetRom } from './rom-cache.js?v=0.11.3';
-let playLab=null,superLab=null,spriteViewer=null,audioLab=null,hasSavedRom=false;
+import {GamepadLab} from './gamepad.js?v=0.11.4';
+import { identify, calcSine } from './core.js?v=0.11.4';
+import { segaFrame, nemesis, enigma } from './codecs.js?v=0.11.4';
+import { unpackRom } from './rom.js?v=0.11.4';
+import { createTitle, titleState } from './title.js?v=0.11.4';
+import { AudioLab } from './audio.js?v=0.11.4';
+import { PlayLab } from './play.js?v=0.11.4';
+import { SuperLab } from './super-lab.js?v=0.11.4';
+import { SpriteViewer } from './sprite-viewer.js?v=0.11.4';
+import { readSavedRom, saveRom, forgetRom } from './rom-cache.js?v=0.11.4';
+let gamepadLab=null,playLab=null,superLab=null,spriteViewer=null,audioLab=null,hasSavedRom=false;
 const $ = id => document.getElementById(id);
 const canvas = $('view'), ctx = canvas.getContext('2d');
 let rom = null, running = false, last = 0, generation = 0;
 let titleScene=null,titleRunning=false,titleTicks=0,titleClock=0,titleSignature='';
 function activateLab(chosen){
+  gamepadLab?.selectLab(chosen);
   titleRunning=false;titleClock=0;$('pauseTitle').textContent='Continuar';
   for(const lab of [playLab,superLab?.play])if(lab&&lab!==chosen){lab.active=false;lab.clear();lab.last=0;lab.accumulator=0;}
 }
@@ -49,6 +51,7 @@ function draw() {
   ctx.fillStyle='#ffd04f';ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();
 }
 function resetGame(){
+  gamepadLab?.reset();
   if(superLab){superLab.destroy();superLab=null;}
   if(audioLab){audioLab.destroy();audioLab=null;}
   if(spriteViewer){spriteViewer.destroy();spriteViewer=null;}$('playRings').textContent='0';$('playKills').textContent='0';$('playTime').textContent='0:00';$('playPosition').textContent='—';
@@ -103,7 +106,8 @@ async function restoreRom(){
 $('angle').addEventListener('input',draw);
 $('animate').addEventListener('click',()=>{running=!running;$('animate').textContent=running?'Pausar':'Animar rotina';});
 function frame(t){
-  if(playLab)playLab.update(t);if(superLab)superLab.update(t);if(spriteViewer)spriteViewer.update(t);
+  gamepadLab?.update();if(playLab)playLab.update(t);if(superLab)superLab.update(t);if(spriteViewer)spriteViewer.update(t);
   if(titleRunning&&titleScene){if(titleClock)titleTicks+=Math.min(250,t-titleClock)*60/1000;titleClock=t;paintTitle();}
   if(running&&rom&&t-last>=1000/60){$('angle').value=(Number($('angle').value)+1)&255;draw();last=t;}requestAnimationFrame(frame);}
+gamepadLab=new GamepadLab({labs:()=>[playLab,superLab?.play].filter(Boolean),audio:()=>audioLab,transform:()=>document.getElementById('super-transform').click()});
 draw();requestAnimationFrame(frame);restoreRom();

@@ -1,0 +1,20 @@
+{
+  "standardPadDetection": true,
+  "analogDeadzone": true,
+  "dpadDirections": true,
+  "jumpAndSpinDashThroughRealController": true,
+  "startPauseResumeEdges": true,
+  "exclusiveSectionRouting": true,
+  "transformEdges": true,
+  "keyboardTouchSourcesPreserved": true,
+  "oppositeDirectionsNeutral": true,
+  "focusLossCancelsCharge": true,
+  "disconnectPausesAndCancelsCharge": true,
+  "reconnectRequiresNeutral": true,
+  "sevenActionRemapping": true,
+  "preferencesRestored": true,
+  "invalidPreferencesRejected": true,
+  "blockedApiPreservesKeyboard": true,
+  "cleanup": true,
+  "scope": "Simulated Gamepad API samples and DOM/canvas adapter exercising real PlayLab/SuperLab. No physical GameSir, Bluetooth/USB pairing, mobile browser, latency or hardware compatibility validation."
+}

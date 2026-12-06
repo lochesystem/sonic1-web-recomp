@@ -1,8 +1,8 @@
-import{calcSine}from'./core.js?v=0.11.3';
-import{newPlayer,stepTerrainPlayer,updateCamera}from'./player.js?v=0.11.3';
-import{stepAnimation}from'./animation.js?v=0.11.3';
-import{readObjects,newObjects,withBridges,stepBridges,alignBridge,stepMotobug,damagePlayer,stepDamageMotion,stepLostRings}from'./objects.js?v=0.11.3';
-import{newRingSession,stepRings}from'./rings.js?v=0.11.3';
+import{calcSine}from'./core.js?v=0.11.4';
+import{newPlayer,stepTerrainPlayer,updateCamera}from'./player.js?v=0.11.4';
+import{stepAnimation}from'./animation.js?v=0.11.4';
+import{readObjects,newObjects,withBridges,stepBridges,alignBridge,stepMotobug,damagePlayer,stepDamageMotion,stepLostRings}from'./objects.js?v=0.11.4';
+import{newRingSession,stepRings}from'./rings.js?v=0.11.4';
 export const isInvincible=p=>p.invincible>0||!!p.superInvincible;
 export const ACT1=Object.freeze({layout:0x68c7e,objects:0x6b096,signX:9568,cameraRight:0x24bf,end:0x24bf+320,ledgeSlope:0x8570});
 export const ACT1_TYPES=Object.freeze({0x0d:'sign',0x11:'bridge',0x18:'platform',0x1a:'ledge',0x1c:'scenery',0x1f:'crab',0x22:'buzz',0x25:'rings',0x26:'monitor',0x2b:'chopper',0x36:'spikes',0x3b:'rock',0x40:'moto',0x41:'spring',0x42:'newtron',0x44:'edge',0x49:'waterfall',0x79:'checkpoint',0x7d:'bonus',0x4b:'giant'});

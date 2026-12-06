@@ -247,9 +247,10 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
   - **Aceite:** GitHub Pages, teclado/toque, ROM local validada e restauração em IndexedDB; scripts por versão e exportação local funcionam.
   - **Depende de:** BASE-01.
   - **Evidência/contexto:** [web/rom-cache.js](../web/rom-cache.js), [.github/workflows/pages.yml](../.github/workflows/pages.yml), [docs/VALIDATION.md](../docs/VALIDATION.md).
-- [ ] **WEB-02 — Controle e opções** (1 pontos; Pendente).
+- [ ] **WEB-02 — Controle e opções** (1 pontos; Em andamento).
   - **Aceite:** Gamepad, remapeamento/controles de toque refinados, tela cheia, escala e opções relevantes testados em desktop e celular.
   - **Depende de:** WEB-01.
+  - **Evidência/contexto:** [docs/GAMEPAD.md](../docs/GAMEPAD.md), [evidence/gamepad-verification.json](../evidence/gamepad-verification.json).
 - [ ] **WEB-03 — Desempenho e compatibilidade** (1 pontos; Pendente).
   - **Aceite:** Medir estabilidade de frames, memória e áudio em matriz definida de navegadores/aparelhos; tratar foco, suspensão e retomada sem entradas presas.
   - **Depende de:** WEB-02, AUD-01.

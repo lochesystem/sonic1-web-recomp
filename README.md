@@ -8,6 +8,10 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 **Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.10.0, 2026-12-05. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
 
+## Controle externo — 0.11.4
+
+Suporte a controle na partida original e no experimento. Conecte o GameSir ao celular, toque em **Ativar controle e som** e aperte um botão no controle. Direcional/analógico movem; botão inferior pula; Start inicia/pausa; botão superior alterna a transformação no experimento. Há ajuste de zona morta e configuração de sete ações, com preferências locais. [Uso e validação](docs/GAMEPAD.md).
+
 ## Experimento Super Sonic — 0.11.3
 
 A seção **Super Sonic — teste dourado** compara Sonic azul e dourado e permite jogar Green Hill com a aparência experimental. Inclui alternância durante a partida, três fases de brilho e partículas. Inclui Spin Dash nesta seção: segure ↓ e aperte pulo para carregar; solte ↓ para disparar. A partida original permanece azul e sem Spin Dash. Usa os 88 sprites e a física de Sonic 1; mantém as poses originais e agora dá à forma dourada a invencibilidade do item das estrelinhas. [Detalhes e validação](docs/SUPER.md).
