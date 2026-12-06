@@ -1,6 +1,6 @@
 # Acompanhamento do port
 
-Base: **0.11.4**, atualizada em **2026-12-06**. Runtime de referência: [`24d22ae`](https://github.com/lochesystem/sonic1-web-recomp/commit/24d22ae506bf6c93670cb3637469f63b827437eb).
+Base: **0.12.0**, atualizada em **2026-12-06**. Runtime de referência: [`5922bb4`](https://github.com/lochesystem/sonic1-web-recomp/commit/5922bb44e5d8ca4f1d41affa0b364ea3c8d8bc42).
 
 **21% do escopo concluído · 79% restante · 16/53 pacotes concluídos.**
 
@@ -186,12 +186,14 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
   - **Aceite:** Completar o ato, suas rotas e eventos, incluindo passagem de estado ao Act 3 e regressão dos mecanismos usados.
   - **Depende de:** GHZ-01.
   - **Evidência/contexto:** [docs/ACT2.md](../docs/ACT2.md), [evidence/ghz2-integration.json](../evidence/ghz2-integration.json), [evidence/ghz2-primitives.json](../evidence/ghz2-primitives.json).
-- [ ] **GHZ-03 — Act 3** (1 pontos; Pendente).
+- [ ] **GHZ-03 — Act 3** (1 pontos; Em andamento).
   - **Aceite:** Completar o percurso do ato, limites de câmera e transição para arena, sem barreiras artificiais.
   - **Depende de:** GHZ-02.
-- [ ] **GHZ-04 — Chefe, cápsula e saída da zona** (2 pontos; Pendente).
+  - **Evidência/contexto:** [docs/ACT3.md](../docs/ACT3.md), [evidence/ghz3-integration.json](../evidence/ghz3-integration.json), [evidence/ghz3-primitives.json](../evidence/ghz3-primitives.json).
+- [ ] **GHZ-04 — Chefe, cápsula e saída da zona** (2 pontos; Em andamento).
   - **Aceite:** Arena, padrões do chefe, dano/derrota, cápsula, animais e passagem à próxima zona funcionam em sequência.
   - **Depende de:** GHZ-03, COM-05, SIS-03.
+  - **Evidência/contexto:** [docs/ACT3.md](../docs/ACT3.md), [evidence/ghz3-integration.json](../evidence/ghz3-integration.json), [evidence/ghz3-primitives.json](../evidence/ghz3-primitives.json).
 
 ### ZON — Demais zonas
 

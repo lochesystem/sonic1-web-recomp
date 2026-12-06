@@ -84,3 +84,10 @@ Siga [o roteiro de controle físico](GAMEPAD.md), nas duas seções, incluindo d
 ## Act 2 (0.12.0)
 
 Teste a passagem desde o Act 1 e o seletor direto de Act 2 nas duas seções, inclusive com controle externo. Confira pêndulos/transporte, paredes quebráveis em bola, plataformas grandes, molas laterais, monitores de velocidade/vida, checkpoint e resultados. O resultado abre apenas a apresentação do Act 3. [Evidências e limites](ACT2.md).
+
+
+## Green Hill completa nesta versão — 0.13.0
+
+Confira 0.13.0 e selecione **Green Hill — testar Act 3**, disponível também no experimento. Percorra o ato, ative o checkpoint anterior à arena e confira a retomada ao morrer. Na arena, a câmera trava e muda a música; salte das plataformas em bola para acertar oito vezes o Eggman, respeitando o intervalo de proteção e evitando a bola. Confira dano/anéis, fuga e abertura dos limites à direita. Aterrisse no botão da cápsula: explosões, abertura, animais e resultados devem aparecer em sequência.
+
+Jogue também desde Act 1 e confira a passagem automática de vidas/pontos para os outros dois atos. A versão termina em GREEN HILL CLEAR; Marble Zone ainda não inicia. Verifique toque/GameSir, pausa/retomada, som de acerto e música original retornando após a batalha. [Evidências automatizadas e limites](ACT3.md). O oráculo da bola é uma comparação isolada em M68000; as partidas contínuas e fixtures são testes do candidato, sem afirmar equivalência de todo o motor.

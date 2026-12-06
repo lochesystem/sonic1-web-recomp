@@ -1,0 +1,7 @@
+{
+  "ticks": 1024,
+  "chainPositions": 6144,
+  "mismatches": 0,
+  "reference": "Qualified REV00 GBall_Move@0x7b7a in Unicorn/M68000, including CalcSine and Swing_UpdateSwingPosition.",
+  "scope": "Angle, speed, direction and six chain coordinates of the fully extended ball. Does not compare ship states, extension, damage, scheduler, rendering, capsule, RNG or full gameplay."
+}

@@ -1,5 +1,7 @@
 # Green Hill Act 2 — 0.12.0
 
+> Registro do incremento 0.12.0. Desde 0.13.0, Act 3, chefe e cápsula são jogáveis: [estado atual](ACT3.md). As referências abaixo à apresentação do Act 3 descrevem o limite daquela versão.
+
 Primeiro incremento da P3: Act 2 jogável do início à placa, resultados e apresentação do Act 3. O resultado do Act 1 agora continua nessa partida, conservando vidas, pontuação e limiar da próxima vida extra. Anéis, tempo, checkpoint e poderes temporários reiniciam para o novo ato. Act 3 jogável, chefe e cápsula continuam nos próximos incrementos.
 
 ## Como testar

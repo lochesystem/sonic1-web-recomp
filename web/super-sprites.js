@@ -1,4 +1,4 @@
-import {createSonicSprites,palette} from './sprites.js?v=0.12.0';
+import {createSonicSprites,palette} from './sprites.js?v=0.13.0';
 
 // Only Sonic's four blue palette entries change. Whites, skin, gloves and shoes
 // retain their ROM colors. These are visual-study palettes, not Sonic 2 assets.
