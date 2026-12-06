@@ -1,8 +1,9 @@
-import{calcSine}from'./core.js?v=0.11.1';
-import{newPlayer,stepTerrainPlayer,updateCamera}from'./player.js?v=0.11.1';
-import{stepAnimation}from'./animation.js?v=0.11.1';
-import{readObjects,newObjects,withBridges,stepBridges,alignBridge,stepMotobug,damagePlayer,stepDamageMotion,stepLostRings}from'./objects.js?v=0.11.1';
-import{newRingSession,stepRings}from'./rings.js?v=0.11.1';
+import{calcSine}from'./core.js?v=0.11.2';
+import{newPlayer,stepTerrainPlayer,updateCamera}from'./player.js?v=0.11.2';
+import{stepAnimation}from'./animation.js?v=0.11.2';
+import{readObjects,newObjects,withBridges,stepBridges,alignBridge,stepMotobug,damagePlayer,stepDamageMotion,stepLostRings}from'./objects.js?v=0.11.2';
+import{newRingSession,stepRings}from'./rings.js?v=0.11.2';
+export const isInvincible=p=>p.invincible>0||!!p.superInvincible;
 export const ACT1=Object.freeze({layout:0x68c7e,objects:0x6b096,signX:9568,cameraRight:0x24bf,end:0x24bf+320,ledgeSlope:0x8570});
 export const ACT1_TYPES=Object.freeze({0x0d:'sign',0x11:'bridge',0x18:'platform',0x1a:'ledge',0x1c:'scenery',0x1f:'crab',0x22:'buzz',0x25:'rings',0x26:'monitor',0x2b:'chopper',0x36:'spikes',0x3b:'rock',0x40:'moto',0x41:'spring',0x42:'newtron',0x44:'edge',0x49:'waterfall',0x79:'checkpoint',0x7d:'bonus',0x4b:'giant'});
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),s16=n=>(n<<16)>>16;
@@ -45,7 +46,7 @@ function fullWorld(terrain,g,bytes){const base=withBridges(terrain,g.objects);re
  if((options.axis??'floor')!=='floor'||(options.step??16)!==16||(options.solidBit??13)!==13)return hit;
  let best=hit;
  for(const {o,y:top} of surfaces(g,bytes,x)){
-  if(o.kind==='monitor'&&(p.rolling||p.invincible>0)&&p.vy>=0)continue;
+  if(o.kind==='monitor'&&(p.rolling||isInvincible(p))&&p.vy>=0)continue;
   const previousFeet=(p.framePrevY??p.y)/256+(p.radius??19);
   if(!p.grounded&&previousFeet>top+4&&p.standingOn!==o.id)continue;
   const distance=Math.floor(top)-y;
@@ -120,14 +121,14 @@ function attachSurface(g,bytes){const p=g.player;if(!p.grounded||p.dead){p.stand
 }
 function boxes(g){const p=g.player,w=p.widthRadius??9,h=p.radius??19;
  for(const o of g.objects.items){const x=p.x/256,y=p.y/256;const b=solidBox(o);if(!b)continue;
-  if(o.kind==='monitor'&&(p.rolling||p.invincible>0)&&p.vy>=0)continue;
+  if(o.kind==='monitor'&&(p.rolling||isInvincible(p))&&p.vy>=0)continue;
   if(Math.abs(x-b.x)>=b.hw+w||Math.abs(y-b.y)>=b.hh+h-2)continue;
   if((p.framePrevY??p.y)/256-h>=b.y+b.hh-3&&p.vy<0&&!b.sideOnly){p.y=(b.y+b.hh+h)*256;p.vy=0;if(o.kind==='monitor'){o.falling=true;o.vy=-384;}continue;}
   if(!b.sideOnly&&y+h<=b.y-b.hh+6)continue;
   const side=(p.framePrevX??p.x)/256<b.x?-1:1;p.x=(b.x+side*(b.hw+w))*256;p.vx=0;p.inertia=0;if(p.grounded)p.pushing=true;
  }
 }
-export function hurtAct1(g,bytes,sourceX,{fatal=false}={}){const p=g.player;if(p.dead||g.phase!=='play')return false;if(!fatal&&(p.hurt||p.invulnerable>0||p.invincible>0))return false;
+export function hurtAct1(g,bytes,sourceX,{fatal=false}={}){const p=g.player;if(p.dead||g.phase!=='play')return false;if(!fatal&&(p.hurt||p.invulnerable>0||isInvincible(p)))return false;
  if(fatal){p.dead=true;p.grounded=false;p.vx=0;p.vy=-1792;p.deathTicks=0;p.rolling=false;p.jumping=false;signal(g,'death');}
  else if(p.shield){p.shield=false;p.invulnerable=120;p.hurt=true;p.grounded=false;p.rolling=false;p.jumping=false;p.radius=19;p.widthRadius=9;p.vx=p.x/256<sourceX?-512:512;p.vy=-1024;p.inertia=0;p.angle=0;signal(g,'damage');}
  else{damagePlayer(bytes,g.objects,g.session,p,sourceX);signal(g,p.dead?'death':'damage');}
@@ -139,7 +140,7 @@ function collisions(g,bytes){const p=g.player;if(p.dead||p.hurt)return;
   if(e.kind==='newtron'&&(e.sub===0&&!['floor','air'].includes(e.mode)||e.sub===1&&![1,2].includes(e.frame)))continue;
   const eHeight=e.kind==='newtron'&&e.frame>=4?8:16;
   if(Math.abs(p.x-e.x)>(p.widthRadius+20)*256||Math.abs(p.y-e.y)>(p.radius+eHeight-4)*256)continue;
-  if(p.rolling||p.invincible>0){defeat(g,e);if(!p.grounded&&!p.invincible){if(p.vy<0)p.vy+=256;else if(p.y<e.y)p.vy=-p.vy;else p.vy-=256;}}
+  if(p.rolling||isInvincible(p)){defeat(g,e);if(!p.grounded&&!isInvincible(p)){if(p.vy<0)p.vy+=256;else if(p.y<e.y)p.vy=-p.vy;else p.vy-=256;}}
   else hurtAct1(g,bytes,e.x/256);
  }
  for(const q of g.objects.projectiles)if(!q.delay&&Math.abs(p.x-q.x)<(p.widthRadius+6)*256&&Math.abs(p.y-q.y)<(p.radius+6)*256)hurtAct1(g,bytes,q.x/256);
@@ -149,7 +150,7 @@ function collisions(g,bytes){const p=g.player;if(p.dead||p.hurt)return;
   if(o.kind==='spring'&&!o.timer&&Math.abs(dx)<16+p.widthRadius&&(p.framePrevY/256+(p.radius??19))<=o.y-8+4&&p.y/256+(p.radius??19)>=o.y-8-2&&p.vy>=0){
    p.vy=o.sub&2?-2560:-4096;p.grounded=false;p.jumping=false;p.rollJump=false;if(p.rolling){p.rolling=false;p.y-=5*256;}p.radius=19;p.widthRadius=9;p.pose='spring';p.standingOn=null;p.wasJump=true;o.timer=16;signal(g,'spring');
   }
-  if(o.kind==='monitor'&&!o.broken&&Math.abs(dx)<p.widthRadius+15&&Math.abs(dy)<p.radius+15&&p.vy>=0&&(p.rolling||p.invincible>0)){
+  if(o.kind==='monitor'&&!o.broken&&Math.abs(dx)<p.widthRadius+15&&Math.abs(dy)<p.radius+15&&p.vy>=0&&(p.rolling||isInvincible(p))){
    o.broken=true;o.rewardTicks=33;g.objects.effects.push({x:o.x,y:o.y,life:24});if(!p.grounded&&p.vy>0)p.vy=-p.vy;signal(g,'enemy');
   }
   if(o.kind==='checkpoint'&&Math.abs(dx)<8&&dy>=-64&&dy<40&&(g.checkpoint?.id??0)<o.sub){o.used=true;g.checkpoint={id:o.sub,x:Math.floor(p.x/256),y:Math.floor(p.y/256),ticks:g.session.ticks,cameraX:p.cameraX,cameraY:p.cameraY};signal(g,'checkpoint');g.objects.event='Checkpoint ativado';g.objects.eventTicks=120;}

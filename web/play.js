@@ -1,12 +1,12 @@
-import{createGhzSprites}from'./ghz-assets.js?v=0.11.1';
-import{createGhzHud}from'./ghz-hud.js?v=0.11.1';
-import{drawGhzObjects,drawActOverlay}from'./ghz-render.js?v=0.11.1';
-import { createTerrain } from './terrain.js?v=0.11.1';
-import {createSonicSprites} from './sprites.js?v=0.11.1';
-import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.11.1';
-export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.11.1';
-import{createObjectSprites}from'./objects.js?v=0.11.1';
-import{newGame,stepGame}from'./game.js?v=0.11.1';
+import{createGhzSprites}from'./ghz-assets.js?v=0.11.2';
+import{createGhzHud}from'./ghz-hud.js?v=0.11.2';
+import{drawGhzObjects,drawActOverlay,drawInvincibilityStars}from'./ghz-render.js?v=0.11.2';
+import { createTerrain } from './terrain.js?v=0.11.2';
+import {createSonicSprites} from './sprites.js?v=0.11.2';
+import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.11.2';
+export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.11.2';
+import{createObjectSprites}from'./objects.js?v=0.11.2';
+import{newGame,stepGame}from'./game.js?v=0.11.2';
 export class PlayLab {
   constructor(bytes,title,audio=null,options={}){
     this.options=options;this.el=id=>document.getElementById((options.prefix??'')+id);
@@ -29,12 +29,12 @@ export class PlayLab {
     for(const id of ['resetPlay','playLeft','playRight','playUp','playDown','playScene','playPause','playJump'])this.el(id).disabled=false;
     this.draw();
   }
-  reset(){this.game=newGame(this.bytes,this.terrain,this.el('playScene').value);Object.assign(this,this.game);this.clear();this.last=0;this.accumulator=0;}
+  reset(){this.game=newGame(this.bytes,this.terrain,this.el('playScene').value);this.options.preparePlayer?.(this.game.player);Object.assign(this,this.game);this.clear();this.last=0;this.accumulator=0;}
   clear(){for(const key of Object.keys(this.input))this.input[key]=false;}
   togglePause(){if(!this.active)return;this.paused=!this.paused;this.clear();this.last=0;this.accumulator=0;this.audio?.pauseGame?.(this.paused);this.el('playPause').textContent=this.paused?'Continuar partida':'Pausar partida';if(!this.paused)this.canvas.focus();}
   start(){this.options.onStart?.(this);this.paused=false;this.el('playPause').textContent='Pausar partida';this.reset();this.audio?.setScene('game',{activate:true,restart:true});this.active=true;this.el('playStatus').textContent='Green Hill · ← → para andar · Espaço/Z para pular · P para pausar.';this.canvas.focus();this.draw();}
   destroy(){this.active=false;for(const remove of this.removers)remove();this.clear();this.ctx.clearRect(0,0,320,224);for(const id of ['resetPlay','playLeft','playRight','playUp','playDown','playScene','playPause','playJump'])this.el(id).disabled=true;}
-  tick(){const old=this.game,p=old.player,previous={grounded:p.grounded,dead:p.dead,hurt:p.hurt,rolling:p.rolling,count:old.session.count,kills:old.objects.kills};this.game=stepGame(this.game,this.input,this.terrain,this.bytes,this.view);Object.assign(this,this.game);const next=this.player;
+  tick(){this.options.preparePlayer?.(this.player);const old=this.game,p=old.player,previous={grounded:p.grounded,dead:p.dead,hurt:p.hurt,rolling:p.rolling,count:old.session.count,kills:old.objects.kills};this.game=stepGame(this.game,this.input,this.terrain,this.bytes,this.view);Object.assign(this,this.game);const next=this.player;this.options.preparePlayer?.(next);
     if(this.game!==old)this.audio?.setScene('game',{restart:true});
     if(this.game.isFullAct){for(const event of this.game.soundEvents){if(['clear','invincible','greenHill'].includes(event))this.audio?.music?.(event);else this.audio?.effect(event);}if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded)this.audio?.effect('roll');}
     else if(this.game===old){if(!previous.dead&&next.dead)this.audio?.effect('death');else if(!previous.hurt&&next.hurt)this.audio?.effect('damage');if(previous.grounded&&!next.grounded&&next.jumping&&!next.hurt&&!next.dead)this.audio?.effect('jump');if(!previous.rolling&&next.rolling&&next.grounded)this.audio?.effect('roll');if(this.session.count>previous.count)this.audio?.effect('ring');if(this.objects.kills>previous.kills)this.audio?.effect('enemy');}
@@ -57,7 +57,7 @@ export class PlayLab {
     for(const smoke of this.objects.smoke){const f=[3,6,3,6,4,6,4,6,4,6,5][Math.min(10,Math.floor((24-smoke.life)/2))];blitSprite(image.data,this.objectSprites.moto[f],Math.floor(smoke.x-p.cameraX),Math.floor(smoke.y-p.cameraY),smoke.flip);}
     for(const r of this.objects.lost){const f=r.collected?4+Math.min(3,Math.floor((24-r.spark)/6)):Math.floor(p.ticks/4)%4;blitSprite(image.data,this.ringSprites[f],Math.floor(r.x/256-p.cameraX),Math.floor(r.y/256-p.cameraY));}
     for(const e of this.objects.effects)blitSprite(image.data,this.objectSprites.explosion[Math.min(4,Math.floor((24-e.life)/5))],Math.floor(e.x-p.cameraX),Math.floor(e.y-p.cameraY));
-    if(this.game.isFullAct)drawGhzObjects(image.data,this.game,this.ghzSprites);
+    if(this.game.isFullAct)drawGhzObjects(image.data,this.game,this.ghzSprites);else drawInvincibilityStars(image.data,p,this.ghzSprites);
     }
     if(!p.invulnerable||p.dead||Math.floor(p.ticks/4)%2===0){this.options.decorate?.(image.data,p,cx,cy);blitSprite(image.data,this.sonicSprites(frame,p),cx,cy,flip,flipY);}
     for(let i=0;i<terrainFrame.front.length;i+=4)if(terrainFrame.front[i+3])image.data.set(terrainFrame.front.subarray(i,i+4),i);

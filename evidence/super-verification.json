@@ -18,7 +18,8 @@
     "transformRestoresCanvasFocus": true,
     "pauseFreezesVisualsAndGame": true,
     "returnToOriginal": true,
-    "cleanup": true
+    "cleanup": true,
+    "powerFollowsTransformation": true
   },
-  "scope": "Original ROM sprite recoloring and headless controller integration. Keeps Sonic 1 silhouette/poses and physics; does not introduce Sonic 2 sprites, powers, speed or ring drain. No independent original Super Sonic equivalence or real-browser claim."
+  "scope": "Original ROM sprite recoloring and headless controller integration. Keeps Sonic 1 silhouette/poses and physics; does not introduce Sonic 2 sprites, speed or ring drain. Experimental gold form supplies separate invincibility; monitor timer stays independent. No independent original Super Sonic equivalence or real-browser claim."
 }
