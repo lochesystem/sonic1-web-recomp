@@ -115,3 +115,12 @@ GHZ-03/GHZ-04 iniciados, permanecendo em andamento: rotas e câmera ampliadas, a
 ## Tela cheia — 0.13.1 (2026-12-06)
 
 Botões nas partidas original e Super Sonic ampliam o canvas com proporção preservada e controles de toque acessíveis. Ocultar/mostrar controles permite aproveitar o espaço com GameSir/teclado. Fullscreen API quando disponível, modo fixo no viewport como fallback; saída por botão/Esc e restauração ao sair pelo navegador. Entrar/sair/ocultar limpa comandos pressionados, sem reiniciar o jogo. Sem mudança nos pontos de escopo. Sintaxe e regressão do controlador verificadas; aceite físico no celular continua com o usuário.
+
+
+## Fases especiais antes de Marble — 0.14.0 (2026-12-06)
+
+Prioridade alterada por Adriano: ESP-01/02 e coleção de ESP-03 antecipados. Seis mapas REV00, entrada por Giant Ring com 50 anéis, física 16.16/gravidade giratória, blocos/vidro/GOAL, esmeraldas/bônus/continues contados e retorno ao próximo ato. Seleção direta e sessão isolada permitem testar as seis sem completar novas zonas. Esmeraldas persistem em transição/morte dentro da partida; não há savegame.
+
+Seis vitórias individuais e sessão contínua de seis esmeraldas por comandos normais; campanha natural Act 1 → entrada → especial 1 → Act 2. Comparação independente de 768 casos de movimento/gravidade/salto no 68000 sem divergências nos campos cobertos. Fixtures de itens separadas, regressões Acts 1/2/3, controlador/gamepad/experimentos passando. [Escopo, reprodução e limites](SPECIAL.md).
+
+Fundo/ciclo de paleta e coreografia gráfica simplificados. Finais/créditos dependem das zonas finais; uso do continue permanece futuro. ESP-01/02/03 em andamento, sem pontos ou pesos alterados (21%/79%). Marble permanece o próximo conteúdo após este incremento.

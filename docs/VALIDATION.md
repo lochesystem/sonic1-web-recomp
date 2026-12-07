@@ -96,3 +96,8 @@ Jogue também desde Act 1 e confira a passagem automática de vidas/pontos para 
 ## Tela cheia — 0.13.1
 
 Nas seções original e Super Sonic, inicie a partida e clique em **Tela cheia**. Confira o jogo inteiro sem distorção/corte, pausa/pulo/direções acessíveis e retorno à página por botão/Esc. Use **Ocultar controles** com GameSir ou teclado; **Mostrar controles** deve restaurá-los. Gire o celular e confira a adaptação em retrato/paisagem. A partida conserva estado; comandos pressionados são limpos ao mudar de modo. Em navegador sem Fullscreen API, o modo ampliado ocupa o viewport, podendo manter as barras do navegador.
+
+
+## Fases especiais — 0.14.0
+
+Confira a versão e selecione **Fase especial 1–6 — teste direto** na seção original ou experimental. Teste direção/pulo apoiado, giros e ações dos blocos, esmeralda versus saída GOAL, bônus e pulo para continuar a sessão de teste. Jogue também desde Act 1, chegue com 50 anéis e pule no anel gigante: confirme entrada, especial, resultado e Act 2 com esmeralda preservada. Morrendo no ato seguinte, a esmeralda deve continuar no contador. Confira som, pausa, GameSir/toque e tela cheia nas duas superfícies. Esmeraldas ficam na sessão, não são savegame. [Regras, evidências e limites](SPECIAL.md).

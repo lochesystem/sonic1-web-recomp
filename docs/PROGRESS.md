@@ -1,6 +1,6 @@
 # Acompanhamento do port
 
-Base: **0.12.0**, atualizada em **2026-12-06**. Runtime de referência: [`5922bb4`](https://github.com/lochesystem/sonic1-web-recomp/commit/5922bb44e5d8ca4f1d41affa0b364ea3c8d8bc42).
+Base: **0.13.1**, atualizada em **2026-12-06**. Runtime de referência: [`cfe806a`](https://github.com/lochesystem/sonic1-web-recomp/commit/cfe806ad69ff4cdc72e9177dcbb1f1d092159fb1).
 
 **21% do escopo concluído · 79% restante · 16/53 pacotes concluídos.**
 
@@ -218,15 +218,18 @@ Os IDs servem para commits e issues. Dependências são pré-requisitos mínimos
 
 ### ESP — Fases especiais e final
 
-- [ ] **ESP-01 — Entrada por Giant Ring** (1 pontos; Pendente).
+- [ ] **ESP-01 — Entrada por Giant Ring** (1 pontos; Em andamento).
   - **Aceite:** Elegibilidade, coleta/entrada e retorno ao fluxo principal preservam anéis, vidas e progressão conforme regras.
   - **Depende de:** SIS-02.
-- [ ] **ESP-02 — Special Stages** (2 pontos; Pendente).
+  - **Evidência/contexto:** [docs/SPECIAL.md](../docs/SPECIAL.md), [evidence/special-integration.json](../evidence/special-integration.json), [evidence/special-primitives.json](../evidence/special-primitives.json).
+- [ ] **ESP-02 — Special Stages** (2 pontos; Em andamento).
   - **Aceite:** Geometria giratória, física, colisões, objetos e conclusão/saída das fases especiais completos.
   - **Depende de:** ESP-01.
-- [ ] **ESP-03 — Esmeraldas, finais e créditos** (2 pontos; Pendente).
+  - **Evidência/contexto:** [docs/SPECIAL.md](../docs/SPECIAL.md), [evidence/special-integration.json](../evidence/special-integration.json), [evidence/special-primitives.json](../evidence/special-primitives.json).
+- [ ] **ESP-03 — Esmeraldas, finais e créditos** (2 pontos; Em andamento).
   - **Aceite:** Persistir Esmeraldas ao longo da partida, selecionar final correto e executar sequência final/créditos.
   - **Depende de:** ESP-02, ZON-06.
+  - **Evidência/contexto:** [docs/SPECIAL.md](../docs/SPECIAL.md), [evidence/special-integration.json](../evidence/special-integration.json), [evidence/special-primitives.json](../evidence/special-primitives.json).
 
 ### AUD — Áudio
 

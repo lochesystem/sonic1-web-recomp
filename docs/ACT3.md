@@ -1,5 +1,7 @@
 # Green Hill Act 3, Eggman e cápsula — 0.13.0
 
+> Histórico do incremento 0.13.0. Fases especiais e coleção de esmeraldas foram antecipadas em [0.14.0](SPECIAL.md).
+
 Incremento da P3, acompanhado em [#12](https://github.com/lochesystem/sonic1-web-recomp/issues/12). Os resultados do Act 2 agora abrem o Act 3 jogável, preservando vidas, pontuação e limiar da próxima vida extra. O percurso termina na arena, batalha de oito acertos, fuga do Eggman, botão da cápsula, animais e bônus. A versão termina em **GREEN HILL CLEAR**; Marble Zone ainda não está implementada.
 
 ## Como testar

@@ -1,0 +1,6 @@
+{
+  "cases": 768,
+  "mismatches": 0,
+  "reference": "REV00 SonicSS_Jump@0x1bb56, SonicSS_Move@0x1ba60 and SonicSS_Fall@0x1bc56 executed in Unicorn/M68000. QueueSound2 only is stubbed.",
+  "scope": "Six ROM layouts, 64 snapped angles, grounded/airborne states and directional/jump inputs. Compares 16.16 position after inertia movement, velocities, inertia and air flag before SpeedToPos/item actions. Does not compare rendering, palette, items, bumper CalcAngle, transitions, animation or entire Special Stage."
+}

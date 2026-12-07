@@ -5,8 +5,12 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 ## Acompanhamento
 
 <!-- PORT_PROGRESS_START -->
-**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.12.0, 2026-12-06. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
+**Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.13.1, 2026-12-06. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
+
+## Fases especiais — 0.14.0
+
+Antecipadas antes de Marble Zone: os **seis labirintos originais**, física giratória própria, blocos/vidros, esmeraldas, bônus e retorno ao próximo ato. Com 50 anéis nos Acts 1/2, pule no anel gigante. Esmeraldas acompanham a partida e são mantidas após morrer. Também há seleção direta dos seis especiais nas duas seções; após o resultado de teste, pulo abre o próximo labirinto ainda não vencido. Fundo/apresentação simplificados; finais/créditos e uso de continues seguem futuros. [Escopo, regras e evidências](docs/SPECIAL.md).
 
 ## Tela cheia nos testes — 0.13.1
 
@@ -14,7 +18,7 @@ Clique em **Tela cheia** acima da partida original ou do experimento Super Sonic
 
 ## Green Hill Acts 1–3, chefe e cápsula — 0.13.0
 
-A sequência agora percorre os **três atos**, mantendo vidas e pontuação. O Act 3 inclui espinhos giratórios, arena, Eggman de oito acertos com bola pendular, fuga, cápsula e animais, música/efeitos do chefe e resultados. Há seleção direta de Act 2 ou Act 3 nas seções original e Super Sonic. A versão termina em **GREEN HILL CLEAR**; Marble Zone e Special Stages ainda não estão implementadas. [Cobertura, testes e limites](docs/ACT3.md).
+A sequência agora percorre os **três atos**, mantendo vidas e pontuação. O Act 3 inclui espinhos giratórios, arena, Eggman de oito acertos com bola pendular, fuga, cápsula e animais, música/efeitos do chefe e resultados. Há seleção direta de Act 2 ou Act 3 nas seções original e Super Sonic. A versão termina em **GREEN HILL CLEAR**; Marble Zone ainda não está implementada; os especiais foram acrescentados em 0.14.0. [Cobertura, testes e limites](docs/ACT3.md).
 
 Act 2 foi acrescentado em 0.12.0, com pêndulos, paredes quebráveis, plataformas grandes, molas laterais e monitores de velocidade/vida. [Registro do incremento](docs/ACT2.md).
 
