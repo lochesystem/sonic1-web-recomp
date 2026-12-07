@@ -1,5 +1,5 @@
-import{nemesis}from'./codecs.js?v=0.14.0';
-import{mapping,palette,rasterSprite}from'./sprites.js?v=0.14.0';
+import{nemesis}from'./codecs.js?v=0.15.0';
+import{mapping,palette,rasterSprite}from'./sprites.js?v=0.15.0';
 // Qualified REV00 addresses. Only descriptors are shipped; pixels come from ROM.
 export const GHZ_ASSETS=Object.freeze({
  boss:{map:0x17d0c,art:0x5cc62,flame:0x5f548},bossAnchor:{map:0x17dd4,art:0x5d4c6},bossBall:{map:0x81aa,art:0x2f6b6,pal:2},capsule:{map:0x1ad74,art:0x5d7b0},helix:{map:0x7df8,art:0x2fae4,pal:2},

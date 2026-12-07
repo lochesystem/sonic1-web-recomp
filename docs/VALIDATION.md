@@ -1,3 +1,5 @@
+> Experimento 0.15.0: abra a seção **Green Hill Diorama**, inicie o trecho e compare as três câmeras. Confira ponte, anéis, Motobug, pulo, pausa e tela cheia. No controle externo, selecione a terceira seção e teste Start/pulo/direcional. O botão de transformação não deve mudar este Sonic. Compare também a partida 2D original. [Limites e evidências](DIORAMA.md).
+
 > Candidato P1 0.10.0: veja [P1.md](P1.md) para os quatro cenários de loop, os novos controles e o aceite ainda pendente na interface publicada. Os critérios abaixo preservam a referência 0.9.0.
 
 # Validar o marco 0.9.0

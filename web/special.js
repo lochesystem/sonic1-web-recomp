@@ -1,9 +1,9 @@
-import{velocityAngle}from'./player.js?v=0.14.0';
-import{SS_ROM}from'./special-data.js?v=0.14.0';
-import{enigma,nemesis}from'./codecs.js?v=0.14.0';
-import{calcSine}from'./core.js?v=0.14.0';
-import{mapping,palette,rasterSprite}from'./sprites.js?v=0.14.0';
-import{blitSprite}from'./rings.js?v=0.14.0';
+import{velocityAngle}from'./player.js?v=0.15.0';
+import{SS_ROM}from'./special-data.js?v=0.15.0';
+import{enigma,nemesis}from'./codecs.js?v=0.15.0';
+import{calcSine}from'./core.js?v=0.15.0';
+import{mapping,palette,rasterSprite}from'./sprites.js?v=0.15.0';
+import{blitSprite}from'./rings.js?v=0.15.0';
 export function specialLayout(bytes,id){const words=enigma(bytes,SS_ROM.layouts[id]),grid=new Uint8Array(128*128);for(let i=0;i<4096;i++){const word=words[i>>1];grid[(32+(i>>6))*128+32+(i&63)]=i&1?word&255:word>>8;}return grid;}
 export function chooseSpecial(owned=[],cursor=0){for(let i=0;i<6;i++){const id=(cursor+i)%6;if(!owned.includes(id))return id;}return null;}
 export function newSpecial(bytes,id=0){const[x,y]=SS_ROM.starts[id];return{id,grid:specialLayout(bytes,id),x:x*65536,y:y*65536,vx:0,vy:0,inertia:0,angle:0,rotate:64,air:true,ticks:0,rings:0,ringLives:[],cooldown:0,reverseCooldown:0,glass:new Map(),ghost:0,wasJump:false,phase:'play',timer:0,won:false,bonus:0,continueAwarded:false,events:[],history:[]};}

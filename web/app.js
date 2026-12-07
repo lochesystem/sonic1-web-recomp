@@ -1,14 +1,15 @@
-import {GamepadLab} from './gamepad.js?v=0.14.0';
-import { identify, calcSine } from './core.js?v=0.14.0';
-import { segaFrame, nemesis, enigma } from './codecs.js?v=0.14.0';
-import { unpackRom } from './rom.js?v=0.14.0';
-import { createTitle, titleState } from './title.js?v=0.14.0';
-import { AudioLab } from './audio.js?v=0.14.0';
-import { PlayLab } from './play.js?v=0.14.0';
-import { SuperLab } from './super-lab.js?v=0.14.0';
-import { SpriteViewer } from './sprite-viewer.js?v=0.14.0';
-import { readSavedRom, saveRom, forgetRom } from './rom-cache.js?v=0.14.0';
-let gamepadLab=null,playLab=null,superLab=null,spriteViewer=null,audioLab=null,hasSavedRom=false;
+import {GamepadLab} from './gamepad.js?v=0.15.0';
+import { identify, calcSine } from './core.js?v=0.15.0';
+import { segaFrame, nemesis, enigma } from './codecs.js?v=0.15.0';
+import { unpackRom } from './rom.js?v=0.15.0';
+import { createTitle, titleState } from './title.js?v=0.15.0';
+import { AudioLab } from './audio.js?v=0.15.0';
+import { PlayLab } from './play.js?v=0.15.0';
+import {DioramaLab} from './diorama.js?v=0.15.0';
+import { SuperLab } from './super-lab.js?v=0.15.0';
+import { SpriteViewer } from './sprite-viewer.js?v=0.15.0';
+import { readSavedRom, saveRom, forgetRom } from './rom-cache.js?v=0.15.0';
+let gamepadLab=null,playLab=null,superLab=null,dioramaLab=null,spriteViewer=null,audioLab=null,hasSavedRom=false;
 const $ = id => document.getElementById(id);
 const canvas = $('view'), ctx = canvas.getContext('2d');
 let rom = null, running = false, last = 0, generation = 0;
@@ -16,7 +17,7 @@ let titleScene=null,titleRunning=false,titleTicks=0,titleClock=0,titleSignature=
 function activateLab(chosen){
   gamepadLab?.selectLab(chosen);
   titleRunning=false;titleClock=0;$('pauseTitle').textContent='Continuar';
-  for(const lab of [playLab,superLab?.play])if(lab&&lab!==chosen){lab.active=false;lab.clear();lab.last=0;lab.accumulator=0;}
+  for(const lab of [playLab,superLab?.play,dioramaLab?.play])if(lab&&lab!==chosen){lab.active=false;lab.clear();lab.last=0;lab.accumulator=0;}
 }
 function paintTitle(){
   if(!titleScene)return;
@@ -25,7 +26,7 @@ function paintTitle(){
   $('title').getContext('2d').putImageData(new ImageData(titleScene.render(Math.floor(titleTicks)).rgba,320,224),0,0);
 }
 function restartTitle(activateAudio=false){
-  if(!titleScene)return;if(superLab){superLab.play.active=false;superLab.play.clear();superLab.play.last=0;}if(playLab){playLab.active=false;playLab.clear();playLab.last=0;}audioLab?.setScene('title',{activate:activateAudio,restart:true});titleTicks=0;titleClock=0;titleRunning=true;titleSignature='';
+  if(!titleScene)return;if(dioramaLab){dioramaLab.play.active=false;dioramaLab.play.clear();dioramaLab.play.last=0;}if(superLab){superLab.play.active=false;superLab.play.clear();superLab.play.last=0;}if(playLab){playLab.active=false;playLab.clear();playLab.last=0;}audioLab?.setScene('title',{activate:activateAudio,restart:true});titleTicks=0;titleClock=0;titleRunning=true;titleSignature='';
   $('pauseTitle').textContent='Pausar';$('titleStatus').textContent='Abertura em execução · Sonic aparece após meio segundo.';paintTitle();
 }
 function startTitle(){
@@ -52,6 +53,7 @@ function draw() {
 }
 function resetGame(){
   gamepadLab?.reset();
+  if(dioramaLab){dioramaLab.destroy();dioramaLab=null;}
   if(superLab){superLab.destroy();superLab=null;}
   if(audioLab){audioLab.destroy();audioLab=null;}
   if(spriteViewer){spriteViewer.destroy();spriteViewer=null;}$('playRings').textContent='0';$('playKills').textContent='0';$('playTime').textContent='0:00';$('playPosition').textContent='—';
@@ -75,7 +77,7 @@ async function loadRom(source,{saved=false}={}){
     if(artHash!=='e996d8ee5dee5c9f6f32079050c067e2761b7d06fd77f2f2e6c2169eeffd1d80'||mapHash!=='66fe58bf7aada73b6fcd5e557f73f699e47e3f604e9bb2dd5b3f3ce6d770fb09')throw new Error('Saída diferente da referência 68000.');
     $('sega').getContext('2d').putImageData(new ImageData(scene.rgba,320,224),0,0);
     $('assetsStatus').textContent=scene.tiles+' tiles · '+scene.mapWords+' entradas de mapa · descompactação conferida com a referência 68000';
-    titleScene=createTitle(bytes);audioLab=new AudioLab(bytes);playLab=new PlayLab(bytes,titleScene,audioLab,{onStart:activateLab});superLab=new SuperLab(bytes,audioLab,activateLab);spriteViewer=new SpriteViewer(bytes);for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=false;restartTitle();
+    titleScene=createTitle(bytes);audioLab=new AudioLab(bytes);playLab=new PlayLab(bytes,titleScene,audioLab,{onStart:activateLab});superLab=new SuperLab(bytes,audioLab,activateLab);dioramaLab=new DioramaLab(bytes,audioLab,activateLab);spriteViewer=new SpriteViewer(bytes);for(const id of ['startTitle','replayTitle','pauseTitle'])$(id).disabled=false;restartTitle();
     rom=new DataView(buffer);$('status').textContent=info.title+' · ROM validada'+(saved?' · carregada automaticamente':'');
     $('angle').disabled=$('animate').disabled=false;draw();
     if(saved){hasSavedRom=true;$('cacheStatus').textContent='ROM carregada automaticamente deste navegador. Você já pode apertar Start.';}
@@ -106,8 +108,8 @@ async function restoreRom(){
 $('angle').addEventListener('input',draw);
 $('animate').addEventListener('click',()=>{running=!running;$('animate').textContent=running?'Pausar':'Animar rotina';});
 function frame(t){
-  gamepadLab?.update();if(playLab)playLab.update(t);if(superLab)superLab.update(t);if(spriteViewer)spriteViewer.update(t);
+  gamepadLab?.update();if(playLab)playLab.update(t);if(superLab)superLab.update(t);if(dioramaLab)dioramaLab.update(t);if(spriteViewer)spriteViewer.update(t);
   if(titleRunning&&titleScene){if(titleClock)titleTicks+=Math.min(250,t-titleClock)*60/1000;titleClock=t;paintTitle();}
   if(running&&rom&&t-last>=1000/60){$('angle').value=(Number($('angle').value)+1)&255;draw();last=t;}requestAnimationFrame(frame);}
-gamepadLab=new GamepadLab({labs:()=>[playLab,superLab?.play].filter(Boolean),audio:()=>audioLab,transform:()=>document.getElementById('super-transform').click()});
+gamepadLab=new GamepadLab({labs:()=>[playLab,superLab?.play,dioramaLab?.play].filter(Boolean),audio:()=>audioLab,transform:()=>document.getElementById('super-transform').click()});
 draw();requestAnimationFrame(frame);restoreRom();

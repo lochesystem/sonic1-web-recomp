@@ -1,16 +1,16 @@
-import{createSpecialSprites,drawSpecial}from'./special.js?v=0.14.0';
-import{setupFullscreen}from'./fullscreen.js?v=0.14.0';
-import{emptyPadInput,mergePadInput}from'./gamepad.js?v=0.14.0';
-import{cancelSpinDash}from'./spin-dash.js?v=0.14.0';
-import{createGhzSprites}from'./ghz-assets.js?v=0.14.0';
-import{createGhzHud}from'./ghz-hud.js?v=0.14.0';
-import{drawGhzObjects,drawActOverlay,drawInvincibilityStars}from'./ghz-render.js?v=0.14.0';
-import { createTerrain } from './terrain.js?v=0.14.0';
-import {createSonicSprites} from './sprites.js?v=0.14.0';
-import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.14.0';
-export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.14.0';
-import{createObjectSprites}from'./objects.js?v=0.14.0';
-import{newGame,stepGame}from'./game.js?v=0.14.0';
+import{createSpecialSprites,drawSpecial}from'./special.js?v=0.15.0';
+import{setupFullscreen}from'./fullscreen.js?v=0.15.0';
+import{emptyPadInput,mergePadInput}from'./gamepad.js?v=0.15.0';
+import{cancelSpinDash}from'./spin-dash.js?v=0.15.0';
+import{createGhzSprites}from'./ghz-assets.js?v=0.15.0';
+import{createGhzHud}from'./ghz-hud.js?v=0.15.0';
+import{drawGhzObjects,drawActOverlay,drawInvincibilityStars}from'./ghz-render.js?v=0.15.0';
+import { createTerrain } from './terrain.js?v=0.15.0';
+import {createSonicSprites} from './sprites.js?v=0.15.0';
+import {createRingSprites,blitSprite,formatTime} from './rings.js?v=0.15.0';
+export{newPlayer,stepTerrainPlayer,SECTION_END,groundSpeed}from'./player.js?v=0.15.0';
+import{createObjectSprites}from'./objects.js?v=0.15.0';
+import{newGame,stepGame}from'./game.js?v=0.15.0';
 export class PlayLab {
   constructor(bytes,title,audio=null,options={}){
     this.options=options;this.el=id=>document.getElementById((options.prefix??'')+id);
@@ -77,5 +77,6 @@ export class PlayLab {
     else if(this.game.scene!=='opening')this.el('playStatus').textContent='Loop original · ← → para controlar · ↓ sem direção para rolar · Pule na parede/teto · Cenário de física sem objetos.';
     else if(p.reachedEnd)this.el('playStatus').textContent='Fim do trecho ampliado! Primeira curva atravessada. Reinicie para testar outra velocidade.';
     else this.el('playStatus').textContent='Green Hill · Pule em forma de bola para atacar · Ande sobre a ponte.';
+    this.options.present?.(this);
   }
 }
