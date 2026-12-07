@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "updated": "2026-12-06",
-  "baseline_version": "0.12.0",
-  "baseline_commit": "5922bb44e5d8ca4f1d41affa0b364ea3c8d8bc42",
+  "baseline_version": "0.13.1",
+  "baseline_commit": "cfe806ad69ff4cdc72e9177dcbb1f1d092159fb1",
   "method": "100 weighted scope points; binary credit per explicitly scoped task, including completed prototypes. Planning estimate, not measured engineering hours or full-game fidelity.",
   "categories": [
     {
@@ -650,35 +650,47 @@
           "id": "ESP-01",
           "title": "Entrada por Giant Ring",
           "weight": 1,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Elegibilidade, coleta/entrada e retorno ao fluxo principal preservam anéis, vidas e progressão conforme regras.",
           "depends_on": [
             "SIS-02"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/SPECIAL.md",
+            "evidence/special-integration.json",
+            "evidence/special-primitives.json"
+          ]
         },
         {
           "id": "ESP-02",
           "title": "Special Stages",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Geometria giratória, física, colisões, objetos e conclusão/saída das fases especiais completos.",
           "depends_on": [
             "ESP-01"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/SPECIAL.md",
+            "evidence/special-integration.json",
+            "evidence/special-primitives.json"
+          ]
         },
         {
           "id": "ESP-03",
           "title": "Esmeraldas, finais e créditos",
           "weight": 2,
-          "status": "pending",
+          "status": "in_progress",
           "acceptance": "Persistir Esmeraldas ao longo da partida, selecionar final correto e executar sequência final/créditos.",
           "depends_on": [
             "ESP-02",
             "ZON-06"
           ],
-          "evidence": []
+          "evidence": [
+            "docs/SPECIAL.md",
+            "evidence/special-integration.json",
+            "evidence/special-primitives.json"
+          ]
         }
       ]
     },

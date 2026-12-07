@@ -58,7 +58,7 @@ export class GamepadLab{
   const state=decodePad(pad,this.bindings,this.deadzone),edge=a=>state[a]&&!this.previous[a];
   const labs=this.labs(),lab=labs.find(l=>l.active)??labs[this.el('section').value==='super'?1:0];
   if(!lab){this.previous=state;return;}
-  if(edge('pause')){if(!lab.active||['gameover','complete'].includes(lab.game.phase)){lab.start();lab.canvas.scrollIntoView?.({behavior:'smooth',block:'center'});}else lab.togglePause();this.reset();return;}
+  if(edge('pause')){if(!lab.active||['gameover','complete','special-complete'].includes(lab.game.phase)){lab.start();lab.canvas.scrollIntoView?.({behavior:'smooth',block:'center'});}else lab.togglePause();this.reset();return;}
   if(edge('transform')&&lab.active&&lab.options.prefix){this.transform();}
   for(const l of labs)l.padInput=l===lab&&l.active&&!l.paused?{left:state.left,right:state.right,up:state.up,down:state.down,jump:state.jump}:emptyPadInput();
   this.previous=state;

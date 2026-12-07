@@ -1,10 +1,11 @@
-import{ARENA,newBoss,stepBoss,bossChain}from'./ghz-boss.js?v=0.13.1';
-import{createTerrain}from'./terrain.js?v=0.13.1';
-import{calcSine}from'./core.js?v=0.13.1';
-import{newPlayer,stepTerrainPlayer,updateCamera}from'./player.js?v=0.13.1';
-import{stepAnimation}from'./animation.js?v=0.13.1';
-import{readObjects,newObjects,withBridges,stepBridges,alignBridge,stepMotobug,damagePlayer,stepDamageMotion,stepLostRings}from'./objects.js?v=0.13.1';
-import{newRingSession,stepRings}from'./rings.js?v=0.13.1';
+import{newSpecial,stepSpecial,chooseSpecial}from'./special.js?v=0.14.0';
+import{ARENA,newBoss,stepBoss,bossChain}from'./ghz-boss.js?v=0.14.0';
+import{createTerrain}from'./terrain.js?v=0.14.0';
+import{calcSine}from'./core.js?v=0.14.0';
+import{newPlayer,stepTerrainPlayer,updateCamera}from'./player.js?v=0.14.0';
+import{stepAnimation}from'./animation.js?v=0.14.0';
+import{readObjects,newObjects,withBridges,stepBridges,alignBridge,stepMotobug,damagePlayer,stepDamageMotion,stepLostRings}from'./objects.js?v=0.14.0';
+import{newRingSession,stepRings}from'./rings.js?v=0.14.0';
 export const isInvincible=p=>p.invincible>0||!!p.superInvincible;
 export const ACT1=Object.freeze({layout:0x68c7e,objects:0x6b096,signX:9568,cameraRight:0x24bf,end:0x24bf+320,ledgeSlope:0x8570,spawnY:944,act:1});
 export const ACT2=Object.freeze({layout:0x68d74,objects:0x6b5a0,signX:8032,cameraRight:0x1ebf,end:0x1ebf+320,ledgeSlope:0x8570,spawnY:252,act:2});
@@ -28,7 +29,7 @@ export function newGhzGame(bytes,terrain,act=1,run={}){
  const moto=objects.enemies;for(const e of moto){e.kind='moto';e.originX=e.x/256;e.originY=e.y/256;}
  objects.enemies=[...moto,...list.filter(o=>[0x1f,0x22,0x2b,0x42].includes(o.type)).map(o=>({...o,kind:ACT1_TYPES[o.type],originX:o.x,originY:o.y,x:o.x*256,y:o.y*256,vx:0,vy:0,direction:o.flip?1:-1,mode:'dormant',ticks:0,wait:0,defeated:false,frame:0,flags:0,fired:false}))];
  objects.projectiles=[];objects.animals=[];objects.points=[];objects.fragments=[];
- const g={isFullAct:true,scene:'act'+act,phase:'title',phaseTicks:90,act,spec,terrain,bytes,completedActs:run.completedActs??[],player:p,session:newRingSession(bytes,spec.end,spec.objects),objects,score:run.score??0,lives:run.lives??3,nextScoreLife:run.nextScoreLife??50000,ringLives:[],checkpoint:run.checkpoint??null,soundEvents:[],oscillator:{value:128,rate:0,down:false},combo:0,continueCount:run.continueCount??0,results:null};
+ const g={isFullAct:true,scene:'act'+act,phase:'title',phaseTicks:90,act,spec,terrain,bytes,emeralds:[...(run.emeralds??[])],specialCursor:run.specialCursor??0,specialHistory:[...(run.specialHistory??[])],completedActs:run.completedActs??[],player:p,session:newRingSession(bytes,spec.end,spec.objects),objects,score:run.score??0,lives:run.lives??3,nextScoreLife:run.nextScoreLife??50000,ringLives:[],checkpoint:run.checkpoint??null,soundEvents:[],oscillator:{value:128,rate:0,down:false},combo:0,continueCount:run.continueCount??0,results:null};
  if(g.checkpoint){Object.assign(p,{x:g.checkpoint.x*256,y:g.checkpoint.y*256,grounded:false,cameraX:g.checkpoint.cameraX,cameraY:g.checkpoint.cameraY});g.session.ticks=Math.max(0,g.checkpoint.ticks-60);}
  g.world=fullWorld(terrain,g,bytes);inventoryGhz(bytes,act);return g;
 }
@@ -40,7 +41,7 @@ export function stepLargePlatform(o,osc){o.rawY=o.originY+((o.motion-64)>>1);o.m
 export function smashWall(g,o,bytes,dir){o.broken=true;for(let piece=0;piece<8;piece++){const at=(dir>0?0xd276:0xd296)+piece*4,v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);g.objects.fragments.push({kind:'smash',x:o.x,y:o.y,sub:o.sub,piece,vx:v.getInt16(at),vy:v.getInt16(at+2),life:120});}signal(g,'collapse');}
 export function nextGhzAct(g,bytes){
  const completedActs=[...g.completedActs,{act:g.act,score:g.score,lives:g.lives,checkpoint:g.checkpoint?.id??0,ticks:g.session.ticks,rings:g.session.count,bonus:g.results.total}];
- if(g.act<3){const next=newGhzGame(bytes,createTerrain(bytes,{act:g.act}),g.act+1,{score:g.score,lives:g.lives,nextScoreLife:g.nextScoreLife,completedActs});signal(next,'greenHill');return next;}
+ if(g.act<3){const next=newGhzGame(bytes,createTerrain(bytes,{act:g.act}),g.act+1,{score:g.score,lives:g.lives,nextScoreLife:g.nextScoreLife,completedActs,emeralds:g.emeralds,specialCursor:g.specialCursor,specialHistory:g.specialHistory,continueCount:g.continueCount});signal(next,'greenHill');return next;}
  g.completedActs=completedActs;g.phase='complete';signal(g,'bonus');return g;
 }
 const visible=(p,x,y,margin=64)=>x>=p.cameraX-margin&&x<=p.cameraX+320+margin&&y>=p.cameraY-margin&&y<=p.cameraY+224+margin;
@@ -181,6 +182,7 @@ function collisions(g,bytes){const p=g.player;if(p.dead||p.hurt)return;
   }
   if(o.kind==='checkpoint'&&Math.abs(dx)<8&&dy>=-64&&dy<40&&(g.checkpoint?.id??0)<o.sub){o.used=true;g.checkpoint={id:o.sub,x:Math.floor(p.x/256),y:Math.floor(p.y/256),ticks:g.session.ticks,cameraX:p.cameraX,cameraY:p.cameraY};signal(g,'checkpoint');g.objects.event='Checkpoint ativado';g.objects.eventTicks=120;}
   if(o.kind==='bonus'&&!o.used&&Math.abs(dx)<16&&Math.abs(dy)<16){o.used=true;o.timer=120;const value=[0,10000,1000,100][o.sub]??0;addScore(g,value);g.objects.points.push({x:o.x,y:o.y,value,life:120});signal(g,'bonus');}
+  if(o.kind==='giant'&&canEnterSpecial(g)&&Math.abs(dx)<32&&Math.abs(dy)<48){enterSpecial(g,o);return;}
   if(o.kind==='sign'&&!o.used&&dx>0&&dx<256){o.used=true;g.phase='sign';g.phaseTicks=180;signal(g,'signpost');}
  }
 }
@@ -199,11 +201,13 @@ function updateExtras(g,bytes,terrain){const p=g.player;
 }
 export function respawnAct1(g,bytes,terrain){
  const lives=g.lives-1;if(lives<=0){g.lives=0;g.phase='gameover';g.phaseTicks=0;return g;}
- return newGhzGame(bytes,terrain,g.act,{score:g.score,lives,nextScoreLife:g.nextScoreLife,checkpoint:g.checkpoint,continueCount:g.continueCount,completedActs:g.completedActs});
+ return newGhzGame(bytes,terrain,g.act,{score:g.score,lives,nextScoreLife:g.nextScoreLife,checkpoint:g.checkpoint,continueCount:g.continueCount,completedActs:g.completedActs,emeralds:g.emeralds,specialCursor:g.specialCursor,specialHistory:g.specialHistory});
 }
 export function stepAct1Game(g,input,terrain,bytes,rom){
  terrain=g.terrain??terrain;g.soundEvents=[];const p=g.player,spec=g.spec??ACT1;
+ if(g.phase==='special-complete'){const pressed=input.jump&&!g.ss.wasJump;g.ss.wasJump=!!input.jump;if(pressed&&g.emeralds.length<6){const id=chooseSpecial(g.emeralds,g.specialCursor);g.ss=newSpecial(bytes,id);g.specialCursor=(id+1)%6;g.phase='special';signal(g,'special');}return g;}
  if(g.phase==='gameover'||g.phase==='complete')return g;
+ if(g.phase==='special'||g.phase==='special-entry')return stepSpecialGame(g,input,bytes,rom);
  if(g.phase==='title'){if(--g.phaseTicks<=0)g.phase='play';p.ticks++;return g;}
  if(g.phase==='capsule'){
   updateExtras(g,bytes,terrain);stepTerrainPlayer(p,{right:true},g.world,rom);p.cameraY=ARENA.y;
@@ -213,7 +217,7 @@ export function stepAct1Game(g,input,terrain,bytes,rom){
   if(g.phaseTicks>=210&&g.objects.animals.length===0){g.phase='results';g.phaseTicks=0;g.results={time:timeBonus(g.session.ticks),rings:g.session.count*100,total:0,ticks:0};signal(g,'clear');}return g;
  }
  if(g.phase==='sign'){
-  updateExtras(g,bytes,terrain);p.vx=1536;p.inertia=1536;stepTerrainPlayer(p,{right:true},g.world,rom);
+  updateExtras(g,bytes,terrain);if(canEnterSpecial(g)){stepTerrainPlayer(p,input,g.world,rom);for(const o of g.objects.items)if(o.kind==='giant'&&Math.abs(p.x/256-o.x)<32&&Math.abs(p.y/256-o.y)<48){enterSpecial(g,o);return g;}}else{p.vx=1536;p.inertia=1536;stepTerrainPlayer(p,{right:true},g.world,rom);}
   if(--g.phaseTicks<=0){g.phase='results';g.phaseTicks=0;g.results={time:timeBonus(g.session.ticks),rings:g.session.count*100,total:0,ticks:0};signal(g,'clear');}return g;
  }
  if(g.phase==='results'){
@@ -250,4 +254,18 @@ function bossContact(g,bytes){const b=g.boss,p=g.player;if(!b||b.hits<=0||p.dead
  if(b.flash||Math.abs(p.x/256-b.drawX)>=p.widthRadius+24||Math.abs(p.y/256-b.drawY)>=p.radius+24)return;
  if(p.rolling||isInvincible(p)){b.hits--;b.flash=32;signal(g,'bossHit');if(!p.grounded){p.vy=p.y/256<b.drawY?-Math.abs(p.vy):Math.abs(p.vy);if(p.vy===0)p.vy=-1024;}if(!b.hits){addScore(g,1000);b.state='explode';b.timer=179;signal(g,'enemy');}}
  else hurtAct1(g,bytes,b.drawX);
+}
+
+export const canEnterSpecial=g=>g.act<3&&g.session.count>=50&&(g.emeralds?.length??0)<6;
+export function enterSpecial(g,o){g.phase='special-entry';g.phaseTicks=45;g.results={total:0};g.player.spinCharging=false;g.player.spinCharge=0;if(o)o.used=true;signal(g,'enterSS');}
+export function stepSpecialGame(g,input,bytes,rom){
+ if(g.phase==='special-entry'){if(--g.phaseTicks<=0){const id=chooseSpecial(g.emeralds,g.specialCursor);if(id===null)return nextGhzAct(g,bytes);g.ss=newSpecial(bytes,id);g.specialCursor=(id+1)%6;g.phase='special';signal(g,'special');}return g;}
+ const s=g.ss;if(s.phase!=='results'){
+  stepSpecial(s,input,rom);for(const e of s.events){if(e==='extraLife')g.lives++;signal(g,e);}
+  if(s.rings>=50&&!s.continueAwarded){s.continueAwarded=true;g.continueCount++;signal(g,'continue');}
+  for(const n of [100,200])if(s.rings>=n&&!s.ringLives.includes(n)){s.ringLives.push(n);g.lives++;signal(g,'extraLife');}
+  if(s.won&&!g.emeralds.includes(s.emerald)){g.emeralds.push(s.emerald);}
+ }else{
+  s.timer++;if(s.timer>90){const take=Math.min(100,s.remainingBonus);if(take){s.remainingBonus-=take;s.bonus+=take;addScore(g,take);if(s.timer%4===0)signal(g,'cash');}else if(s.timer>210+s.rings){g.specialHistory.push({stage:s.id,won:s.won,rings:s.rings,bonus:s.bonus,emeralds:[...g.emeralds]});if(g.specialPractice){g.phase='special-complete';return g;}return nextGhzAct(g,bytes);}}
+ }return g;
 }

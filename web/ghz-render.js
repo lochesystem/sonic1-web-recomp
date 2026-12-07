@@ -1,6 +1,6 @@
-import{bossChain}from'./ghz-boss.js?v=0.13.1';
-import{blitSprite}from'./rings.js?v=0.13.1';
-import{swingPosition,isInvincible,helixFrame}from'./ghz.js?v=0.13.1';
+import{bossChain}from'./ghz-boss.js?v=0.14.0';
+import{blitSprite}from'./rings.js?v=0.14.0';
+import{swingPosition,isInvincible,helixFrame,canEnterSpecial}from'./ghz.js?v=0.14.0';
 export function drawGhzObjects(pixels,g,sprite){
  const p=g.player,cx=Math.floor(p.cameraX),cy=Math.floor(p.cameraY),draw=(kind,frame,x,y,flip=false,flipY=false,alt=false)=>{
   if(x<cx-128||x>cx+448||y<cy-160||y>cy+384)return;
@@ -18,7 +18,7 @@ export function drawGhzObjects(pixels,g,sprite){
   else if(o.kind==='spring')draw(o.sub&16?'springSide':'spring',(o.sub&16?3:0)+(o.timer>0?Math.floor((16-o.timer)/4)%3:0),o.x,o.y,o.flip,false,!!(o.sub&2));
   else if(o.kind==='checkpoint')draw('checkpoint',(g.checkpoint?.id??0)>=o.sub?3:0,o.x,o.y);
   else if(o.kind==='sign')draw('sign',o.used?(g.phase==='sign'?1+Math.floor(p.ticks/4)%3:3):0,o.x,o.y);
-  else if(o.kind==='giant'&&g.session.count>=50&&g.phase!=='title')draw('giant',Math.floor(p.ticks/8)%4,o.x,o.y);
+  else if(o.kind==='giant'&&canEnterSpecial(g)&&!o.used&&g.phase!=='title')draw('giant',Math.floor(p.ticks/8)%4,o.x,o.y);
   else if(o.kind==='bonus'&&o.used&&o.timer)draw('bonus',o.sub,o.x,o.y);
  }
  const b=g.boss;if(b&&b.state!=='gone'){const chain=bossChain(b,new DataView(g.bytes.buffer,g.bytes.byteOffset,g.bytes.byteLength));for(const q of chain.slice(1,-1))draw('swingChain',1,q.x,q.y);if(chain.length){draw('bossAnchor',(b.age>>3)&1,chain[0].x,chain[0].y);const q=chain.at(-1);draw('bossBall',1+((b.age>>2)%3),q.x,q.y);}if(!b.flash||(b.flash&1)){draw('boss',0,b.drawX,b.drawY,b.flip);draw('boss',b.hits<=0?7:b.flash?5:1+((b.age>>3)&1),b.drawX,b.drawY,b.flip);if(b.vx)draw('boss',8+((b.age>>2)&1),b.drawX,b.drawY,b.flip);}}

@@ -1,8 +1,9 @@
-import{newAct1Game,newAct2Game,newAct3Game,stepAct1Game}from'./ghz.js?v=0.13.1';
-import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.13.1';
-import{stepAnimation}from'./animation.js?v=0.13.1';
-import{newRingSession,stepRings}from'./rings.js?v=0.13.1';
-import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.13.1';
+import{newSpecial}from'./special.js?v=0.14.0';
+import{newGhzGame,newAct1Game,newAct2Game,newAct3Game,stepAct1Game}from'./ghz.js?v=0.14.0';
+import{newPlayer,stepTerrainPlayer,SECTION_END,updateCamera}from'./player.js?v=0.14.0';
+import{stepAnimation}from'./animation.js?v=0.14.0';
+import{newRingSession,stepRings}from'./rings.js?v=0.14.0';
+import{newObjects,withBridges,stepBridges,alignBridge,stepEnemies,hitEnemies,stepDamageMotion,stepLostRings}from'./objects.js?v=0.14.0';
 export const PRACTICE_SCENES=Object.freeze({
  'loop-right':{x:5390,y:684,inertia:1536,facing:1},
  'loop-left':{x:5660,y:684,inertia:-1536,facing:-1},
@@ -10,6 +11,7 @@ export const PRACTICE_SCENES=Object.freeze({
  'loop-roll':{x:5390,y:689,inertia:2048,facing:1,rolling:true,radius:14,widthRadius:7,pose:'roll'},
 });
 export function newGame(bytes,terrain,scene='opening'){
+ if(/^special[1-6]$/.test(scene)){const id=Number(scene.at(-1))-1,g=newGhzGame(bytes,terrain,1);g.scene=scene;g.specialPractice=true;g.specialCursor=(id+1)%6;g.phase='special';g.ss=newSpecial(bytes,id);return g;}
  if(scene==='act3')return newAct3Game(bytes,terrain);
  if(scene==='act2')return newAct2Game(bytes,terrain);
  if(scene==='act1')return newAct1Game(bytes,terrain);
