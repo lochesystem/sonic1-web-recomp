@@ -124,3 +124,7 @@ Prioridade alterada por Adriano: ESP-01/02 e coleção de ESP-03 antecipados. Se
 Seis vitórias individuais e sessão contínua de seis esmeraldas por comandos normais; campanha natural Act 1 → entrada → especial 1 → Act 2. Comparação independente de 768 casos de movimento/gravidade/salto no 68000 sem divergências nos campos cobertos. Fixtures de itens separadas, regressões Acts 1/2/3, controlador/gamepad/experimentos passando. [Escopo, reprodução e limites](SPECIAL.md).
 
 Fundo/ciclo de paleta e coreografia gráfica simplificados. Finais/créditos dependem das zonas finais; uso do continue permanece futuro. ESP-01/02/03 em andamento, sem pontos ou pesos alterados (21%/79%). Marble permanece o próximo conteúdo após este incremento.
+
+## 0.15.0 — Green Hill Diorama
+
+Experimento isolado de apresentação 3D do trecho inicial, com terreno extrudado a partir de dados da ROM, sprites planos, três câmeras, física existente, toque/Gamepad e tela cheia. Sem WebGL retorna a 2D. Não amplia o escopo concluído da campanha. [Detalhes e evidências](DIORAMA.md).

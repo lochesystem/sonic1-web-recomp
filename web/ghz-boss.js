@@ -1,4 +1,4 @@
-import{calcSine}from'./core.js?v=0.14.0';
+import{calcSine}from'./core.js?v=0.15.0';
 export const ARENA={x:0x2960,y:0x300,end:0x2ac0};
 export function newBoss(){return{x:(ARENA.x+256)*256,y:(ARENA.y-128)*256,drawX:ARENA.x+256,drawY:ARENA.y-128,vx:0,vy:0,state:'enter',timer:0,hits:8,flash:0,sine:0,flip:false,age:0,ball:null};}
 export function stepBall(b){b.speed+=b.reverse?-8:8;b.angle=(b.angle+b.speed)&65535;if(b.speed===512)b.reverse=true;else if(b.speed===-512)b.reverse=false;}

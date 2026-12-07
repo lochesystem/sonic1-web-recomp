@@ -31,7 +31,7 @@ export class GamepadLab{
   on(window,'gamepaddisconnected',e=>{if(this.identity?.index===e.gamepad?.index)this.lost();});
  }
  status(text){const el=this.el('status');if(el.textContent!==text)el.textContent=text;}
- selectLab(lab){this.el('section').value=lab.options.prefix?'super':'original';this.reset();}
+ selectLab(lab){this.el('section').value=lab.options.prefix==='dio-'?'diorama':lab.options.prefix?'super':'original';this.reset();}
  reset(){this.armed=false;this.previous={};for(const lab of this.labs()){lab.padInput=emptyPadInput();lab.clear();}}
  lost(){this.identity=null;this.mapping=null;this.reset();if(this.enabled)for(const lab of this.labs())if(lab.active&&!lab.paused)lab.togglePause();this.describe();}
  save(){try{localStorage.setItem(STORE,JSON.stringify({bindings:this.bindings,deadzone:this.deadzone}));}catch{}}
@@ -56,10 +56,10 @@ export class GamepadLab{
   if(this.mapping){this.capture(pad);return;}
   if(!this.armed){if(padNeutral(pad,this.deadzone)){this.armed=true;this.previous={};}return;}
   const state=decodePad(pad,this.bindings,this.deadzone),edge=a=>state[a]&&!this.previous[a];
-  const labs=this.labs(),lab=labs.find(l=>l.active)??labs[this.el('section').value==='super'?1:0];
+  const labs=this.labs(),lab=labs.find(l=>l.active)??labs.find(l=>(l.options.prefix??'')===({super:'super-',diorama:'dio-'}[this.el('section').value]??''));
   if(!lab){this.previous=state;return;}
   if(edge('pause')){if(!lab.active||['gameover','complete','special-complete'].includes(lab.game.phase)){lab.start();lab.canvas.scrollIntoView?.({behavior:'smooth',block:'center'});}else lab.togglePause();this.reset();return;}
-  if(edge('transform')&&lab.active&&lab.options.prefix){this.transform();}
+  if(edge('transform')&&lab.active&&lab.options.prefix==='super-'){this.transform();}
   for(const l of labs)l.padInput=l===lab&&l.active&&!l.paused?{left:state.left,right:state.right,up:state.up,down:state.down,jump:state.jump}:emptyPadInput();
   this.previous=state;
  }

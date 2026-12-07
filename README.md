@@ -8,6 +8,10 @@ Laboratório de port do **Sonic the Hedgehog de Mega Drive (1991)** para navegad
 **Estimativa de escopo: 21% concluído · 79% restante.** Base: marco 0.13.1, 2026-12-06. Não representa prazo, horas ou fidelidade integral. [Progresso e tarefas](docs/PROGRESS.md) · [Plano de entregas](docs/PLAN.md) · [Histórico desde o início](docs/HISTORY.md).
 <!-- PORT_PROGRESS_END -->
 
+## Green Hill Diorama — 0.15.0
+
+[Experimente a seção 3D](https://lochesystem.github.io/sonic1-web-recomp/#diorama-lab): início do Act 1, terreno com profundidade, sprites originais e três câmeras. Teclado, toque, controle externo e tela cheia. Experimento separado da campanha, para avaliar o visual antes de continuar. [Escopo, limites e testes](docs/DIORAMA.md).
+
 ## Fases especiais — 0.14.0
 
 Antecipadas antes de Marble Zone: os **seis labirintos originais**, física giratória própria, blocos/vidros, esmeraldas, bônus e retorno ao próximo ato. Com 50 anéis nos Acts 1/2, pule no anel gigante. Esmeraldas acompanham a partida e são mantidas após morrer. Também há seleção direta dos seis especiais nas duas seções; após o resultado de teste, pulo abre o próximo labirinto ainda não vencido. Fundo/apresentação simplificados; finais/créditos e uso de continues seguem futuros. [Escopo, regras e evidências](docs/SPECIAL.md).
